@@ -33,6 +33,7 @@ class DonNicoRoomDatabaseTest {
 
             assertNotNull(result)
             assertEquals(expected, result)
+            assertEquals(listOf(expected), database.productDao().getAll())
         } finally {
             database.close()
         }

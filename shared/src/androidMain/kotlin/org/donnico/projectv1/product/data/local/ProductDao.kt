@@ -10,6 +10,9 @@ interface ProductDao {
     @Query("SELECT * FROM product WHERE barcode = :barcode LIMIT 1")
     suspend fun findByBarcode(barcode: String): ProductEntity?
 
+    @Query("SELECT * FROM product ORDER BY name COLLATE NOCASE")
+    suspend fun getAll(): List<ProductEntity>
+
     @Query("SELECT COUNT(*) FROM product")
     suspend fun countProducts(): Long
 

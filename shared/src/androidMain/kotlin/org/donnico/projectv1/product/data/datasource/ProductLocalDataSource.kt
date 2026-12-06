@@ -11,6 +11,8 @@ class ProductLocalDataSource(
     suspend fun findByBarcode(barcode: String): Product? =
         productDao.findByBarcode(barcode)?.toDomain()
 
+    suspend fun getAll(): List<Product> = productDao.getAll().map { it.toDomain() }
+
     suspend fun save(product: Product) {
         productDao.insertOrReplace(product.toEntity())
     }

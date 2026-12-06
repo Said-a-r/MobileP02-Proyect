@@ -12,6 +12,11 @@ class ProductRepositoryImpl(
         return localDataSource.findByBarcode(barcode)
     }
 
+    override suspend fun getAll(): List<Product> {
+        localDataSource.seedProductsIfEmpty()
+        return localDataSource.getAll()
+    }
+
     override suspend fun save(product: Product) {
         localDataSource.save(product)
     }

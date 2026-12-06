@@ -54,6 +54,8 @@ class FindProductByBarcodeUseCaseTest {
         override suspend fun findByBarcode(barcode: String): Product? =
             product.takeIf { it.barcode == barcode }
 
+        override suspend fun getAll(): List<Product> = listOf(product)
+
         override suspend fun save(product: Product) = Unit
     }
 }
