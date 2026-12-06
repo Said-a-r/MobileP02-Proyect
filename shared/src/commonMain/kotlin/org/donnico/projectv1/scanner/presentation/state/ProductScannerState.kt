@@ -7,6 +7,5 @@ data class ProductScannerState(
     val isLoading: Boolean = false,
     val isCameraScanning: Boolean = true,
     val product: Product? = null,
-    val message: String? = null,
-    val canAddProduct: Boolean = false
+    val message: String? = null
 )

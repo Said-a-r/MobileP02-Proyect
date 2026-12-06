@@ -86,9 +86,7 @@ fun ProductScannerScreen(
         ScannerResult(
             isScanning = state.isCameraScanning || state.isLoading,
             product = state.product,
-            message = state.message,
-            canAddProduct = state.canAddProduct,
-            onAddProduct = { viewModel.onEvent(ProductScannerEvent.AddProductRequested) }
+            message = state.message
         )
 
         ManualLookup(
@@ -133,13 +131,6 @@ private fun ScanGuide(modifier: Modifier = Modifier) {
                 .clip(RoundedCornerShape(14.dp))
                 .background(Color(0x224A3020))
         )
-        Text(
-            text = "Manten el codigo dentro del recuadro",
-            modifier = Modifier.align(Alignment.BottomCenter),
-            color = Color(0xFFFDF6EE),
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = FontWeight.Medium
-        )
     }
 }
 
@@ -147,9 +138,7 @@ private fun ScanGuide(modifier: Modifier = Modifier) {
 private fun ScannerResult(
     isScanning: Boolean,
     product: Product?,
-    message: String?,
-    canAddProduct: Boolean,
-    onAddProduct: () -> Unit
+    message: String?
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -157,22 +146,10 @@ private fun ScannerResult(
         colors = CardDefaults.cardColors(containerColor = Color(0xFFFEFAF5))
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text(
-                text = "Resultado de la lectura",
-                style = MaterialTheme.typography.titleMedium,
-                color = BrownColor,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-
             when {
                 isScanning -> ScannerWaitingState()
                 product != null -> ProductResult(product)
-                message != null -> ScannerMessage(
-                    message = message,
-                    canAddProduct = canAddProduct,
-                    onAddProduct = onAddProduct
-                )
+                message != null -> ScannerMessage(message)
                 else -> Text(
                     text = "Escanea un codigo o ingresalo manualmente",
                     color = Color(0xFF725547),
@@ -189,32 +166,17 @@ private fun ScannerWaitingState() {
 }
 
 @Composable
-private fun ScannerMessage(
-    message: String,
-    canAddProduct: Boolean,
-    onAddProduct: () -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEDEA)),
-            shape = RoundedCornerShape(10.dp)
-        ) {
-            Text(
-                text = message,
-                modifier = Modifier.padding(14.dp),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        if (canAddProduct) {
-            Button(
-                onClick = onAddProduct,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = OrangeColor)
-            ) {
-                Text("Añadir producto")
-            }
-        }
+private fun ScannerMessage(message: String) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEDEA)),
+        shape = RoundedCornerShape(10.dp)
+    ) {
+        Text(
+            text = message,
+            modifier = Modifier.padding(14.dp),
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodyMedium
+        )
     }
 }
 
@@ -307,7 +269,11 @@ private fun ManualLookup(
             value = barcode,
             onValueChange = onBarcodeChanged,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Codigo de barras") },
+            label = if (barcode.isBlank()) {
+                { Text("Codigo de barras") }
+            } else {
+                null
+            },
             placeholder = { Text("7790000000010") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
