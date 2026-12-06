@@ -48,6 +48,7 @@ private val SoftOrange = Color(0xFFFDF0E0)
 
 @Composable
 fun ProductScannerScreen(
+    onShowProduct: (String) -> Unit,
     viewModel: ProductScannerViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
@@ -86,7 +87,8 @@ fun ProductScannerScreen(
         ScannerResult(
             isScanning = state.isCameraScanning || state.isLoading,
             product = state.product,
-            message = state.message
+            message = state.message,
+            onShowProduct = onShowProduct
         )
 
         ManualLookup(
@@ -138,7 +140,8 @@ private fun ScanGuide(modifier: Modifier = Modifier) {
 private fun ScannerResult(
     isScanning: Boolean,
     product: Product?,
-    message: String?
+    message: String?,
+    onShowProduct: (String) -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -148,7 +151,7 @@ private fun ScannerResult(
         Column(modifier = Modifier.padding(20.dp)) {
             when {
                 isScanning -> ScannerWaitingState()
-                product != null -> ProductResult(product)
+                product != null -> ProductResult(product, onShowProduct)
                 message != null -> ScannerMessage(message)
                 else -> Text(
                     text = "Escanea un codigo o ingresalo manualmente",
@@ -181,7 +184,7 @@ private fun ScannerMessage(message: String) {
 }
 
 @Composable
-private fun ProductResult(product: Product) {
+private fun ProductResult(product: Product, onShowProduct: (String) -> Unit) {
     Column {
         Text(
             text = "PRODUCTO ENCONTRADO",
@@ -221,6 +224,14 @@ private fun ProductResult(product: Product) {
             color = Color(0xFF8B6B4A),
             style = MaterialTheme.typography.bodySmall
         )
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = { onShowProduct(product.barcode) },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeColor)
+        ) {
+            Text("Mostrar producto")
+        }
     }
 }
 

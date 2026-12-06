@@ -44,6 +44,7 @@ private val CameraBackground = Color(0xFF2C1A0E)
 
 @Composable
 fun ProductRegistrationScreen(
+    onShowProduct: (String) -> Unit,
     viewModel: ProductRegistrationViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
@@ -72,6 +73,35 @@ fun ProductRegistrationScreen(
             RegistrationCameraPreview(
                 onBarcodeDetected = { viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(it)) }
             )
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFEFAF5))
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text("O ingresa el código manualmente", color = BrownColor)
+                    OutlinedTextField(
+                        value = state.barcode,
+                        onValueChange = { viewModel.onEvent(ProductRegistrationEvent.BarcodeChanged(it)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        placeholder = { Text("7790000000010") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                        colors = registrationTextFieldColors()
+                    )
+                    Button(
+                        onClick = { viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(state.barcode)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = state.barcode.isNotBlank(),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangeColor)
+                    ) {
+                        Text("Continuar")
+                    }
+                }
+            }
         } else {
             RegistrationForm(
                 barcode = state.barcode,
@@ -83,6 +113,7 @@ fun ProductRegistrationScreen(
                 onNameChanged = { viewModel.onEvent(ProductRegistrationEvent.NameChanged(it)) },
                 onPriceChanged = { viewModel.onEvent(ProductRegistrationEvent.PriceChanged(it)) },
                 onSaveRequested = { viewModel.onEvent(ProductRegistrationEvent.SaveRequested) },
+                onShowProduct = { onShowProduct(state.barcode) },
                 onScanAnotherCode = {
                     viewModel.onEvent(ProductRegistrationEvent.ScanAnotherCodeRequested)
                 }
@@ -133,6 +164,7 @@ private fun RegistrationForm(
     onNameChanged: (String) -> Unit,
     onPriceChanged: (String) -> Unit,
     onSaveRequested: () -> Unit,
+    onShowProduct: () -> Unit,
     onScanAnotherCode: () -> Unit
 ) {
     Card(
@@ -178,6 +210,15 @@ private fun RegistrationForm(
                 colors = ButtonDefaults.buttonColors(containerColor = OrangeColor)
             ) {
                 Text(if (isSaving) "Guardando..." else "Guardar producto")
+            }
+            if (isSaved) {
+                OutlinedButton(
+                    onClick = onShowProduct,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = OrangeColor)
+                ) {
+                    Text("Mostrar producto")
+                }
             }
             OutlinedButton(
                 onClick = onScanAnotherCode,

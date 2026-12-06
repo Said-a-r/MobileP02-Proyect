@@ -7,18 +7,26 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.usecase.SaveProductUseCase
+import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
+import org.donnico.projectv1.product.domain.model.ProductSearchResult
 import org.donnico.projectv1.product.presentation.state.ProductRegistrationState
 
 class ProductRegistrationViewModel(
-    private val saveProduct: SaveProductUseCase
+    private val saveProduct: SaveProductUseCase,
+    private val findProductByBarcode: FindProductByBarcodeUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(ProductRegistrationState())
     val state = _state.asStateFlow()
 
     fun onEvent(event: ProductRegistrationEvent) {
         when (event) {
+            is ProductRegistrationEvent.BarcodeChanged -> _state.value = _state.value.copy(
+                barcode = event.value,
+                message = null
+            )
+
             is ProductRegistrationEvent.BarcodeScanned -> {
-                val barcode = event.value.trim()
+                val barcode = event.value.trim().replace(" ", "")
                 if (barcode.isNotBlank()) {
                     _state.value = ProductRegistrationState(
                         barcode = barcode,
@@ -52,10 +60,10 @@ class ProductRegistrationViewModel(
         val validationMessage = when {
             currentState.barcode.isBlank() -> "Primero escanea un codigo de barras"
             name.isBlank() -> "Ingresa el nombre del producto"
-            price == null || price < 0 -> "Ingresa un precio valido"
+            price == null || price <= 0 -> "Ingresa un precio valido"
             else -> null
         }
-        if (validationMessage != null || currentState.isSaving) {
+        if (validationMessage != null || currentState.isSaving || currentState.isSaved) {
             if (validationMessage != null) _state.value = currentState.copy(message = validationMessage)
             return
         }
@@ -64,6 +72,17 @@ class ProductRegistrationViewModel(
         viewModelScope.launch {
             _state.value = currentState.copy(isSaving = true, message = null)
             try {
+                when (val result = findProductByBarcode(currentState.barcode)) {
+                    is ProductSearchResult.Found -> {
+                        _state.value = currentState.copy(message = "Este código ya está registrado")
+                        return@launch
+                    }
+                    is ProductSearchResult.Error -> {
+                        _state.value = currentState.copy(message = result.message)
+                        return@launch
+                    }
+                    else -> Unit
+                }
                 saveProduct(
                     Product(
                         id = "product-${currentState.barcode}",
