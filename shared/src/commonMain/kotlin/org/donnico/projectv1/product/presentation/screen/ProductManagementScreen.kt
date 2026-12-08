@@ -1,41 +1,42 @@
 package org.donnico.projectv1.product.presentation.screen
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import org.donnico.projectv1.designsystem.components.DonNicoBadge
+import org.donnico.projectv1.designsystem.components.DonNicoCard
+import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
+import org.donnico.projectv1.designsystem.components.DonNicoHeader
+import org.donnico.projectv1.designsystem.components.DonNicoLoadingIndicator
+import org.donnico.projectv1.designsystem.components.DonNicoMessage
+import org.donnico.projectv1.designsystem.components.DonNicoSearchField
+import org.donnico.projectv1.designsystem.components.DonNicoStatus
+import org.donnico.projectv1.designsystem.theme.DonNicoCodeStyle
+import org.donnico.projectv1.designsystem.theme.DonNicoColors
+import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
-private val OrangeColor = Color(0xFFD4703A)
-private val CreamColor = Color(0xFFF5EFE8)
-private val BrownColor = Color(0xFF4A3020)
-
 @Composable
 fun ProductManagementScreen(
     initialSearch: String,
-    viewModel: ProductManagementViewModel = koinViewModel()
+    viewModel: ProductManagementViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -44,94 +45,83 @@ fun ProductManagementScreen(
         viewModel.refresh()
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(CreamColor)
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(DonNicoSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium),
     ) {
-        Text(
-            text = "Gestión de productos",
-            style = MaterialTheme.typography.headlineSmall,
-            color = BrownColor,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "${state.products.size} modelos registrados",
-            color = Color(0xFF725547),
-            style = MaterialTheme.typography.bodyMedium
-        )
-        OutlinedTextField(
-            value = state.search,
-            onValueChange = viewModel::setSearch,
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Buscar producto por nombre o código") },
-            singleLine = true,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = OrangeColor,
-                cursorColor = OrangeColor
+        item {
+            DonNicoHeader(
+                title = "Gestión de productos",
+                subtitle = "${state.products.size} modelos registrados",
             )
-        )
+        }
+        item {
+            DonNicoSearchField(
+                value = state.search,
+                onValueChange = viewModel::setSearch,
+                label = "Buscar producto",
+                placeholder = "Nombre o código",
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
         when {
-            state.isLoading -> Text("Cargando productos...", color = BrownColor)
-            state.error != null -> Text(
-                text = state.error.orEmpty(),
-                color = MaterialTheme.colorScheme.error
-            )
-            state.filteredProducts.isEmpty() -> Text(
-                text = "No se encontraron productos",
-                color = Color(0xFF725547)
-            )
-            else -> state.filteredProducts.forEach { product -> ProductRow(product) }
+            state.isLoading -> item {
+                DonNicoCard(Modifier.fillMaxWidth()) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        DonNicoLoadingIndicator()
+                        Text("Cargando productos…", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            state.error != null -> item {
+                DonNicoMessage(state.error.orEmpty(), DonNicoStatus.Error)
+            }
+            state.filteredProducts.isEmpty() -> item {
+                DonNicoCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues()) {
+                    DonNicoEmptyState("No se encontraron productos")
+                }
+            }
+            else -> items(state.filteredProducts) { product -> ProductRow(product) }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProductRow(product: Product) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFEFAF5))
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = product.name,
-                color = BrownColor,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
+    DonNicoCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
+            Text(product.name, style = MaterialTheme.typography.titleMedium)
             if (product.description.isNotBlank()) {
                 Text(
                     text = product.description,
-                    color = Color(0xFF725547),
-                    style = MaterialTheme.typography.bodySmall
+                    color = DonNicoColors.TextMuted,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
             Text(
                 text = "Código ${product.barcode}",
-                color = Color(0xFF8B6B4A),
-                style = MaterialTheme.typography.bodySmall
+                color = DonNicoColors.TextMuted,
+                style = DonNicoCodeStyle,
             )
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
             ) {
                 Text(
                     text = "Bs ${product.price}",
-                    color = OrangeColor,
-                    fontWeight = FontWeight.Bold
+                    color = DonNicoColors.Action,
+                    style = MaterialTheme.typography.titleMedium,
                 )
-                Text(
-                    text = "${product.stock} pares",
-                    color = if (product.stock > 0) Color(0xFF3A6B45) else Color(0xFFC4622A),
-                    fontWeight = FontWeight.SemiBold
+                DonNicoBadge(
+                    label = "${product.stock} pares",
+                    status = if (product.stock > 0) DonNicoStatus.Success else DonNicoStatus.Accent,
                 )
             }
         }
