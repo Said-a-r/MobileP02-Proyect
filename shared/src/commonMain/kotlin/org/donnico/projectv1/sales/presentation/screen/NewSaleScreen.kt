@@ -2,6 +2,7 @@ package org.donnico.projectv1.sales.presentation.screen
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,19 +103,13 @@ fun NewSaleScreen(
                         PaymentMethod.TRANSFER -> "Transferencia"
                         null -> "Efectivo"
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)) {
-                        DonNicoMessage(
-                            message = "Venta registrada • Bs ${formatAmount(state.lastCompletedTotal ?: 0.0)} • Método: $paymentLabel",
-                            status = DonNicoStatus.Success,
-                        )
-                        TextButton(onClick = { viewModel.onEvent(SalesEvent.DismissMessageClicked) }) {
-                            Text("Aceptar / Nueva venta", color = DonNicoColors.Brand, fontWeight = FontWeight.Bold)
-                        }
-                    }
+                    DonNicoMessage(
+                        message = "Venta registrada • Bs ${formatAmount(state.lastCompletedTotal ?: 0.0)} • Método: $paymentLabel",
+                        status = DonNicoStatus.Success,
+                    )
                 }
             }
 
-            // Card 1 — Buscador de calzado
             item {
                 DonNicoCard(
                     modifier = Modifier.fillMaxWidth(),
@@ -190,7 +185,6 @@ fun NewSaleScreen(
                 }
             }
 
-            // Card 2 — Resumen
             item {
                 DonNicoCard(
                     modifier = Modifier.fillMaxWidth(),
@@ -328,7 +322,6 @@ fun NewSaleScreen(
                             }
                         }
 
-                        // Thick Divider before Total
                         HorizontalDivider(color = DonNicoColors.Text, thickness = 2.dp)
 
                         // Total Row

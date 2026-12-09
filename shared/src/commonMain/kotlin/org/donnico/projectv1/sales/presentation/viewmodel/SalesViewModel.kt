@@ -32,6 +32,13 @@ class SalesViewModel(
     }
 
     fun onEvent(event: SalesEvent) {
+        if (_state.value.saleSuccess && event !is SalesEvent.DismissMessageClicked) {
+            _state.value = _state.value.copy(
+                saleSuccess = false,
+                lastCompletedTotal = null,
+                lastCompletedPaymentMethod = null
+            )
+        }
         when (event) {
             is SalesEvent.SearchQueryChanged -> updateSearchQuery(event.query)
             is SalesEvent.AddProductToCart -> addProductToCart(event.product)
