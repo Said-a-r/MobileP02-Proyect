@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
+import org.donnico.projectv1.auth.presentation.viewmodel.SessionEvent
+import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
 import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
@@ -34,8 +36,12 @@ import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
+fun HomeScreen(
+    viewModel: HomeViewModel = koinViewModel(),
+    sessionViewModel: SessionViewModel = koinViewModel(),
+) {
     val state by viewModel.state.collectAsState()
+    val currentUser by sessionViewModel.currentUser.collectAsState()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -54,6 +60,21 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
                         },
                     )
                 }
+                currentUser?.let { user ->
+                    Text(
+                        text = "${user.name} · ${user.role.label}",
+                        modifier = Modifier.padding(DonNicoSpacing.Small),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                DonNicoDrawerItem(
+                    label = "Cerrar sesión",
+                    selected = false,
+                    onClick = {
+                        scope.launch { drawerState.close() }
+                        sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
+                    },
+                )
             }
         },
     ) {

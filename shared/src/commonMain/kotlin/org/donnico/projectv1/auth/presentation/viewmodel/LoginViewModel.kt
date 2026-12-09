@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.auth.domain.usecase.LoginUseCase
 
@@ -14,22 +15,24 @@ class LoginViewModel(private val loginUseCase: LoginUseCase) : ViewModel() {
 
     fun onEvent(event: LoginEvent) {
         when (event) {
-            is LoginEvent.UsernameChanged -> _state.value = _state.value.copy(username = event.value)
-            is LoginEvent.PasswordChanged -> _state.value = _state.value.copy(password = event.value)
-            is LoginEvent.LoginClicked -> login()
+            is LoginEvent.UsernameChanged -> _state.update { it.copy(username = event.value, error = null) }
+            is LoginEvent.PasswordChanged -> _state.update { it.copy(password = event.value, error = null) }
+            is LoginEvent.DemoAccountSelected -> _state.update {
+                it.copy(username = event.username, password = event.password, error = null)
+            }
+            LoginEvent.LoginClicked -> login()
         }
     }
 
     private fun login() {
+        if (_state.value.loading) return
         viewModelScope.launch {
-            _state.value = _state.value.copy(loading = true, error = null)
-            val result = loginUseCase(_state.value.username, _state.value.password)
-            result.fold(
-                onSuccess = {
-                    _state.value = _state.value.copy(loading = false, loginSuccess = true)
-                },
+            _state.update { it.copy(loading = true, error = null) }
+            loginUseCase(_state.value.username, _state.value.password).fold(
+                // La sesión queda en AuthRepository; aquí solo se limpia el formulario.
+                onSuccess = { _state.value = LoginState() },
                 onFailure = { e ->
-                    _state.value = _state.value.copy(loading = false, error = e.message)
+                    _state.update { it.copy(loading = false, error = e.message ?: "No se pudo iniciar sesión") }
                 }
             )
         }
