@@ -27,6 +27,7 @@ import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.donnico.projectv1.employees.presentation.screen.EmployeesScreen
 import org.donnico.projectv1.home.presentation.state.HomeSection
 import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
@@ -42,6 +43,10 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val currentUser by sessionViewModel.currentUser.collectAsState()
+    val isAdmin = currentUser?.isAdmin == true
+    // Si un empleado entra después de un admin, no debe quedar en una sección solo-admin.
+    val selectedSection = state.selectedSection.takeIf { it != HomeSection.EMPLOYEES || isAdmin }
+        ?: HomeSection.SCANNER
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -50,10 +55,11 @@ fun HomeScreen(
         gesturesEnabled = true,
         drawerContent = {
             DonNicoDrawer(title = "Comercial Don Nico", drawerState = drawerState) {
-                HomeSection.entries.forEach { section ->
+                val sections = HomeSection.entries.filter { it != HomeSection.EMPLOYEES || isAdmin }
+                sections.forEach { section ->
                     DonNicoDrawerItem(
                         label = section.title,
-                        selected = state.selectedSection == section,
+                        selected = selectedSection == section,
                         onClick = {
                             viewModel.emitEvent(HomeEvent.SectionSelected(section))
                             scope.launch { drawerState.close() }
@@ -95,7 +101,7 @@ fun HomeScreen(
             )
 
             Box(modifier = Modifier.weight(1f)) {
-                when (state.selectedSection) {
+                when (selectedSection) {
                     HomeSection.SCANNER -> ProductScannerScreen(
                         onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
                     )
@@ -105,6 +111,7 @@ fun HomeScreen(
                     HomeSection.MANAGEMENT -> ProductManagementScreen(
                         initialSearch = state.managementSearch,
                     )
+                    HomeSection.EMPLOYEES -> EmployeesScreen()
                 }
             }
         }
