@@ -27,7 +27,6 @@ class SalesLocalDataSource(
     suspend fun registerSale(sale: Sale, cartItems: List<CartItem>): Result<Unit> {
         return try {
             database.withTransaction {
-                // 1. Validate stock and update product stock atomically
                 for (cartItem in cartItems) {
                     val productEntity = productDao.findByBarcode(cartItem.product.barcode)
                         ?: throw IllegalStateException("Producto no encontrado: ${cartItem.product.name}")
@@ -40,7 +39,6 @@ class SalesLocalDataSource(
                     productDao.insertOrReplace(productEntity.copy(stock = updatedStock))
                 }
 
-                // 2. Insert Sale and Sale Items
                 saleDao.insertSale(sale.toEntity())
                 val saleItemEntities = sale.items.map { it.toEntity(sale.id) }
                 saleDao.insertSaleItems(saleItemEntities)

@@ -70,19 +70,25 @@ fun NewSaleScreen(
 
         if (state.saleSuccess) {
             item {
+                val paymentLabel = when (state.lastCompletedPaymentMethod) {
+                    PaymentMethod.CASH -> "Efectivo"
+                    PaymentMethod.CARD -> "Tarjeta"
+                    PaymentMethod.TRANSFER -> "Transferencia"
+                    null -> "Efectivo"
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)) {
                     DonNicoMessage(
-                        message = "¡Venta registrada con éxito!",
+                        message = "Venta registrada • Bs ${state.lastCompletedTotal ?: 0.0} • Método: $paymentLabel",
                         status = DonNicoStatus.Success,
                     )
                     TextButton(onClick = { viewModel.onEvent(SalesEvent.DismissMessageClicked) }) {
-                        Text("Aceptar", color = DonNicoColors.Action)
+                        Text("Aceptar / Nueva venta", color = DonNicoColors.Action)
                     }
                 }
             }
         }
 
-        // Search Section
+        // Search Section ("BUSCAR CALZADO")
         item {
             DonNicoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -115,7 +121,7 @@ fun NewSaleScreen(
             }
         }
 
-        // Summary / Cart Section
+        // Summary / Cart Section ("RESUMEN")
         item {
             DonNicoCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -152,7 +158,7 @@ fun NewSaleScreen(
                             Text("Bs ${state.subtotal}", style = MaterialTheme.typography.bodyLarge)
                         }
 
-                        // Discount Block
+                        // Discount Block ("DESCUENTO")
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)
@@ -239,7 +245,7 @@ fun NewSaleScreen(
                         }
                     }
 
-                    // Action Buttons
+                    // Action Buttons ("Cobrar" / "Cancelar Venta")
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium)
@@ -249,8 +255,9 @@ fun NewSaleScreen(
                             onClick = { viewModel.onEvent(SalesEvent.CancelSaleClicked) },
                             modifier = Modifier.weight(1f)
                         )
+                        val cobrarLabel = if (state.cartItems.isEmpty()) "Cobrar" else "Cobrar Bs ${state.total}"
                         DonNicoPrimaryButton(
-                            label = "Cobrar Bs ${state.total}",
+                            label = cobrarLabel,
                             onClick = { viewModel.onEvent(SalesEvent.CheckoutClicked) },
                             modifier = Modifier.weight(1f),
                             loading = state.isSubmitting,

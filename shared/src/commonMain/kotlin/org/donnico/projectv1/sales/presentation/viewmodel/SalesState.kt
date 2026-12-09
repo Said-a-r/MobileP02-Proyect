@@ -18,5 +18,7 @@ data class SalesState(
     val paymentMethod: PaymentMethod = PaymentMethod.CASH,
     val isSubmitting: Boolean = false,
     val errorMessage: String? = null,
-    val saleSuccess: Boolean = false
+    val saleSuccess: Boolean = false,
+    val lastCompletedTotal: Double? = null,
+    val lastCompletedPaymentMethod: PaymentMethod? = null
 )

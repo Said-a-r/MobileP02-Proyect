@@ -18,10 +18,10 @@ class SalesViewModel(
     private val listProductsUseCase: ListProductsUseCase,
     private val findProductByBarcodeUseCase: FindProductByBarcodeUseCase,
     private val calculateSaleTotalsUseCase: CalculateSaleTotalsUseCase,
-    private val checkoutSaleUseCase: CheckoutSaleUseCase,
-    private val sellerUsername: String = "admin"
+    private val checkoutSaleUseCase: CheckoutSaleUseCase
 ) : ViewModel() {
 
+    private val sellerUsername: String = "admin"
     private val _state = MutableStateFlow(SalesState())
     val state = _state.asStateFlow()
 
@@ -202,6 +202,9 @@ class SalesViewModel(
             val saleId = "SALE-${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}"
             val timestamp = kotlinx.datetime.Clock.System.now().toEpochMilliseconds()
 
+            val completedTotal = currentState.total
+            val completedPayment = currentState.paymentMethod
+
             val result = checkoutSaleUseCase(
                 saleId = saleId,
                 sellerUsername = sellerUsername,
@@ -215,6 +218,8 @@ class SalesViewModel(
                 onSuccess = {
                     _state.value = SalesState(
                         saleSuccess = true,
+                        lastCompletedTotal = completedTotal,
+                        lastCompletedPaymentMethod = completedPayment,
                         availableProducts = _state.value.availableProducts,
                         filteredProducts = _state.value.filteredProducts
                     )
@@ -238,6 +243,11 @@ class SalesViewModel(
     }
 
     private fun dismissMessage() {
-        _state.value = _state.value.copy(errorMessage = null, saleSuccess = false)
+        _state.value = _state.value.copy(
+            errorMessage = null,
+            saleSuccess = false,
+            lastCompletedTotal = null,
+            lastCompletedPaymentMethod = null
+        )
     }
 }
