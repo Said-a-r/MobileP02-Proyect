@@ -13,6 +13,8 @@ class DonNicoContrastTest {
             colors.OnAction to colors.Action,
             colors.Drawer to colors.Brand,
             colors.OnDrawer to colors.Drawer,
+            colors.OnDrawerMuted to colors.Drawer,
+            colors.OnDrawerMuted to colors.DrawerHighlight,
             colors.Text to colors.Surface,
             colors.TextMuted to colors.Background,
             colors.TextMuted to colors.Field,

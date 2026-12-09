@@ -25,6 +25,7 @@ import org.donnico.projectv1.auth.presentation.viewmodel.SessionEvent
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
 import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
+import org.donnico.projectv1.designsystem.components.DonNicoDrawerUser
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.employees.presentation.screen.EmployeesScreen
@@ -54,7 +55,23 @@ fun HomeScreen(
         drawerState = drawerState,
         gesturesEnabled = true,
         drawerContent = {
-            DonNicoDrawer(title = "Comercial Don Nico", drawerState = drawerState) {
+            DonNicoDrawer(
+                title = "Comercial Don Nico",
+                subtitle = currentUser?.role?.label,
+                drawerState = drawerState,
+                footer = {
+                    currentUser?.let { user ->
+                        DonNicoDrawerUser(
+                            name = user.name,
+                            role = user.role.label,
+                            onLogout = {
+                                scope.launch { drawerState.close() }
+                                sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
+                            },
+                        )
+                    }
+                },
+            ) {
                 val sections = HomeSection.entries.filter { it != HomeSection.EMPLOYEES || isAdmin }
                 sections.forEach { section ->
                     DonNicoDrawerItem(
@@ -66,21 +83,6 @@ fun HomeScreen(
                         },
                     )
                 }
-                currentUser?.let { user ->
-                    Text(
-                        text = "${user.name} · ${user.role.label}",
-                        modifier = Modifier.padding(DonNicoSpacing.Small),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                DonNicoDrawerItem(
-                    label = "Cerrar sesión",
-                    selected = false,
-                    onClick = {
-                        scope.launch { drawerState.close() }
-                        sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
-                    },
-                )
             }
         },
     ) {
