@@ -7,6 +7,5 @@ data class Sale(
     val items: List<SaleItem>,
     val subtotal: Double,
     val discountAmount: Double,
-    val total: Double,
-    val paymentMethod: PaymentMethod
+    val total: Double
 )

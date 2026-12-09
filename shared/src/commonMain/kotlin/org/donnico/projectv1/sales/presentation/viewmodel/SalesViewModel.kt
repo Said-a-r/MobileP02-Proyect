@@ -6,13 +6,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.domain.usecase.CalculateSaleTotalsUseCase
 import org.donnico.projectv1.sales.domain.usecase.CheckoutSaleUseCase
 
@@ -35,8 +33,7 @@ class SalesViewModel(
         if (_state.value.saleSuccess && event !is SalesEvent.DismissMessageClicked) {
             _state.value = _state.value.copy(
                 saleSuccess = false,
-                lastCompletedTotal = null,
-                lastCompletedPaymentMethod = null
+                lastCompletedTotal = null
             )
         }
         when (event) {
@@ -47,7 +44,6 @@ class SalesViewModel(
             is SalesEvent.RemoveCartItem -> removeCartItem(event.productId)
             is SalesEvent.DiscountTypeSelected -> updateDiscountType(event.isPercentage)
             is SalesEvent.DiscountInputChanged -> updateDiscountInput(event.value)
-            is SalesEvent.PaymentMethodChanged -> updatePaymentMethod(event.method)
             SalesEvent.CheckoutClicked -> checkout()
             SalesEvent.CancelSaleClicked -> cancelSale()
             SalesEvent.DismissMessageClicked -> dismissMessage()
@@ -185,10 +181,6 @@ class SalesViewModel(
         )
     }
 
-    private fun updatePaymentMethod(method: PaymentMethod) {
-        _state.value = _state.value.copy(paymentMethod = method)
-    }
-
     private fun updateCartAndTotals(cartItems: List<CartItem>) {
         val currentState = _state.value
         val calculation = calculateSaleTotalsUseCase(cartItems, currentState.discountType)
@@ -209,11 +201,10 @@ class SalesViewModel(
 
         viewModelScope.launch(Dispatchers.Default) {
             _state.value = currentState.copy(isSubmitting = true, errorMessage = null)
-            val saleId = "SALE-${Clock.System.now().toEpochMilliseconds()}"
-            val timestamp = Clock.System.now().toEpochMilliseconds()
+            val saleId = "SALE-${kotlin.time.Clock.System.now().toEpochMilliseconds()}"
+            val timestamp = kotlin.time.Clock.System.now().toEpochMilliseconds()
 
             val completedTotal = currentState.total
-            val completedPayment = currentState.paymentMethod
             val currentQuery = currentState.searchQuery
 
             val result = checkoutSaleUseCase(
@@ -221,7 +212,6 @@ class SalesViewModel(
                 sellerUsername = sellerUsername,
                 cartItems = currentState.cartItems,
                 discountType = currentState.discountType,
-                paymentMethod = currentState.paymentMethod,
                 timestamp = timestamp
             )
 
@@ -230,7 +220,6 @@ class SalesViewModel(
                     _state.value = SalesState(
                         saleSuccess = true,
                         lastCompletedTotal = completedTotal,
-                        lastCompletedPaymentMethod = completedPayment,
                         searchQuery = currentQuery,
                         availableProducts = _state.value.availableProducts,
                         filteredProducts = _state.value.filteredProducts
@@ -258,8 +247,7 @@ class SalesViewModel(
         _state.value = _state.value.copy(
             errorMessage = null,
             saleSuccess = false,
-            lastCompletedTotal = null,
-            lastCompletedPaymentMethod = null
+            lastCompletedTotal = null
         )
     }
 }

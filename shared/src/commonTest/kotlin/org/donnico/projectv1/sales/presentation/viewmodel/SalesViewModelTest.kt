@@ -11,7 +11,6 @@ import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
 import org.donnico.projectv1.sales.domain.model.CartItem
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.domain.model.Sale
 import org.donnico.projectv1.sales.domain.repository.SalesRepository
 import org.donnico.projectv1.sales.domain.usecase.CalculateSaleTotalsUseCase
@@ -77,7 +76,6 @@ class SalesViewModelTest {
         kotlinx.coroutines.delay(50)
 
         viewModel.onEvent(SalesEvent.AddProductToCart(product))
-        viewModel.onEvent(SalesEvent.PaymentMethodChanged(PaymentMethod.CARD))
         assertEquals(150.0, viewModel.state.value.total)
 
         viewModel.onEvent(SalesEvent.CheckoutClicked)
@@ -85,7 +83,6 @@ class SalesViewModelTest {
 
         assertTrue(viewModel.state.value.saleSuccess)
         assertEquals(150.0, viewModel.state.value.lastCompletedTotal)
-        assertEquals(PaymentMethod.CARD, viewModel.state.value.lastCompletedPaymentMethod)
         assertTrue(viewModel.state.value.cartItems.isEmpty())
     }
 

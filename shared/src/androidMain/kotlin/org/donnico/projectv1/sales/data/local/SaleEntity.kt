@@ -16,8 +16,7 @@ data class SaleEntity(
     val sellerUsername: String,
     val subtotal: Double,
     val discountAmount: Double,
-    val total: Double,
-    val paymentMethod: String
+    val total: Double
 )
 
 @Entity(

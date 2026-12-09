@@ -2,7 +2,6 @@ package org.donnico.projectv1.sales.domain.usecase
 
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.domain.model.Sale
 import org.donnico.projectv1.sales.domain.model.SaleItem
 import org.donnico.projectv1.sales.domain.repository.SalesRepository
@@ -16,7 +15,6 @@ class CheckoutSaleUseCase(
         sellerUsername: String,
         cartItems: List<CartItem>,
         discountType: DiscountType,
-        paymentMethod: PaymentMethod,
         timestamp: Long
     ): Result<Sale> {
         if (cartItems.isEmpty()) {
@@ -56,8 +54,7 @@ class CheckoutSaleUseCase(
             items = saleItems,
             subtotal = calculation.subtotal,
             discountAmount = calculation.discountAmount,
-            total = calculation.total,
-            paymentMethod = paymentMethod
+            total = calculation.total
         )
 
         val result = salesRepository.registerSale(sale, cartItems)

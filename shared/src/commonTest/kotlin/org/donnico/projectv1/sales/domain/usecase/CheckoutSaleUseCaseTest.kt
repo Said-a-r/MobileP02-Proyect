@@ -9,7 +9,6 @@ import kotlin.test.assertTrue
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.domain.model.Sale
 import org.donnico.projectv1.sales.domain.repository.SalesRepository
 
@@ -37,7 +36,6 @@ class CheckoutSaleUseCaseTest {
             sellerUsername = "admin",
             cartItems = cartItems,
             discountType = DiscountType.None,
-            paymentMethod = PaymentMethod.CASH,
             timestamp = 123456789L
         )
 
@@ -46,7 +44,6 @@ class CheckoutSaleUseCaseTest {
         assertEquals("sale-1", sale.id)
         assertEquals("admin", sale.sellerUsername)
         assertEquals(200.0, sale.total)
-        assertEquals(PaymentMethod.CASH, sale.paymentMethod)
         assertEquals(1, fakeRepo.registeredSales.size)
     }
 
@@ -60,7 +57,6 @@ class CheckoutSaleUseCaseTest {
             sellerUsername = "admin",
             cartItems = emptyList(),
             discountType = DiscountType.None,
-            paymentMethod = PaymentMethod.CARD,
             timestamp = 123456789L
         )
 
@@ -78,7 +74,6 @@ class CheckoutSaleUseCaseTest {
             sellerUsername = "admin",
             cartItems = cartItems,
             discountType = DiscountType.None,
-            paymentMethod = PaymentMethod.TRANSFER,
             timestamp = 123456789L
         )
 

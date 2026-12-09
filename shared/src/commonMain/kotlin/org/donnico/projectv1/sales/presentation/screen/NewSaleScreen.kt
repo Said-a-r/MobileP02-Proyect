@@ -2,14 +2,12 @@ package org.donnico.projectv1.sales.presentation.screen
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -51,7 +48,6 @@ import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.presentation.viewmodel.SalesEvent
 import org.donnico.projectv1.sales.presentation.viewmodel.SalesViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -97,14 +93,8 @@ fun NewSaleScreen(
 
             if (state.saleSuccess) {
                 item {
-                    val paymentLabel = when (state.lastCompletedPaymentMethod) {
-                        PaymentMethod.CASH -> "Efectivo"
-                        PaymentMethod.CARD -> "Tarjeta"
-                        PaymentMethod.TRANSFER -> "Transferencia"
-                        null -> "Efectivo"
-                    }
                     DonNicoMessage(
-                        message = "Venta registrada • Bs ${formatAmount(state.lastCompletedTotal ?: 0.0)} • Método: $paymentLabel",
+                        message = "Venta registrada • Bs ${formatAmount(state.lastCompletedTotal ?: 0.0)}",
                         status = DonNicoStatus.Success,
                     )
                 }
@@ -334,45 +324,6 @@ fun NewSaleScreen(
                             Text("Bs ${formatAmount(state.total)}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, color = DonNicoColors.Brand)
                         }
 
-                        // Payment Method Selector
-                        Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)) {
-                            Text("MÉTODO DE PAGO", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.TextMuted)
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)
-                            ) {
-                                PaymentMethod.entries.forEach { method ->
-                                    val isSelected = state.paymentMethod == method
-                                    Surface(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .clip(MaterialTheme.shapes.small)
-                                            .clickable { viewModel.onEvent(SalesEvent.PaymentMethodChanged(method)) },
-                                        shape = MaterialTheme.shapes.small,
-                                        color = if (isSelected) DonNicoColors.Brand.copy(alpha = 0.15f) else DonNicoColors.Field,
-                                        border = BorderStroke(1.dp, if (isSelected) DonNicoColors.Brand else DonNicoColors.Border)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier.padding(vertical = DonNicoSpacing.Small),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = when (method) {
-                                                    PaymentMethod.CASH -> "Efectivo"
-                                                    PaymentMethod.CARD -> "Tarjeta"
-                                                    PaymentMethod.TRANSFER -> "Transferencia"
-                                                },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                                color = if (isSelected) DonNicoColors.Text else DonNicoColors.TextMuted
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(DonNicoSpacing.ExtraSmall))
 
                         // Action Buttons
                         val isCartEmpty = state.cartItems.isEmpty()

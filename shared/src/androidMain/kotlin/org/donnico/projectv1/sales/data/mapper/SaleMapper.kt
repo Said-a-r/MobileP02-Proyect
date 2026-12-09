@@ -3,17 +3,8 @@ package org.donnico.projectv1.sales.data.mapper
 import org.donnico.projectv1.sales.data.local.SaleEntity
 import org.donnico.projectv1.sales.data.local.SaleItemEntity
 import org.donnico.projectv1.sales.data.local.SaleWithItemsEntity
-import org.donnico.projectv1.sales.domain.model.PaymentMethod
 import org.donnico.projectv1.sales.domain.model.Sale
 import org.donnico.projectv1.sales.domain.model.SaleItem
-
-fun PaymentMethod.toDbString(): String = name
-
-fun String.toPaymentMethod(): PaymentMethod = try {
-    PaymentMethod.valueOf(this)
-} catch (e: Exception) {
-    PaymentMethod.CASH
-}
 
 fun SaleWithItemsEntity.toDomain(): Sale = Sale(
     id = sale.id,
@@ -22,8 +13,7 @@ fun SaleWithItemsEntity.toDomain(): Sale = Sale(
     items = items.map { it.toDomain() },
     subtotal = sale.subtotal,
     discountAmount = sale.discountAmount,
-    total = sale.total,
-    paymentMethod = sale.paymentMethod.toPaymentMethod()
+    total = sale.total
 )
 
 fun SaleItemEntity.toDomain(): SaleItem = SaleItem(
@@ -42,8 +32,7 @@ fun Sale.toEntity(): SaleEntity = SaleEntity(
     sellerUsername = sellerUsername,
     subtotal = subtotal,
     discountAmount = discountAmount,
-    total = total,
-    paymentMethod = paymentMethod.toDbString()
+    total = total
 )
 
 fun SaleItem.toEntity(saleId: String): SaleItemEntity = SaleItemEntity(
