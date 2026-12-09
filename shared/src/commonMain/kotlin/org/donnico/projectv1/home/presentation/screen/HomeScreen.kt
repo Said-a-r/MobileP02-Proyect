@@ -30,6 +30,7 @@ import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
 import org.donnico.projectv1.product.presentation.screen.ProductManagementScreen
 import org.donnico.projectv1.product.presentation.screen.ProductRegistrationScreen
+import org.donnico.projectv1.sales.presentation.screen.NewSaleScreen
 import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -84,6 +85,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
                     HomeSection.MANAGEMENT -> ProductManagementScreen(
                         initialSearch = state.managementSearch,
                     )
+                    HomeSection.SALE -> NewSaleScreen()
                 }
             }
         }

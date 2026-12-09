@@ -2,9 +2,11 @@ package org.donnico.projectv1.sales.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -46,12 +48,13 @@ class SalesViewModel(
     }
 
     private fun loadProducts() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.Default) {
             try {
                 val products = listProductsUseCase()
+                val currentQuery = _state.value.searchQuery
                 _state.value = _state.value.copy(
                     availableProducts = products,
-                    filteredProducts = filterProducts(products, _state.value.searchQuery)
+                    filteredProducts = filterProducts(products, currentQuery)
                 )
             } catch (e: Exception) {
                 _state.value = _state.value.copy(errorMessage = "Error al cargar productos: ${e.message}")
@@ -140,9 +143,9 @@ class SalesViewModel(
         val currentState = _state.value
         val numericInput = currentState.discountInput.replace(',', '.').toDoubleOrNull() ?: 0.0
         val newDiscountType = if (isPercentage) {
-            if (currentState.discountInput.isBlank()) DiscountType.None else DiscountType.Percentage(numericInput)
+            DiscountType.Percentage(numericInput)
         } else {
-            if (currentState.discountInput.isBlank()) DiscountType.None else DiscountType.Fixed(numericInput)
+            DiscountType.Fixed(numericInput)
         }
 
         val calculation = calculateSaleTotalsUseCase(currentState.cartItems, newDiscountType)
@@ -162,7 +165,7 @@ class SalesViewModel(
         val newDiscountType = when (currentState.discountType) {
             is DiscountType.Percentage -> DiscountType.Percentage(numericValue)
             is DiscountType.Fixed -> DiscountType.Fixed(numericValue)
-            is DiscountType.None -> if (cleanValue.isBlank()) DiscountType.None else DiscountType.Percentage(numericValue)
+            is DiscountType.None -> DiscountType.Percentage(numericValue)
         }
 
         val calculation = calculateSaleTotalsUseCase(currentState.cartItems, newDiscountType)
@@ -197,13 +200,14 @@ class SalesViewModel(
             return
         }
 
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.Default) {
             _state.value = currentState.copy(isSubmitting = true, errorMessage = null)
-            val saleId = "SALE-${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}"
-            val timestamp = kotlinx.datetime.Clock.System.now().toEpochMilliseconds()
+            val saleId = "SALE-${Clock.System.now().toEpochMilliseconds()}"
+            val timestamp = Clock.System.now().toEpochMilliseconds()
 
             val completedTotal = currentState.total
             val completedPayment = currentState.paymentMethod
+            val currentQuery = currentState.searchQuery
 
             val result = checkoutSaleUseCase(
                 saleId = saleId,
@@ -220,6 +224,7 @@ class SalesViewModel(
                         saleSuccess = true,
                         lastCompletedTotal = completedTotal,
                         lastCompletedPaymentMethod = completedPayment,
+                        searchQuery = currentQuery,
                         availableProducts = _state.value.availableProducts,
                         filteredProducts = _state.value.filteredProducts
                     )
