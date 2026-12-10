@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_subtitle">Footwear management system</string>
+    <string name="login_username">USERNAME</string>
+    <string name="login_password">PASSWORD</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_signing_in">Signing in…</string>
+
+    <string name="login_demo_accounts">DEMO ACCOUNTS</string>
+    <string name="login_role_admin">Administrator</string>
+    <string name="login_role_employee">Employee</string>
+    <string name="login_use_demo_account">Fill in credentials for %1$s</string>
+
+    <string name="login_error_missing_credentials">Enter your username and password.</string>
+    <string name="login_error_invalid_credentials">Incorrect username or password. Check your credentials.</string>
+    <string name="login_error_inactive_account">Your account is inactive. Contact the administrator.</string>
+    <string name="login_error_generic">Unable to sign in.</string>
+</resources>

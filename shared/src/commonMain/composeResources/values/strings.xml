@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_subtitle">Sistema de gestión de calzado</string>
+    <string name="login_username">NOMBRE DE USUARIO</string>
+    <string name="login_password">CONTRASEÑA</string>
+    <string name="login_sign_in">Ingresar al sistema</string>
+    <string name="login_signing_in">Ingresando…</string>
+
+    <string name="login_demo_accounts">USUARIOS DE PRUEBA</string>
+    <string name="login_role_admin">Administrador</string>
+    <string name="login_role_employee">Empleado</string>
+    <string name="login_use_demo_account">Completar con la cuenta %1$s</string>
+
+    <string name="login_error_missing_credentials">Ingresa tu usuario y contraseña.</string>
+    <string name="login_error_invalid_credentials">Usuario o contraseña incorrectos. Verifica tus credenciales.</string>
+    <string name="login_error_inactive_account">Tu cuenta está desactivada. Consulta con el administrador.</string>
+    <string name="login_error_generic">No se pudo iniciar sesión.</string>
+</resources>
