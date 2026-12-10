@@ -4,12 +4,14 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
 
 @Dao
 interface ProductDao {
     @Query("SELECT * FROM product WHERE barcode = :barcode LIMIT 1")
     suspend fun findByBarcode(barcode: String): ProductEntity?
+
+    @Query("SELECT * FROM product WHERE id = :productId LIMIT 1")
+    suspend fun findById(productId: String): ProductEntity?
 
     @Query("SELECT * FROM product ORDER BY name COLLATE NOCASE")
     suspend fun getAll(): List<ProductEntity>
@@ -20,9 +22,24 @@ interface ProductDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrReplace(product: ProductEntity)
 
-    // ABORT: un codigo repetido debe fallar, nunca reemplazar al otro producto.
-    @Update(onConflict = OnConflictStrategy.ABORT)
-    suspend fun update(product: ProductEntity): Int
+    // Conserva el stock actual si el formulario no lo cambió. Si lo cambió, evita pisar otro movimiento.
+    @Query("""
+        UPDATE product SET barcode = :barcode, name = :name, description = :description,
+            price = :price, costPrice = :costPrice,
+            stock = CASE WHEN :stockEdited THEN :stock ELSE stock END
+        WHERE id = :id AND (NOT :stockEdited OR stock = :expectedStock)
+    """)
+    suspend fun update(
+        id: String,
+        barcode: String,
+        name: String,
+        description: String,
+        price: Double,
+        costPrice: Double,
+        stock: Long,
+        expectedStock: Long,
+        stockEdited: Boolean
+    ): Int
 
     @Query("DELETE FROM product WHERE id = :productId")
     suspend fun deleteById(productId: String)

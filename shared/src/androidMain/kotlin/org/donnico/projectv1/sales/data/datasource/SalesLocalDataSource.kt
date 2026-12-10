@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.data.local.ProductDao
+import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.sales.data.local.SaleDao
 import org.donnico.projectv1.sales.data.mapper.toDomain
 import org.donnico.projectv1.sales.data.mapper.toEntity
@@ -14,7 +15,8 @@ import org.donnico.projectv1.sales.domain.model.Sale
 class SalesLocalDataSource(
     private val saleDao: SaleDao,
     private val productDao: ProductDao,
-    private val database: DonNicoRoomDatabase
+    private val database: DonNicoRoomDatabase,
+    private val productRepository: ProductRepository
 ) {
     suspend fun getSales(): List<Sale> {
         return saleDao.getAll().map { it.toDomain() }
@@ -28,15 +30,16 @@ class SalesLocalDataSource(
         return try {
             database.withTransaction {
                 for (cartItem in cartItems) {
-                    val productEntity = productDao.findByBarcode(cartItem.product.barcode)
+                    val productEntity = productDao.findById(cartItem.product.id)
                         ?: throw IllegalStateException("Producto no encontrado: ${cartItem.product.name}")
 
                     if (productEntity.stock < cartItem.quantity) {
                         throw IllegalStateException("Stock insuficiente para ${productEntity.name} (Disponible: ${productEntity.stock}, Requerido: ${cartItem.quantity})")
                     }
 
-                    val updatedStock = productEntity.stock - cartItem.quantity
-                    productDao.insertOrReplace(productEntity.copy(stock = updatedStock))
+                    if (!productRepository.decreaseStock(productEntity.id, cartItem.quantity)) {
+                        throw IllegalStateException("Stock insuficiente para ${productEntity.name}")
+                    }
                 }
 
                 saleDao.insertSale(sale.toEntity())

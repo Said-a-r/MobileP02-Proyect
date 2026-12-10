@@ -72,7 +72,7 @@ class ProductManagementViewModel(
             is ProductManagementEvent.DescriptionChanged -> editForm { copy(description = event.value) }
             is ProductManagementEvent.PriceChanged -> editForm { copy(price = event.value) }
             is ProductManagementEvent.CostPriceChanged -> editForm { copy(costPrice = event.value) }
-            is ProductManagementEvent.StockChanged -> editForm { copy(stock = event.value) }
+            is ProductManagementEvent.StockChanged -> editForm { copy(stock = event.value, stockEdited = true) }
             ProductManagementEvent.SaveClicked -> saveForm()
             ProductManagementEvent.FormDismissed -> _state.value = _state.value.copy(form = null)
             is ProductManagementEvent.DeleteClicked -> requestDelete(event.productId)
@@ -101,7 +101,7 @@ class ProductManagementViewModel(
                     costPrice = if (form.costPrice.isBlank()) 0.0 else form.costPrice.toAmount() ?: Double.NaN,
                     stock = if (form.stock.isBlank()) 0L else form.stock.trim().toLongOrNull() ?: -1L
                 )
-                when (val result = updateProduct(product)) {
+                when (val result = updateProduct(product, form.original.stock, form.stockEdited)) {
                     ProductUpdateResult.Updated -> null
                     is ProductUpdateResult.Invalid -> result.message
                 }

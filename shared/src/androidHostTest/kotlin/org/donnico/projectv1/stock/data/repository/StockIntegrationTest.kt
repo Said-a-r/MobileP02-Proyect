@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.data.local.ProductEntity
+import org.donnico.projectv1.product.data.datasource.ProductLocalDataSource
 import org.donnico.projectv1.product.data.mapper.toDomain
+import org.donnico.projectv1.product.data.repository.ProductRepositoryImpl
 import org.donnico.projectv1.stock.data.datasource.StockLocalDataSource
 import org.donnico.projectv1.stock.domain.model.StockGender
 import org.donnico.projectv1.stock.domain.usecase.RegisterStockEntryUseCase
@@ -28,8 +30,9 @@ class StockIntegrationTest {
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+        val productRepository = ProductRepositoryImpl(ProductLocalDataSource(database.productDao()))
         repository = StockRepositoryImpl(
-            StockLocalDataSource(database.stockMovementDao(), database.productDao(), database)
+            StockLocalDataSource(database.stockMovementDao(), database.productDao(), database, productRepository)
         )
         register = RegisterStockEntryUseCase(repository)
     }
@@ -77,9 +80,26 @@ class StockIntegrationTest {
     }
 
     @Test
+    fun `entry uses product id after barcode is reassigned`() = runBlocking<Unit> {
+        seed()
+        val selected = database.productDao().findById("p1")!!.toDomain()
+        val productRepository = ProductRepositoryImpl(ProductLocalDataSource(database.productDao()))
+        assertTrue(productRepository.update(selected.copy(barcode = "333"), selected.stock, false))
+        val other = database.productDao().findById("p2")!!.toDomain()
+        assertTrue(productRepository.update(other.copy(barcode = "111"), other.stock, false))
+
+        register("after-edit", selected, 2, StockGender.WOMEN, "38", "maria", "Ana", 1000L).getOrThrow()
+
+        assertEquals(12L, database.productDao().findById("p1")?.stock)
+        assertEquals(4L, database.productDao().findById("p2")?.stock)
+        assertEquals("p1", repository.getMovements().single().productId)
+        assertEquals("333", repository.getMovements().single().productBarcode)
+    }
+
+    @Test
     fun `unknown product fails without saving anything`() = runBlocking<Unit> {
         seed()
-        val ghost = database.productDao().findByBarcode("111")!!.toDomain().copy(barcode = "999", name = "Fantasma")
+        val ghost = database.productDao().findByBarcode("111")!!.toDomain().copy(id = "missing", barcode = "999", name = "Fantasma")
 
         val result = register("m1", ghost, 2, StockGender.WOMEN, "38", "maria", "Ana", 1000L)
 

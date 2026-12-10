@@ -16,7 +16,7 @@ class UpdateAndDeleteProductUseCaseTest {
 
     @Test
     fun `updates product keeping its id`() = runBlocking {
-        val result = update(shoe.copy(barcode = " 779 0000000041 ", name = " Zapatilla nueva "))
+        val result = update(shoe.copy(barcode = " 779 0000000041 ", name = " Zapatilla nueva "), shoe.stock, false)
 
         assertEquals(ProductUpdateResult.Updated, result)
         assertEquals(shoe.copy(barcode = "7790000000041", name = "Zapatilla nueva"), repository.products[0])
@@ -24,7 +24,7 @@ class UpdateAndDeleteProductUseCaseTest {
 
     @Test
     fun `rejects barcode of another product`() = runBlocking {
-        val result = update(shoe.copy(barcode = sandal.barcode))
+        val result = update(shoe.copy(barcode = sandal.barcode), shoe.stock, false)
 
         assertIs<ProductUpdateResult.Invalid>(result)
         assertEquals(listOf(shoe, sandal), repository.products)
@@ -41,7 +41,7 @@ class UpdateAndDeleteProductUseCaseTest {
             shoe.copy(stock = -1)
         )
 
-        invalid.forEach { assertIs<ProductUpdateResult.Invalid>(update(it)) }
+        invalid.forEach { assertIs<ProductUpdateResult.Invalid>(update(it, shoe.stock, false)) }
         assertEquals(listOf(shoe, sandal), repository.products)
     }
 
@@ -61,8 +61,9 @@ class UpdateAndDeleteProductUseCaseTest {
             products.add(product)
         }
 
-        override suspend fun update(product: Product) {
+        override suspend fun update(product: Product, expectedStock: Long, stockEdited: Boolean): Boolean {
             products[products.indexOfFirst { it.id == product.id }] = product
+            return true
         }
 
         override suspend fun delete(productId: String) {

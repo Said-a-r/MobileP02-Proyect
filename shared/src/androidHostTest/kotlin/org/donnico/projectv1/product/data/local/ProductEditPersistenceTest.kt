@@ -8,6 +8,7 @@ import org.robolectric.RobolectricTestRunner
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertNull
 
 @RunWith(RobolectricTestRunner::class)
 class ProductEditPersistenceTest {
@@ -24,7 +25,7 @@ class ProductEditPersistenceTest {
         var database = openDatabase()
         database.productDao().insertOrReplace(shoe)
         database.productDao().insertOrReplace(sandal)
-        database.productDao().update(shoe.copy(name = "Zapatilla editada"))
+        database.productDao().updateProduct(shoe.copy(name = "Zapatilla editada"), shoe.stock, false)
         database.productDao().deleteById(sandal.id)
         database.close()
 
@@ -43,7 +44,7 @@ class ProductEditPersistenceTest {
             database.productDao().insertOrReplace(shoe)
             database.productDao().insertOrReplace(sandal)
 
-            assertFails { database.productDao().update(shoe.copy(barcode = sandal.barcode)) }
+            assertFails { database.productDao().updateProduct(shoe.copy(barcode = sandal.barcode), shoe.stock, false) }
 
             assertEquals(2L, database.productDao().countProducts())
         } finally {
@@ -68,4 +69,59 @@ class ProductEditPersistenceTest {
             database.close()
         }
     }
+
+    @Test
+    fun editingOtherFieldsKeepsCurrentStockAndEditingStockDetectsConflict() = runBlocking {
+        val database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+        try {
+            val dao = database.productDao()
+            dao.insertOrReplace(shoe)
+            dao.adjustStock(shoe.id, -2)
+
+            assertEquals(1, dao.updateProduct(shoe.copy(name = "Nombre nuevo"), shoe.stock, false))
+            assertEquals(10L, dao.findById(shoe.id)?.stock)
+            assertEquals("Nombre nuevo", dao.findById(shoe.id)?.name)
+
+            assertEquals(0, dao.updateProduct(shoe.copy(stock = 20), shoe.stock, true))
+            assertEquals(10L, dao.findById(shoe.id)?.stock)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun deletingEveryProductDoesNotRecreateDemoProducts() = runBlocking {
+        val databaseName = "product-seed-test.db"
+        context.deleteDatabase(databaseName)
+        fun openDatabase() = Room.databaseBuilder(context, DonNicoRoomDatabase::class.java, databaseName)
+            .addCallback(DemoProductSeedCallback)
+            .build()
+
+        var database = openDatabase()
+        try {
+            assertEquals(3L, database.productDao().countProducts())
+            database.productDao().getAll().forEach { database.productDao().deleteById(it.id) }
+            assertEquals(0L, database.productDao().countProducts())
+        } finally {
+            database.close()
+        }
+
+        database = openDatabase()
+        try {
+            assertEquals(0L, database.productDao().countProducts())
+            assertNull(database.productDao().findByBarcode("7790000000010"))
+        } finally {
+            database.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
+
+    private suspend fun ProductDao.updateProduct(
+        product: ProductEntity,
+        expectedStock: Long,
+        stockEdited: Boolean
+    ): Int = update(
+        product.id, product.barcode, product.name, product.description,
+        product.price, product.costPrice, product.stock, expectedStock, stockEdited
+    )
 }

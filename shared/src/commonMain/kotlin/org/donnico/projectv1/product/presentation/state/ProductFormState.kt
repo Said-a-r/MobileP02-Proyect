@@ -10,6 +10,7 @@ data class ProductFormState(
     val price: String = original.price.toString(),
     val costPrice: String = original.costPrice.toString(),
     val stock: String = original.stock.toString(),
+    val stockEdited: Boolean = false,
     val isSaving: Boolean = false,
     val error: String? = null
 )

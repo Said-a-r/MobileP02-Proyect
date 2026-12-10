@@ -5,6 +5,7 @@ import androidx.room.Room
 import org.donnico.projectv1.auth.data.datasource.RoomUserLocalDataSource
 import org.donnico.projectv1.auth.data.datasource.UserLocalDataSource
 import org.donnico.projectv1.product.data.datasource.ProductLocalDataSource
+import org.donnico.projectv1.product.data.local.DemoProductSeedCallback
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.data.repository.ProductRepositoryImpl
 import org.donnico.projectv1.product.domain.repository.ProductRepository
@@ -22,7 +23,7 @@ actual fun platformDataModule() = module {
             get<Context>(),
             DonNicoRoomDatabase::class.java,
             "donnico_room.db"
-        ).fallbackToDestructiveMigration().build()
+        ).addCallback(DemoProductSeedCallback).fallbackToDestructiveMigration().build()
     }
 
     single { get<DonNicoRoomDatabase>().productDao() }
@@ -35,9 +36,9 @@ actual fun platformDataModule() = module {
 
     single<UserLocalDataSource> { RoomUserLocalDataSource(get()) }
 
-    single { SalesLocalDataSource(get(), get(), get()) }
+    single { SalesLocalDataSource(get(), get(), get(), get()) }
     single<SalesRepository> { SalesRepositoryImpl(get()) }
 
-    single { StockLocalDataSource(get(), get(), get()) }
+    single { StockLocalDataSource(get(), get(), get(), get()) }
     single<StockRepository> { StockRepositoryImpl(get()) }
 }

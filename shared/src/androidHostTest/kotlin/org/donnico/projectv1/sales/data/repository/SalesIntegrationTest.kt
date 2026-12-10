@@ -7,7 +7,9 @@ import org.donnico.projectv1.auth.data.local.UserEntity
 import org.donnico.projectv1.auth.domain.model.UserRole
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.data.local.ProductEntity
+import org.donnico.projectv1.product.data.datasource.ProductLocalDataSource
 import org.donnico.projectv1.product.data.mapper.toDomain
+import org.donnico.projectv1.product.data.repository.ProductRepositoryImpl
 import org.donnico.projectv1.sales.data.datasource.SalesLocalDataSource
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
@@ -21,6 +23,40 @@ import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 class SalesIntegrationTest {
+
+    @Test
+    fun checkoutUsesProductIdAfterBarcodeIsReassigned() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+        try {
+            val productDao = database.productDao()
+            productDao.insertOrReplace(ProductEntity("p1", "111", "Zapatilla", "", 100.0, 50.0, 5, 1))
+            productDao.insertOrReplace(ProductEntity("p2", "222", "Sandalia", "", 80.0, 40.0, 7, 1))
+            val selected = productDao.findById("p1")!!.toDomain()
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(productDao))
+
+            assertTrue(productRepository.update(selected.copy(barcode = "333"), selected.stock, false))
+            val other = productDao.findById("p2")!!.toDomain()
+            assertTrue(productRepository.update(other.copy(barcode = "111"), other.stock, false))
+
+            val salesRepository = SalesRepositoryImpl(
+                SalesLocalDataSource(database.saleDao(), productDao, database, productRepository)
+            )
+            val result = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())(
+                saleId = "sale-after-edit",
+                sellerUsername = "admin",
+                cartItems = listOf(CartItem(selected, 2)),
+                discountType = DiscountType.None,
+                timestamp = 1000L
+            )
+
+            assertTrue(result.isSuccess)
+            assertEquals(3L, productDao.findById("p1")?.stock)
+            assertEquals(7L, productDao.findById("p2")?.stock)
+        } finally {
+            database.close()
+        }
+    }
 
     @Test
     fun successfulCheckoutWithAdminAndEmployeeAppliesDiscountAndDecrementsStock() = runBlocking {
@@ -38,7 +74,8 @@ class SalesIntegrationTest {
             productDao.insertOrReplace(ProductEntity("p1", "111", "Zapatilla Nike", "Desc", 200.0, 100.0, 10, 2))
             productDao.insertOrReplace(ProductEntity("p2", "222", "Zapatilla Adidas", "Desc", 150.0, 75.0, 5, 2))
 
-            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database)
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(productDao))
+            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database, productRepository)
             val salesRepository = SalesRepositoryImpl(salesLocalDataSource)
             val checkoutUseCase = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
 
@@ -97,7 +134,8 @@ class SalesIntegrationTest {
             productDao.insertOrReplace(ProductEntity("p1", "111", "Zapatilla", "Desc", 100.0, 50.0, 5, 2))
             productDao.insertOrReplace(ProductEntity("p2", "222", "Sandalia", "Desc", 80.0, 40.0, 1, 1))
 
-            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database)
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(productDao))
+            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database, productRepository)
             val salesRepository = SalesRepositoryImpl(salesLocalDataSource)
             val checkoutUseCase = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
 
