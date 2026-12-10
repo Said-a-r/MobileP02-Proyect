@@ -64,4 +64,67 @@
     <string name="employee_created">Employee created. They can now sign in as %1$s.</string>
     <string name="employee_deactivated">%1$s was deactivated</string>
     <string name="employee_reactivated">%1$s was reactivated</string>
+
+    <string name="product_model_count">Registered models: %1$d</string>
+    <string name="product_search">Search products</string>
+    <string name="product_search_hint">Name or barcode</string>
+    <string name="product_loading">Loading products…</string>
+    <string name="product_empty">No products found</string>
+    <string name="product_barcode_value">Barcode %1$s</string>
+    <string name="product_stock_pairs">Pairs: %1$d</string>
+    <string name="product_edit">Edit</string>
+    <string name="product_confirm">Confirm</string>
+    <string name="product_delete">Delete</string>
+    <string name="product_error_load">Unable to load products</string>
+    <string name="product_error_delete">Unable to delete the product</string>
+
+    <string name="product_edit_title">Edit product</string>
+    <string name="product_cancel">Cancel</string>
+    <string name="product_save_changes">Save changes</string>
+    <string name="product_barcode_required">BARCODE *</string>
+    <string name="product_name_required">NAME *</string>
+    <string name="product_description">DESCRIPTION</string>
+    <string name="product_sale_price">SALE PRICE (Bs) *</string>
+    <string name="product_cost_price">COST PRICE (Bs)</string>
+    <string name="product_stock">STOCK</string>
+
+    <string name="product_error_barcode">Enter a barcode</string>
+    <string name="product_error_name">Enter the product name</string>
+    <string name="product_error_price">Enter a valid price</string>
+    <string name="product_error_cost">Enter a valid cost</string>
+    <string name="product_error_stock">Enter a valid stock quantity</string>
+    <string name="product_error_duplicate">This barcode is already registered</string>
+    <string name="product_error_changed">The product changed. Open it again.</string>
+    <string name="product_error_save">Unable to save the product</string>
+
+    <string name="product_add">Add product</string>
+    <string name="product_add_hint">Scan the barcode and fill in the product details.</string>
+    <string name="product_manual_entry">Manual entry</string>
+    <string name="product_barcode">BARCODE</string>
+    <string name="product_continue">Continue</string>
+    <string name="product_details">Product details</string>
+    <string name="product_name_hint">Product name</string>
+    <string name="product_saving">Saving…</string>
+    <string name="product_save">Save product</string>
+    <string name="product_show">View product</string>
+    <string name="product_scan_again">Scan another barcode</string>
+    <string name="product_error_scan_first">Scan a barcode first</string>
+    <string name="product_error_add">Unable to add the product</string>
+    <string name="product_added">Product added to the catalog</string>
+
+    <string name="product_searching_barcode">Looking up barcode…</string>
+    <string name="product_scanning_barcode">Scanning for a barcode</string>
+    <string name="product_scanner_hint">Scan a barcode or enter it manually</string>
+    <string name="product_found">PRODUCT FOUND</string>
+    <string name="product_price">Price</string>
+    <string name="product_current_stock">Current stock</string>
+    <string name="product_manual_lookup">Manual lookup</string>
+    <string name="product_looking_up">Looking up…</string>
+    <string name="product_lookup">Look up</string>
+    <string name="product_error_lookup_barcode">Enter a barcode to look up the product</string>
+    <string name="product_error_not_found">Product not found</string>
+    <string name="product_error_lookup">Unable to look up the product. Try again.</string>
+
+    <string name="product_enable_camera">Activar cámara</string>
+    <string name="product_manually_added_description">Product added manually</string>
 </resources>

@@ -17,6 +17,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.home_scanner
+import donnico.shared.generated.resources.product_barcode
+import donnico.shared.generated.resources.product_barcode_value
+import donnico.shared.generated.resources.product_current_stock
+import donnico.shared.generated.resources.product_error_lookup
+import donnico.shared.generated.resources.product_error_lookup_barcode
+import donnico.shared.generated.resources.product_error_not_found
+import donnico.shared.generated.resources.product_found
+import donnico.shared.generated.resources.product_lookup
+import donnico.shared.generated.resources.product_looking_up
+import donnico.shared.generated.resources.product_manual_lookup
+import donnico.shared.generated.resources.product_price
+import donnico.shared.generated.resources.product_scan_again
+import donnico.shared.generated.resources.product_scanner_hint
+import donnico.shared.generated.resources.product_scanning_barcode
+import donnico.shared.generated.resources.product_searching_barcode
+import donnico.shared.generated.resources.product_show
+import donnico.shared.generated.resources.product_stock_pairs
 import org.donnico.projectv1.designsystem.components.DonNicoBadge
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
@@ -35,7 +54,9 @@ import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.scanner.presentation.camera.BarcodeCameraScanner
 import org.donnico.projectv1.scanner.presentation.viewmodel.ProductScannerEvent
 import org.donnico.projectv1.scanner.presentation.viewmodel.ProductScannerViewModel
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import donnico.shared.generated.resources.product_manually_added_description
 
 @Composable
 fun ProductScannerScreen(
@@ -50,7 +71,8 @@ fun ProductScannerScreen(
             .padding(DonNicoSpacing.Large),
         verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large),
     ) {
-        DonNicoHeader(title = "Escáner de productos")
+        DonNicoHeader(title = stringResource(Res.string.home_scanner))
+
         if (state.isCameraScanning) {
             DonNicoScanFrame {
                 BarcodeCameraScanner(
@@ -61,7 +83,7 @@ fun ProductScannerScreen(
             }
         } else {
             DonNicoSecondaryButton(
-                label = "Escanear otro código",
+                label = stringResource(Res.string.product_scan_again),
                 onClick = { viewModel.onEvent(ProductScannerEvent.StartCameraScan) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !state.isLoading,
@@ -100,12 +122,32 @@ private fun ScannerResult(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DonNicoLoadingIndicator()
-                Text("Buscando código…", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = stringResource(Res.string.product_searching_barcode),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
-            isScanning -> Text("Buscando código", style = MaterialTheme.typography.titleSmall)
+
+            isScanning -> Text(
+                text = stringResource(Res.string.product_scanning_barcode),
+                style = MaterialTheme.typography.titleSmall,
+            )
+
             product != null -> ProductResult(product, onShowProduct)
-            message != null -> DonNicoMessage(message, DonNicoStatus.Error)
-            else -> DonNicoEmptyState("Escanea un código o ingrésalo manualmente")
+
+            message != null -> {
+                val errorResource = when (message) {
+                    "Ingresa un codigo de barras para realizar la consulta" ->
+                        Res.string.product_error_lookup_barcode
+                    "El producto no fue encontrado" ->
+                        Res.string.product_error_not_found
+                    else -> Res.string.product_error_lookup
+                }
+
+                DonNicoMessage(stringResource(errorResource), DonNicoStatus.Error)
+            }
+
+            else -> DonNicoEmptyState(stringResource(Res.string.product_scanner_hint))
         }
     }
 }
@@ -113,26 +155,36 @@ private fun ScannerResult(
 @Composable
 private fun ProductResult(product: Product, onShowProduct: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium)) {
-        DonNicoBadge("PRODUCTO ENCONTRADO", status = DonNicoStatus.Success)
+        DonNicoBadge(
+            label = stringResource(Res.string.product_found),
+            status = DonNicoStatus.Success,
+        )
+
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)) {
             Text(product.name, style = MaterialTheme.typography.titleLarge)
+
             if (product.description.isNotBlank()) {
                 Text(
-                    text = product.description,
+                    text = if (product.description == "Producto agregado manualmente") {
+                        stringResource(Res.string.product_manually_added_description)
+                    } else {
+                        product.description
+                    },
                     color = DonNicoColors.TextMuted,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
         }
+
         Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
             ProductFact(
-                label = "Precio",
+                label = stringResource(Res.string.product_price),
                 value = "Bs ${product.price.toInt()}",
                 modifier = Modifier.weight(1f),
             )
             ProductFact(
-                label = "Stock actual",
-                value = "${product.stock} pares",
+                label = stringResource(Res.string.product_current_stock),
+                value = stringResource(Res.string.product_stock_pairs, product.stock),
                 modifier = Modifier.weight(1f),
                 valueColor = if (product.stock > 0) {
                     DonNicoColors.OnSuccessContainer
@@ -141,13 +193,15 @@ private fun ProductResult(product: Product, onShowProduct: (String) -> Unit) {
                 },
             )
         }
+
         Text(
-            text = "Código ${product.barcode}",
+            text = stringResource(Res.string.product_barcode_value, product.barcode),
             color = DonNicoColors.TextMuted,
             style = DonNicoCodeStyle,
         )
+
         DonNicoPrimaryButton(
-            label = "Mostrar producto",
+            label = stringResource(Res.string.product_show),
             onClick = { onShowProduct(product.barcode) },
             modifier = Modifier.fillMaxWidth(),
         )
@@ -178,19 +232,27 @@ private fun ManualLookup(
     onBarcodeChanged: (String) -> Unit,
     onSearchRequested: () -> Unit,
 ) {
+    val lookupLabel = if (isLoading) Res.string.product_looking_up else Res.string.product_lookup
+
     DonNicoCard(
         modifier = Modifier.fillMaxWidth(),
-        header = { Text("Consulta manual", style = MaterialTheme.typography.titleSmall) },
+        header = {
+            Text(
+                text = stringResource(Res.string.product_manual_lookup),
+                style = MaterialTheme.typography.titleSmall,
+            )
+        },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium)) {
             DonNicoTextField(
                 value = barcode,
                 onValueChange = onBarcodeChanged,
-                label = "CÓDIGO DE BARRAS",
+                label = stringResource(Res.string.product_barcode),
                 placeholder = "7790000000010",
             )
+
             DonNicoPrimaryButton(
-                label = if (isLoading) "Consultando…" else "Consultar",
+                label = stringResource(lookupLabel),
                 onClick = onSearchRequested,
                 modifier = Modifier.fillMaxWidth(),
                 loading = isLoading,

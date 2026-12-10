@@ -15,6 +15,27 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.product_add
+import donnico.shared.generated.resources.product_add_hint
+import donnico.shared.generated.resources.product_added
+import donnico.shared.generated.resources.product_barcode
+import donnico.shared.generated.resources.product_barcode_value
+import donnico.shared.generated.resources.product_continue
+import donnico.shared.generated.resources.product_details
+import donnico.shared.generated.resources.product_error_add
+import donnico.shared.generated.resources.product_error_duplicate
+import donnico.shared.generated.resources.product_error_name
+import donnico.shared.generated.resources.product_error_price
+import donnico.shared.generated.resources.product_error_scan_first
+import donnico.shared.generated.resources.product_manual_entry
+import donnico.shared.generated.resources.product_name_hint
+import donnico.shared.generated.resources.product_name_required
+import donnico.shared.generated.resources.product_sale_price
+import donnico.shared.generated.resources.product_save
+import donnico.shared.generated.resources.product_saving
+import donnico.shared.generated.resources.product_scan_again
+import donnico.shared.generated.resources.product_show
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
@@ -29,6 +50,7 @@ import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.product.presentation.viewmodel.ProductRegistrationEvent
 import org.donnico.projectv1.product.presentation.viewmodel.ProductRegistrationViewModel
 import org.donnico.projectv1.scanner.presentation.camera.BarcodeCameraScanner
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -45,32 +67,44 @@ fun ProductRegistrationScreen(
         verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large),
     ) {
         DonNicoHeader(
-            title = "Añadir producto",
-            subtitle = "Escanea el código y completa los datos del producto.",
+            title = stringResource(Res.string.product_add),
+            subtitle = stringResource(Res.string.product_add_hint),
         )
 
         if (state.isCameraScanning) {
             DonNicoScanFrame {
                 BarcodeCameraScanner(
                     isScanning = true,
-                    onBarcodeDetected = { viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(it)) },
+                    onBarcodeDetected = { barcode ->
+                        viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(barcode))
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
             }
+
             DonNicoCard(
                 modifier = Modifier.fillMaxWidth(),
-                header = { Text("Entrada manual", style = MaterialTheme.typography.titleSmall) },
+                header = {
+                    Text(
+                        text = stringResource(Res.string.product_manual_entry),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                },
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium)) {
                     DonNicoTextField(
                         value = state.barcode,
-                        onValueChange = { viewModel.onEvent(ProductRegistrationEvent.BarcodeChanged(it)) },
-                        label = "CÓDIGO DE BARRAS",
+                        onValueChange = { barcode ->
+                            viewModel.onEvent(ProductRegistrationEvent.BarcodeChanged(barcode))
+                        },
+                        label = stringResource(Res.string.product_barcode),
                         placeholder = "7790000000010",
                     )
                     DonNicoPrimaryButton(
-                        label = "Continuar",
-                        onClick = { viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(state.barcode)) },
+                        label = stringResource(Res.string.product_continue),
+                        onClick = {
+                            viewModel.onEvent(ProductRegistrationEvent.BarcodeScanned(state.barcode))
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = state.barcode.isNotBlank(),
                     )
@@ -110,46 +144,79 @@ private fun RegistrationForm(
     onShowProduct: () -> Unit,
     onScanAnotherCode: () -> Unit,
 ) {
+    val saveLabel = if (isSaving) Res.string.product_saving else Res.string.product_save
+
     DonNicoCard(
         modifier = Modifier.fillMaxWidth(),
-        header = { Text("Datos del producto", style = MaterialTheme.typography.titleSmall) },
+        header = {
+            Text(
+                text = stringResource(Res.string.product_details),
+                style = MaterialTheme.typography.titleSmall,
+            )
+        },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium)) {
-            Text("Código $barcode", color = DonNicoColors.TextMuted, style = DonNicoCodeStyle)
+            Text(
+                text = stringResource(Res.string.product_barcode_value, barcode),
+                color = DonNicoColors.TextMuted,
+                style = DonNicoCodeStyle,
+            )
+
             DonNicoTextField(
                 value = name,
                 onValueChange = onNameChanged,
-                label = "NOMBRE *",
-                placeholder = "Nombre del producto",
+                label = stringResource(Res.string.product_name_required),
+                placeholder = stringResource(Res.string.product_name_hint),
                 enabled = !isSaving,
             )
+
             DonNicoTextField(
                 value = price,
                 onValueChange = onPriceChanged,
-                label = "PRECIO DE VENTA (Bs) *",
+                label = stringResource(Res.string.product_sale_price),
                 placeholder = "0",
                 enabled = !isSaving,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             )
+
             if (message != null) {
-                DonNicoMessage(message, if (isSaved) DonNicoStatus.Success else DonNicoStatus.Error)
+                val messageResource = when {
+                    isSaved -> Res.string.product_added
+                    message == "Primero escanea un codigo de barras" ->
+                        Res.string.product_error_scan_first
+                    message == "Ingresa el nombre del producto" ->
+                        Res.string.product_error_name
+                    message == "Ingresa un precio valido" ->
+                        Res.string.product_error_price
+                    message == "Este código ya está registrado" ->
+                        Res.string.product_error_duplicate
+                    else -> Res.string.product_error_add
+                }
+
+                DonNicoMessage(
+                    stringResource(messageResource),
+                    if (isSaved) DonNicoStatus.Success else DonNicoStatus.Error,
+                )
             }
+
             DonNicoPrimaryButton(
-                label = if (isSaving) "Guardando…" else "Guardar producto",
+                label = stringResource(saveLabel),
                 onClick = onSaveRequested,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !isSaved,
                 loading = isSaving,
             )
+
             if (isSaved) {
                 DonNicoSecondaryButton(
-                    label = "Mostrar producto",
+                    label = stringResource(Res.string.product_show),
                     onClick = onShowProduct,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+
             DonNicoSecondaryButton(
-                label = "Escanear otro código",
+                label = stringResource(Res.string.product_scan_again),
                 onClick = onScanAnotherCode,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !isSaving,

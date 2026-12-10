@@ -64,4 +64,67 @@
     <string name="employee_created">Empleado creado. Ya puede ingresar como %1$s.</string>
     <string name="employee_deactivated">Se desactivó a %1$s</string>
     <string name="employee_reactivated">Se reactivó a %1$s</string>
+
+    <string name="product_model_count">Modelos registrados: %1$d</string>
+    <string name="product_search">Buscar producto</string>
+    <string name="product_search_hint">Nombre o código</string>
+    <string name="product_loading">Cargando productos…</string>
+    <string name="product_empty">No se encontraron productos</string>
+    <string name="product_barcode_value">Código %1$s</string>
+    <string name="product_stock_pairs">Pares: %1$d</string>
+    <string name="product_edit">Editar</string>
+    <string name="product_confirm">Confirmar</string>
+    <string name="product_delete">Eliminar</string>
+    <string name="product_error_load">No se pudieron cargar los productos</string>
+    <string name="product_error_delete">No se pudo eliminar el producto</string>
+
+    <string name="product_edit_title">Editar producto</string>
+    <string name="product_cancel">Cancelar</string>
+    <string name="product_save_changes">Guardar cambios</string>
+    <string name="product_barcode_required">CÓDIGO DE BARRAS *</string>
+    <string name="product_name_required">NOMBRE *</string>
+    <string name="product_description">DESCRIPCIÓN</string>
+    <string name="product_sale_price">PRECIO DE VENTA (Bs) *</string>
+    <string name="product_cost_price">PRECIO DE COSTO (Bs)</string>
+    <string name="product_stock">STOCK</string>
+
+    <string name="product_error_barcode">Ingresa el código de barras</string>
+    <string name="product_error_name">Ingresa el nombre del producto</string>
+    <string name="product_error_price">Ingresa un precio válido</string>
+    <string name="product_error_cost">Ingresa un costo válido</string>
+    <string name="product_error_stock">Ingresa una cantidad de stock válida</string>
+    <string name="product_error_duplicate">Este código ya está registrado</string>
+    <string name="product_error_changed">El producto cambió. Vuelve a abrirlo.</string>
+    <string name="product_error_save">No se pudo guardar el producto</string>
+
+    <string name="product_add">Añadir producto</string>
+    <string name="product_add_hint">Escanea el código y completa los datos del producto.</string>
+    <string name="product_manual_entry">Entrada manual</string>
+    <string name="product_barcode">CÓDIGO DE BARRAS</string>
+    <string name="product_continue">Continuar</string>
+    <string name="product_details">Datos del producto</string>
+    <string name="product_name_hint">Nombre del producto</string>
+    <string name="product_saving">Guardando…</string>
+    <string name="product_save">Guardar producto</string>
+    <string name="product_show">Mostrar producto</string>
+    <string name="product_scan_again">Escanear otro código</string>
+    <string name="product_error_scan_first">Primero escanea un código de barras</string>
+    <string name="product_error_add">No se pudo agregar el producto</string>
+    <string name="product_added">Producto agregado al catálogo</string>
+
+    <string name="product_searching_barcode">Buscando código…</string>
+    <string name="product_scanning_barcode">Buscando código</string>
+    <string name="product_scanner_hint">Escanea un código o ingrésalo manualmente</string>
+    <string name="product_found">PRODUCTO ENCONTRADO</string>
+    <string name="product_price">Precio</string>
+    <string name="product_current_stock">Stock actual</string>
+    <string name="product_manual_lookup">Consulta manual</string>
+    <string name="product_looking_up">Consultando…</string>
+    <string name="product_lookup">Consultar</string>
+    <string name="product_error_lookup_barcode">Ingresa un código de barras para realizar la consulta</string>
+    <string name="product_error_not_found">No se encontró el producto</string>
+    <string name="product_error_lookup">No se pudo consultar el producto. Intenta de nuevo.</string>
+
+    <string name="product_enable_camera">Activar cámara</string>
+    <string name="product_manually_added_description">Producto agregado manualmente</string>
 </resources>
