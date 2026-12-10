@@ -48,7 +48,7 @@ class ProductManagementViewModel(
 
     fun refresh() {
         viewModelScope.launch {
-            _state.value = _state.value.copy(isLoading = true, error = null)
+            _state.value = _state.value.copy(isLoading = true, error = null, pendingDeleteId = null)
             try {
                 _state.value = _state.value.copy(products = listProducts(), isLoading = false)
             } catch (_: Exception) {
