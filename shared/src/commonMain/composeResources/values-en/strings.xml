@@ -127,4 +127,38 @@
 
     <string name="product_enable_camera">Activar cámara</string>
     <string name="product_manually_added_description">Product added manually</string>
+
+    <string name="stock_subtitle">Record incoming footwear</string>
+    <string name="stock_dismiss_error">Dismiss error</string>
+    <string name="stock_movements">STOCK MOVEMENTS</string>
+    <string name="stock_empty">No stock movements recorded yet</string>
+    <string name="stock_form_title">RECORD FOOTWEAR STOCK ENTRY</string>
+    <string name="stock_model">Footwear model</string>
+    <string name="stock_model_hint">Search footwear models…</string>
+    <string name="stock_current">Current stock: %1$d pairs</string>
+    <string name="stock_current_total">Current total stock: %1$d pairs</string>
+    <string name="stock_resulting">Resulting stock: %1$d pairs</string>
+    <string name="stock_section">Section</string>
+    <string name="stock_gender_women">Women</string>
+    <string name="stock_gender_men">Men</string>
+    <string name="stock_size">Size</string>
+    <string name="stock_size_value">Size %1$s</string>
+    <string name="stock_size_and_gender">Size %1$s — %2$s</string>
+    <string name="stock_pair_quantity">Number of pairs</string>
+    <string name="stock_quantity">Quantity</string>
+    <string name="stock_decrease">Decrease quantity</string>
+    <string name="stock_increase">Increase quantity</string>
+    <string name="stock_confirm">Confirm stock entry</string>
+    <string name="stock_movement_quantity">+%1$d</string>
+    <string name="stock_registered">Stock entry recorded</string>
+    <string name="stock_error_model">Select a footwear model</string>
+    <string name="stock_error_size">Select a size</string>
+    <string name="stock_error_quantity">Quantity must be greater than zero</string>
+    <string name="stock_error_session">No active session</string>
+    <string name="stock_error_user">Invalid user</string>
+    <string name="stock_error_max_quantity">Quantity cannot exceed %1$s pairs per entry</string>
+    <string name="stock_error_invalid_size">Invalid size for the selected section</string>
+    <string name="stock_error_movements">Unable to load stock movements</string>
+    <string name="stock_error_products">Unable to load products</string>
+    <string name="stock_error_save">Unable to record the stock entry</string>
 </resources>

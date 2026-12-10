@@ -127,4 +127,38 @@
 
     <string name="product_enable_camera">Activar cámara</string>
     <string name="product_manually_added_description">Producto agregado manualmente</string>
+
+    <string name="stock_subtitle">Registrar ingreso de calzado</string>
+    <string name="stock_dismiss_error">Descartar error</string>
+    <string name="stock_movements">MOVIMIENTOS REGISTRADOS</string>
+    <string name="stock_empty">No hay movimientos registrados aún</string>
+    <string name="stock_form_title">REGISTRAR ENTRADA DE CALZADO</string>
+    <string name="stock_model">Modelo de calzado</string>
+    <string name="stock_model_hint">Buscar modelo de calzado…</string>
+    <string name="stock_current">Stock actual: %1$d pares</string>
+    <string name="stock_current_total">Stock total actual: %1$d pares</string>
+    <string name="stock_resulting">Stock resultante: %1$d pares</string>
+    <string name="stock_section">Sección</string>
+    <string name="stock_gender_women">Dama</string>
+    <string name="stock_gender_men">Caballero</string>
+    <string name="stock_size">Talle</string>
+    <string name="stock_size_value">Talle %1$s</string>
+    <string name="stock_size_and_gender">Talle %1$s — %2$s</string>
+    <string name="stock_pair_quantity">Cantidad de pares</string>
+    <string name="stock_quantity">Cantidad</string>
+    <string name="stock_decrease">Disminuir cantidad</string>
+    <string name="stock_increase">Aumentar cantidad</string>
+    <string name="stock_confirm">Confirmar entrada de stock</string>
+    <string name="stock_movement_quantity">+%1$d</string>
+    <string name="stock_registered">Entrada de stock registrada</string>
+    <string name="stock_error_model">Selecciona un modelo de calzado</string>
+    <string name="stock_error_size">Selecciona un talle</string>
+    <string name="stock_error_quantity">La cantidad debe ser mayor a cero</string>
+    <string name="stock_error_session">No hay una sesión activa</string>
+    <string name="stock_error_user">Usuario no válido</string>
+    <string name="stock_error_max_quantity">La cantidad no puede superar %1$s pares por entrada</string>
+    <string name="stock_error_invalid_size">Talle no válido para la sección seleccionada</string>
+    <string name="stock_error_movements">No se pudieron cargar los movimientos</string>
+    <string name="stock_error_products">No se pudieron cargar los productos</string>
+    <string name="stock_error_save">No se pudo registrar la entrada</string>
 </resources>
