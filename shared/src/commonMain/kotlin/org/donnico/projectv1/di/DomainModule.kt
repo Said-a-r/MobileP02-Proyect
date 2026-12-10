@@ -14,6 +14,8 @@ import org.donnico.projectv1.sales.domain.usecase.CalculateSaleTotalsUseCase
 import org.donnico.projectv1.sales.domain.usecase.CheckoutSaleUseCase
 import org.donnico.projectv1.sales.domain.usecase.GetSalesUseCase
 import org.donnico.projectv1.sales.domain.usecase.ObserveSalesUseCase
+import org.donnico.projectv1.stock.domain.usecase.ObserveStockMovementsUseCase
+import org.donnico.projectv1.stock.domain.usecase.RegisterStockEntryUseCase
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
@@ -32,4 +34,6 @@ val domainModule = module {
     singleOf(::CheckoutSaleUseCase)
     singleOf(::GetSalesUseCase)
     singleOf(::ObserveSalesUseCase)
+    singleOf(::RegisterStockEntryUseCase)
+    singleOf(::ObserveStockMovementsUseCase)
 }

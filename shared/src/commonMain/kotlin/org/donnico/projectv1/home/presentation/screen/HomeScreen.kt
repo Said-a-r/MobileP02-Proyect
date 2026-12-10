@@ -35,6 +35,7 @@ import org.donnico.projectv1.product.presentation.screen.ProductManagementScreen
 import org.donnico.projectv1.product.presentation.screen.ProductRegistrationScreen
 import org.donnico.projectv1.sales.presentation.screen.NewSaleScreen
 import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
+import org.donnico.projectv1.stock.presentation.screen.StockEntryScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -114,6 +115,7 @@ fun HomeScreen(
                         initialSearch = state.managementSearch,
                     )
                     HomeSection.SALE -> NewSaleScreen()
+                    HomeSection.STOCK -> StockEntryScreen()
                     HomeSection.EMPLOYEES -> EmployeesScreen()
                 }
             }

@@ -11,6 +11,9 @@ import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.sales.data.datasource.SalesLocalDataSource
 import org.donnico.projectv1.sales.data.repository.SalesRepositoryImpl
 import org.donnico.projectv1.sales.domain.repository.SalesRepository
+import org.donnico.projectv1.stock.data.datasource.StockLocalDataSource
+import org.donnico.projectv1.stock.data.repository.StockRepositoryImpl
+import org.donnico.projectv1.stock.domain.repository.StockRepository
 import org.koin.dsl.module
 
 actual fun platformDataModule() = module {
@@ -25,6 +28,7 @@ actual fun platformDataModule() = module {
     single { get<DonNicoRoomDatabase>().productDao() }
     single { get<DonNicoRoomDatabase>().userDao() }
     single { get<DonNicoRoomDatabase>().saleDao() }
+    single { get<DonNicoRoomDatabase>().stockMovementDao() }
 
     single { ProductLocalDataSource(get()) }
     single<ProductRepository> { ProductRepositoryImpl(get()) }
@@ -33,4 +37,7 @@ actual fun platformDataModule() = module {
 
     single { SalesLocalDataSource(get(), get(), get()) }
     single<SalesRepository> { SalesRepositoryImpl(get()) }
+
+    single { StockLocalDataSource(get(), get(), get()) }
+    single<StockRepository> { StockRepositoryImpl(get()) }
 }
