@@ -106,7 +106,8 @@ class SalesIntegrationTest {
 
             val cartItems = listOf(
                 CartItem(product = p1, quantity = 2L),
-                CartItem(product = p2, quantity = 5L)
+                // El carrito conserva un stock antiguo; Room debe detectar el stock real.
+                CartItem(product = p2.copy(stock = 5), quantity = 5L)
             )
 
             val result = checkoutUseCase(
@@ -118,6 +119,10 @@ class SalesIntegrationTest {
             )
 
             assertTrue(result.isFailure)
+            assertEquals(
+                "Stock insuficiente para Sandalia (Disponible: 1, Requerido: 5)",
+                result.exceptionOrNull()?.message
+            )
             assertEquals(0, saleDao.getAll().size)
             assertEquals(5, productDao.findByBarcode("111")?.stock)
             assertEquals(1, productDao.findByBarcode("222")?.stock)

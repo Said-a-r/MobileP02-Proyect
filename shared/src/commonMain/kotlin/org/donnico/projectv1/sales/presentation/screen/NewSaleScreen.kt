@@ -208,12 +208,31 @@ fun NewSaleScreen(
                             Text("Bs ${formatAmount(state.subtotal)}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = DonNicoColors.Text)
                         }
 
-                        // Discount Block (% only)
+                        // Discount Block
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)
                         ) {
-                            Text("DESCUENTO (%)", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.TextMuted)
+                            Text("DESCUENTO", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.TextMuted)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)
+                            ) {
+                                DiscountModeButton(
+                                    label = "Porcentaje",
+                                    selected = state.discountIsPercentage,
+                                    onClick = { viewModel.onEvent(SalesEvent.DiscountTypeSelected(true)) },
+                                    enabled = !state.isSubmitting,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                DiscountModeButton(
+                                    label = "Monto fijo",
+                                    selected = !state.discountIsPercentage,
+                                    onClick = { viewModel.onEvent(SalesEvent.DiscountTypeSelected(false)) },
+                                    enabled = !state.isSubmitting,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
@@ -224,9 +243,15 @@ fun NewSaleScreen(
                                     onValueChange = { viewModel.onEvent(SalesEvent.DiscountInputChanged(it)) },
                                     label = "",
                                     placeholder = "0",
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    enabled = !state.isSubmitting
                                 )
-                                Text("%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.Text)
+                                Text(
+                                    if (state.discountIsPercentage) "%" else "Bs",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = DonNicoColors.Text
+                                )
                             }
                             if (state.discountAmount > 0.0) {
                                 Row(
@@ -265,12 +290,28 @@ fun NewSaleScreen(
                         DonNicoSecondaryButton(
                             label = "Cancelar Venta",
                             onClick = { viewModel.onEvent(SalesEvent.CancelSaleClicked) },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !state.isSubmitting
                         )
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DiscountModeButton(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    enabled: Boolean,
+    modifier: Modifier
+) {
+    if (selected) {
+        DonNicoPrimaryButton(label = label, onClick = onClick, enabled = enabled, modifier = modifier)
+    } else {
+        DonNicoSecondaryButton(label = label, onClick = onClick, enabled = enabled, modifier = modifier)
     }
 }
 
