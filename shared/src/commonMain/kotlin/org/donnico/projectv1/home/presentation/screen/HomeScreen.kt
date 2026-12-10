@@ -21,10 +21,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
+import org.donnico.projectv1.auth.presentation.viewmodel.SessionEvent
+import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
 import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
+import org.donnico.projectv1.designsystem.components.DonNicoDrawerUser
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.donnico.projectv1.employees.presentation.screen.EmployeesScreen
 import org.donnico.projectv1.home.presentation.state.HomeSection
 import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
@@ -34,8 +38,16 @@ import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
+fun HomeScreen(
+    viewModel: HomeViewModel = koinViewModel(),
+    sessionViewModel: SessionViewModel = koinViewModel(),
+) {
     val state by viewModel.state.collectAsState()
+    val currentUser by sessionViewModel.currentUser.collectAsState()
+    val isAdmin = currentUser?.isAdmin == true
+    // Si un empleado entra después de un admin, no debe quedar en una sección solo-admin.
+    val selectedSection = state.selectedSection.takeIf { it != HomeSection.EMPLOYEES || isAdmin }
+        ?: HomeSection.SCANNER
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -43,11 +55,28 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
         drawerState = drawerState,
         gesturesEnabled = true,
         drawerContent = {
-            DonNicoDrawer(title = "Comercial Don Nico", drawerState = drawerState) {
-                HomeSection.entries.forEach { section ->
+            DonNicoDrawer(
+                title = "Comercial Don Nico",
+                subtitle = currentUser?.role?.label,
+                drawerState = drawerState,
+                footer = {
+                    currentUser?.let { user ->
+                        DonNicoDrawerUser(
+                            name = user.name,
+                            role = user.role.label,
+                            onLogout = {
+                                scope.launch { drawerState.close() }
+                                sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
+                            },
+                        )
+                    }
+                },
+            ) {
+                val sections = HomeSection.entries.filter { it != HomeSection.EMPLOYEES || isAdmin }
+                sections.forEach { section ->
                     DonNicoDrawerItem(
                         label = section.title,
-                        selected = state.selectedSection == section,
+                        selected = selectedSection == section,
                         onClick = {
                             viewModel.emitEvent(HomeEvent.SectionSelected(section))
                             scope.launch { drawerState.close() }
@@ -74,7 +103,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
             )
 
             Box(modifier = Modifier.weight(1f)) {
-                when (state.selectedSection) {
+                when (selectedSection) {
                     HomeSection.SCANNER -> ProductScannerScreen(
                         onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
                     )
@@ -84,6 +113,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
                     HomeSection.MANAGEMENT -> ProductManagementScreen(
                         initialSearch = state.managementSearch,
                     )
+                    HomeSection.EMPLOYEES -> EmployeesScreen()
                 }
             }
         }

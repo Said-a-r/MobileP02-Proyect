@@ -4,11 +4,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -17,8 +23,12 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.ic_visibility
+import donnico.shared.generated.resources.ic_visibility_off
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun DonNicoTextField(
@@ -82,6 +92,8 @@ fun DonNicoPasswordField(
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
 ) {
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+
     DonNicoTextField(
         value = value,
         onValueChange = onValueChange,
@@ -92,7 +104,18 @@ fun DonNicoPasswordField(
         isError = isError,
         enabled = enabled,
         keyboardOptions = keyboardOptions,
-        visualTransformation = PasswordVisualTransformation(),
+        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+        trailingIcon = {
+            IconButton(onClick = { passwordVisible = !passwordVisible }, enabled = enabled) {
+                Icon(
+                    painter = painterResource(
+                        if (passwordVisible) Res.drawable.ic_visibility_off else Res.drawable.ic_visibility
+                    ),
+                    contentDescription = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña",
+                    tint = DonNicoColors.TextMuted,
+                )
+            }
+        },
     )
 }
 

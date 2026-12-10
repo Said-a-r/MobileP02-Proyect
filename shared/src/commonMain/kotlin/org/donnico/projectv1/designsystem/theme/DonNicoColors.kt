@@ -22,6 +22,8 @@ object DonNicoColors {
     val Drawer = Color(0xFF2C1A0E)
     val DrawerHighlight = Color(0xFF352011)
     val OnDrawer = Color(0xFFFDF6EE)
+    val OnDrawerMuted = Color(0xFFBF9A72)
+    val DrawerDivider = Color(0x14FFFFFF)
     val SuccessContainer = Color(0xFFE8F5EC)
     val OnSuccessContainer = Color(0xFF315C3B)
     val ErrorContainer = Color(0xFFFFEDEA)

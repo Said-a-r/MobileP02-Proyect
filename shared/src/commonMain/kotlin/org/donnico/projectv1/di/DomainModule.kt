@@ -1,6 +1,12 @@
 package org.donnico.projectv1.di
 
 import org.donnico.projectv1.auth.domain.usecase.LoginUseCase
+import org.donnico.projectv1.auth.domain.usecase.LogoutUseCase
+import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
+import org.donnico.projectv1.employees.domain.usecase.CreateEmployeeUseCase
+import org.donnico.projectv1.employees.domain.usecase.ListEmployeesUseCase
+import org.donnico.projectv1.employees.domain.usecase.SetEmployeeActiveUseCase
+import org.donnico.projectv1.employees.domain.usecase.UpdateEmployeeUseCase
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.SaveProductUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -9,6 +15,12 @@ import org.koin.dsl.module
 
 val domainModule = module {
     singleOf(::LoginUseCase)
+    singleOf(::LogoutUseCase)
+    singleOf(::ObserveSessionUseCase)
+    singleOf(::ListEmployeesUseCase)
+    singleOf(::CreateEmployeeUseCase)
+    singleOf(::UpdateEmployeeUseCase)
+    singleOf(::SetEmployeeActiveUseCase)
     singleOf(::FindProductByBarcodeUseCase)
     singleOf(::SaveProductUseCase)
     singleOf(::ListProductsUseCase)
