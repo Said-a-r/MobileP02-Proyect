@@ -23,7 +23,7 @@ actual fun platformDataModule() = module {
             get<Context>(),
             DonNicoRoomDatabase::class.java,
             "donnico_room.db"
-        ).addCallback(DemoProductSeedCallback).fallbackToDestructiveMigration().build()
+        ).addCallback(DemoProductSeedCallback).fallbackToDestructiveMigration(true).build()
     }
 
     single { get<DonNicoRoomDatabase>().productDao() }

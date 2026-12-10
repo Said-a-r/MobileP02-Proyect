@@ -1,4 +1,5 @@
 package org.donnico.projectv1.home.presentation.screen
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -45,10 +46,10 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val currentUser by sessionViewModel.currentUser.collectAsState()
-    val isAdmin = currentUser?.isAdmin == true
-    // Si un empleado entra después de un admin, no debe quedar en una sección solo-admin.
-    val selectedSection = state.selectedSection.takeIf { it != HomeSection.EMPLOYEES || isAdmin }
-        ?: HomeSection.SCANNER
+    val role = currentUser?.role
+    val visibleSections = HomeSection.forRole(role)
+    val selectedSection = state.selectedSection.takeIf { it.isAllowedFor(role) }
+        ?: HomeSection.defaultFor(role)
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -67,14 +68,14 @@ fun HomeScreen(
                             role = user.role.label,
                             onLogout = {
                                 scope.launch { drawerState.close() }
+                                viewModel.emitEvent(HomeEvent.SectionSelected(HomeSection.SCANNER))
                                 sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
                             },
                         )
                     }
                 },
             ) {
-                val sections = HomeSection.entries.filter { it != HomeSection.EMPLOYEES || isAdmin }
-                sections.forEach { section ->
+                visibleSections.forEach { section ->
                     DonNicoDrawerItem(
                         label = section.title,
                         selected = selectedSection == section,
@@ -106,7 +107,11 @@ fun HomeScreen(
             Box(modifier = Modifier.weight(1f)) {
                 when (selectedSection) {
                     HomeSection.SCANNER -> ProductScannerScreen(
-                        onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
+                        onShowProduct = { barcode ->
+                            if (HomeSection.MANAGEMENT.isAllowedFor(role)) {
+                                viewModel.emitEvent(HomeEvent.ShowProduct(barcode))
+                            }
+                        },
                     )
                     HomeSection.REGISTRATION -> ProductRegistrationScreen(
                         onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
