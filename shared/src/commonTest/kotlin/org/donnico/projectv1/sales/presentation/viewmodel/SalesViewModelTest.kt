@@ -205,6 +205,14 @@ class SalesViewModelTest {
             val idx = mutableProducts.indexOfFirst { it.id == product.id }
             if (idx >= 0) mutableProducts[idx] = product else mutableProducts.add(product)
         }
+
+        override suspend fun update(product: Product) = Unit
+
+        override suspend fun delete(productId: String) = Unit
+
+        override suspend fun increaseStock(productId: String, quantity: Long) = false
+
+        override suspend fun decreaseStock(productId: String, quantity: Long) = false
     }
 
     private class FakeSalesRepository : SalesRepository {

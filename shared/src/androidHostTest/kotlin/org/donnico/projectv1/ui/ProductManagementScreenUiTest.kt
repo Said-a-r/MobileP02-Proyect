@@ -33,7 +33,8 @@ class ProductManagementScreenUiTest {
 
     @Before
     fun setUp() {
-        val viewModel = ProductManagementViewModel(ListProductsUseCase(FakeProductRepository(products)))
+        val repository = FakeProductRepository(products)
+        val viewModel = ProductManagementViewModel(ListProductsUseCase(repository), repository)
         composeRule.setContent {
             DonNicoTheme {
                 ProductManagementScreen(initialSearch = "", viewModel = viewModel)
