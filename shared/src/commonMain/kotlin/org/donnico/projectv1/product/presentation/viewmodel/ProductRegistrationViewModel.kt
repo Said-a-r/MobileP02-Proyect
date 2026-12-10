@@ -2,6 +2,8 @@ package org.donnico.projectv1.product.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -52,6 +54,7 @@ class ProductRegistrationViewModel(
         }
     }
 
+    @OptIn(ExperimentalUuidApi::class)
     private fun saveProduct() {
         val currentState = _state.value
         val name = currentState.name.trim()
@@ -85,7 +88,7 @@ class ProductRegistrationViewModel(
                 }
                 saveProduct(
                     Product(
-                        id = "product-${currentState.barcode}",
+                        id = "product-${Uuid.random()}",
                         barcode = currentState.barcode,
                         name = name,
                         description = "Producto agregado manualmente",

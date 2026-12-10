@@ -25,11 +25,13 @@ import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.components.DonNicoLoadingIndicator
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
 import org.donnico.projectv1.designsystem.components.DonNicoSearchField
+import org.donnico.projectv1.designsystem.components.DonNicoSecondaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoStatus
 import org.donnico.projectv1.designsystem.theme.DonNicoCodeStyle
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.product.domain.model.Product
+import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementEvent
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -55,6 +57,9 @@ fun ProductManagementScreen(
                 title = "Gestión de productos",
                 subtitle = "${state.products.size} modelos registrados",
             )
+        }
+        state.actionError?.let { error ->
+            item { DonNicoMessage(error, DonNicoStatus.Error) }
         }
         item {
             DonNicoSearchField(
@@ -86,14 +91,26 @@ fun ProductManagementScreen(
                     DonNicoEmptyState("No se encontraron productos")
                 }
             }
-            else -> items(state.filteredProducts) { product -> ProductRow(product) }
+            else -> items(state.filteredProducts, key = { it.id }) { product ->
+                ProductRow(
+                    product = product,
+                    isDeletePending = state.pendingDeleteId == product.id,
+                    onEvent = viewModel::emitEvent,
+                )
+            }
         }
     }
+
+    state.form?.let { form -> ProductFormDialog(form, viewModel::emitEvent) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProductRow(product: Product) {
+private fun ProductRow(
+    product: Product,
+    isDeletePending: Boolean,
+    onEvent: (ProductManagementEvent) -> Unit,
+) {
     DonNicoCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
             Text(product.name, style = MaterialTheme.typography.titleMedium)
@@ -122,6 +139,16 @@ private fun ProductRow(product: Product) {
                 DonNicoBadge(
                     label = "${product.stock} pares",
                     status = if (product.stock > 0) DonNicoStatus.Success else DonNicoStatus.Accent,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
+                DonNicoSecondaryButton(
+                    label = "Editar",
+                    onClick = { onEvent(ProductManagementEvent.EditClicked(product)) },
+                )
+                DonNicoSecondaryButton(
+                    label = if (isDeletePending) "Confirmar" else "Eliminar",
+                    onClick = { onEvent(ProductManagementEvent.DeleteClicked(product.id)) },
                 )
             }
         }

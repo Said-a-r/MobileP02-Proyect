@@ -17,6 +17,17 @@ class ProductLocalDataSource(
         productDao.insertOrReplace(product.toEntity())
     }
 
+    suspend fun update(product: Product) {
+        check(productDao.update(product.toEntity()) == 1) { "El producto ya no existe" }
+    }
+
+    suspend fun delete(productId: String) {
+        productDao.deleteById(productId)
+    }
+
+    suspend fun adjustStock(productId: String, delta: Long): Boolean =
+        productDao.adjustStock(productId, delta) == 1
+
     suspend fun seedProductsIfEmpty() {
         if (productDao.countProducts() > 0L) return
 
