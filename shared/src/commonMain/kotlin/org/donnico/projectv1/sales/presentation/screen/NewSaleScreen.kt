@@ -10,13 +10,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,9 +22,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -215,84 +208,17 @@ fun NewSaleScreen(
                             Text("Bs ${formatAmount(state.subtotal)}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = DonNicoColors.Text)
                         }
 
-                        // Discount Block with Dropdown (% / Bs)
+                        // Discount Block (% only)
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)
                         ) {
-                            Text("DESCUENTO", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.TextMuted)
+                            Text("DESCUENTO (%)", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.TextMuted)
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                var discountDropdownExpanded by remember { mutableStateOf(false) }
-                                val isPercentage = state.discountType is DiscountType.Percentage
-                                val selectedDiscountLabel = if (isPercentage) "%" else "Bs"
-
-                                Box {
-                                    Surface(
-                                        modifier = Modifier
-                                            .width(80.dp)
-                                            .height(56.dp)
-                                            .clip(MaterialTheme.shapes.small)
-                                            .clickable { discountDropdownExpanded = true },
-                                        shape = MaterialTheme.shapes.small,
-                                        color = DonNicoColors.Field,
-                                        border = BorderStroke(1.dp, DonNicoColors.Border)
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = DonNicoSpacing.Small),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Text(
-                                                text = selectedDiscountLabel,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = DonNicoColors.Text
-                                            )
-                                            Text(
-                                                text = "▾",
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                color = DonNicoColors.TextMuted
-                                            )
-                                        }
-                                    }
-
-                                    DropdownMenu(
-                                        expanded = discountDropdownExpanded,
-                                        onDismissRequest = { discountDropdownExpanded = false }
-                                    ) {
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(
-                                                    text = "%",
-                                                    fontWeight = if (isPercentage) FontWeight.Bold else FontWeight.Normal,
-                                                    color = DonNicoColors.Text
-                                                )
-                                            },
-                                            onClick = {
-                                                viewModel.onEvent(SalesEvent.DiscountTypeSelected(true))
-                                                discountDropdownExpanded = false
-                                            }
-                                        )
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(
-                                                    text = "Bs",
-                                                    fontWeight = if (!isPercentage) FontWeight.Bold else FontWeight.Normal,
-                                                    color = DonNicoColors.Text
-                                                )
-                                            },
-                                            onClick = {
-                                                viewModel.onEvent(SalesEvent.DiscountTypeSelected(false))
-                                                discountDropdownExpanded = false
-                                            }
-                                        )
-                                    }
-                                }
-
                                 DonNicoTextField(
                                     value = state.discountInput,
                                     onValueChange = { viewModel.onEvent(SalesEvent.DiscountInputChanged(it)) },
@@ -300,6 +226,7 @@ fun NewSaleScreen(
                                     placeholder = "0",
                                     modifier = Modifier.weight(1f)
                                 )
+                                Text("%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = DonNicoColors.Text)
                             }
                             if (state.discountAmount > 0.0) {
                                 Row(
@@ -332,7 +259,7 @@ fun NewSaleScreen(
                             onClick = { viewModel.onEvent(SalesEvent.CheckoutClicked) },
                             modifier = Modifier.fillMaxWidth(),
                             loading = state.isSubmitting,
-                            enabled = !isCartEmpty
+                            enabled = !state.isSubmitting && !isCartEmpty
                         )
 
                         DonNicoSecondaryButton(

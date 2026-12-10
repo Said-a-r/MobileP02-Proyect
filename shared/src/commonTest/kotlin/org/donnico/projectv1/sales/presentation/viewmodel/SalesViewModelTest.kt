@@ -101,6 +101,31 @@ class SalesViewModelTest {
         assertTrue(viewModel.state.value.cartItems.isEmpty())
         assertEquals("vendedor1", fakeSalesRepo.sales.single().sellerUsername)
     }
+
+    @Test
+    fun `checkout rapid double click executes only once`() = runBlocking {
+        val viewModel = SalesViewModel(
+            listProductsUseCase = listProductsUseCase,
+            findProductByBarcodeUseCase = findProductByBarcodeUseCase,
+            calculateSaleTotalsUseCase = calculateSaleTotalsUseCase,
+            checkoutSaleUseCase = checkoutSaleUseCase,
+            observeSessionUseCase = observeSessionUseCase
+        )
+
+        kotlinx.coroutines.delay(50)
+
+        viewModel.onEvent(SalesEvent.AddProductToCart(product))
+        assertEquals(150.0, viewModel.state.value.total)
+
+        viewModel.onEvent(SalesEvent.CheckoutClicked)
+        viewModel.onEvent(SalesEvent.CheckoutClicked)
+
+        kotlinx.coroutines.delay(100)
+
+        assertTrue(viewModel.state.value.saleSuccess)
+        assertEquals(1, fakeSalesRepo.sales.size)
+    }
+
     private class FakeAuthRepository(user: User?) : AuthRepository {
         private val _currentUser = MutableStateFlow(user)
         override val currentUser: StateFlow<User?> = _currentUser

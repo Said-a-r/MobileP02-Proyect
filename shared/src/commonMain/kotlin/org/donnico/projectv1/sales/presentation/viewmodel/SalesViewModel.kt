@@ -41,7 +41,6 @@ class SalesViewModel(
             is SalesEvent.IncrementCartItem -> incrementCartItem(event.productId)
             is SalesEvent.DecrementCartItem -> decrementCartItem(event.productId)
             is SalesEvent.RemoveCartItem -> removeCartItem(event.productId)
-            is SalesEvent.DiscountTypeSelected -> updateDiscountType(event.isPercentage)
             is SalesEvent.DiscountInputChanged -> updateDiscountInput(event.value)
             SalesEvent.CheckoutClicked -> checkout()
             SalesEvent.CancelSaleClicked -> cancelSale()
@@ -141,33 +140,16 @@ class SalesViewModel(
         updateCartAndTotals(updatedCart)
     }
 
-    private fun updateDiscountType(isPercentage: Boolean) {
-        val currentState = _state.value
-        val numericInput = currentState.discountInput.replace(',', '.').toDoubleOrNull() ?: 0.0
-        val newDiscountType = if (isPercentage) {
-            DiscountType.Percentage(numericInput)
-        } else {
-            DiscountType.Fixed(numericInput)
-        }
-
-        val calculation = calculateSaleTotalsUseCase(currentState.cartItems, newDiscountType)
-        _state.value = currentState.copy(
-            discountType = newDiscountType,
-            subtotal = calculation.subtotal,
-            discountAmount = calculation.discountAmount,
-            total = calculation.total
-        )
-    }
-
     private fun updateDiscountInput(value: String) {
         val currentState = _state.value
         val cleanValue = value.filter { it.isDigit() || it == '.' || it == ',' }
         val numericValue = cleanValue.replace(',', '.').toDoubleOrNull() ?: 0.0
+        val clampedValue = numericValue.coerceIn(0.0, 100.0)
 
-        val newDiscountType = when (currentState.discountType) {
-            is DiscountType.Percentage -> DiscountType.Percentage(numericValue)
-            is DiscountType.Fixed -> DiscountType.Fixed(numericValue)
-            is DiscountType.None -> DiscountType.Percentage(numericValue)
+        val newDiscountType = if (cleanValue.isBlank() || clampedValue <= 0.0) {
+            DiscountType.None
+        } else {
+            DiscountType.Percentage(clampedValue)
         }
 
         val calculation = calculateSaleTotalsUseCase(currentState.cartItems, newDiscountType)
@@ -193,13 +175,15 @@ class SalesViewModel(
 
     private fun checkout() {
         val currentState = _state.value
+        if (currentState.isSubmitting) return
         if (currentState.cartItems.isEmpty()) {
             _state.value = currentState.copy(errorMessage = "El carrito está vacío")
             return
         }
 
+        _state.value = currentState.copy(isSubmitting = true, errorMessage = null)
+
         viewModelScope.launch(Dispatchers.Default) {
-            _state.value = currentState.copy(isSubmitting = true, errorMessage = null)
             val saleId = "SALE-${kotlin.time.Clock.System.now().toEpochMilliseconds()}"
             val timestamp = kotlin.time.Clock.System.now().toEpochMilliseconds()
 

@@ -13,9 +13,6 @@ class CalculateSaleTotalsUseCase {
                 val pct = discountType.value.coerceIn(0.0, 100.0)
                 subtotal * (pct / 100.0)
             }
-            is DiscountType.Fixed -> {
-                discountType.amount.coerceIn(0.0, subtotal)
-            }
         }
         val total = (subtotal - discountAmount).coerceAtLeast(0.0)
         return SaleCalculation(
