@@ -115,6 +115,8 @@ dependencies {
     add("kspAndroid", libs.room.compiler)
     add("androidHostTestImplementation", libs.androidx.testExt.junit)
     add("androidHostTestImplementation", libs.robolectric)
+    add("androidHostTestImplementation", libs.compose.uiTest.junit4)
+    add("androidHostTestImplementation", libs.compose.uiTest.manifest)
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
 

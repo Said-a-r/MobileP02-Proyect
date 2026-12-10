@@ -8,6 +8,7 @@ import org.donnico.projectv1.product.presentation.viewmodel.ProductRegistrationV
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementViewModel
 import org.donnico.projectv1.scanner.presentation.viewmodel.ProductScannerViewModel
 import org.donnico.projectv1.sales.presentation.viewmodel.SalesViewModel
+import org.donnico.projectv1.stock.presentation.viewmodel.StockViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
@@ -20,4 +21,5 @@ val presentationModule = module {
     viewModelOf(::ProductRegistrationViewModel)
     viewModelOf(::ProductManagementViewModel)
     viewModelOf(::SalesViewModel)
+    viewModelOf(::StockViewModel)
 }
