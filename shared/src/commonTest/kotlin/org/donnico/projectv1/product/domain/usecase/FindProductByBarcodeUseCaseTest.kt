@@ -58,7 +58,7 @@ class FindProductByBarcodeUseCaseTest {
 
         override suspend fun save(product: Product) = Unit
 
-        override suspend fun update(product: Product) = Unit
+        override suspend fun update(product: Product, expectedStock: Long, stockEdited: Boolean) = true
 
         override suspend fun delete(productId: String) = Unit
 

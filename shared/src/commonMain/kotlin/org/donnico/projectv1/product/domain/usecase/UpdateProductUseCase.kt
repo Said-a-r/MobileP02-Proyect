@@ -7,7 +7,11 @@ import org.donnico.projectv1.product.domain.repository.ProductRepository
 class UpdateProductUseCase(
     private val repository: ProductRepository
 ) {
-    suspend operator fun invoke(product: Product): ProductUpdateResult {
+    suspend operator fun invoke(
+        product: Product,
+        expectedStock: Long,
+        stockEdited: Boolean
+    ): ProductUpdateResult {
         val updated = product.copy(
             barcode = product.barcode.trim().replace(" ", ""),
             name = product.name.trim(),
@@ -27,7 +31,9 @@ class UpdateProductUseCase(
         if (owner != null && owner.id != updated.id) {
             return ProductUpdateResult.Invalid("Este código ya está registrado")
         }
-        repository.update(updated)
+        if (!repository.update(updated, expectedStock, stockEdited)) {
+            return ProductUpdateResult.Invalid("El producto cambió; vuelve a abrirlo")
+        }
         return ProductUpdateResult.Updated
     }
 }

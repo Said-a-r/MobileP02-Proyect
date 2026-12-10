@@ -37,7 +37,7 @@ class FakeProductRepository(initial: List<Product>) : ProductRepository {
         items = items.filter { it.id != product.id } + product
     }
 
-    override suspend fun update(product: Product) = Unit
+    override suspend fun update(product: Product, expectedStock: Long, stockEdited: Boolean) = true
 
     override suspend fun delete(productId: String) = Unit
 

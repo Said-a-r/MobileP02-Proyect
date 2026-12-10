@@ -206,7 +206,7 @@ class SalesViewModelTest {
             if (idx >= 0) mutableProducts[idx] = product else mutableProducts.add(product)
         }
 
-        override suspend fun update(product: Product) = Unit
+        override suspend fun update(product: Product, expectedStock: Long, stockEdited: Boolean) = true
 
         override suspend fun delete(productId: String) = Unit
 
