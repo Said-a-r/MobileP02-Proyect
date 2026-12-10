@@ -10,6 +10,7 @@ data class SalesState(
     val filteredProducts: List<Product> = emptyList(),
     val cartItems: List<CartItem> = emptyList(),
     val discountType: DiscountType = DiscountType.None,
+    val discountIsPercentage: Boolean = true,
     val discountInput: String = "",
     val subtotal: Double = 0.0,
     val discountAmount: Double = 0.0,

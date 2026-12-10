@@ -58,6 +58,19 @@ class CalculateSaleTotalsUseCaseTest {
     }
 
     @Test
+    fun `calculates fixed discount and caps it at subtotal`() {
+        val cartItems = listOf(CartItem(product = product1, quantity = 1L))
+
+        val fixedDiscount = useCase(cartItems, DiscountType.Fixed(50.0))
+        assertEquals(50.0, fixedDiscount.discountAmount)
+        assertEquals(150.0, fixedDiscount.total)
+
+        val excessiveDiscount = useCase(cartItems, DiscountType.Fixed(250.0))
+        assertEquals(200.0, excessiveDiscount.discountAmount)
+        assertEquals(0.0, excessiveDiscount.total)
+    }
+
+    @Test
     fun `percentage discount respects 0 to 100 range coercion`() {
         val cartItems = listOf(
             CartItem(product = product1, quantity = 1L) // 200.0

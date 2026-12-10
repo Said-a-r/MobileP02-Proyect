@@ -3,7 +3,10 @@ package org.donnico.projectv1.sales.presentation.viewmodel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -126,6 +129,51 @@ class SalesViewModelTest {
         assertEquals(1, fakeSalesRepo.sales.size)
     }
 
+    @Test
+    fun `switching discount mode recalculates the sale`() = runBlocking {
+        val viewModel = SalesViewModel(
+            listProductsUseCase = listProductsUseCase,
+            findProductByBarcodeUseCase = findProductByBarcodeUseCase,
+            calculateSaleTotalsUseCase = calculateSaleTotalsUseCase,
+            checkoutSaleUseCase = checkoutSaleUseCase,
+            observeSessionUseCase = observeSessionUseCase
+        )
+
+        viewModel.onEvent(SalesEvent.AddProductToCart(product))
+        viewModel.onEvent(SalesEvent.DiscountInputChanged("10"))
+        assertEquals(15.0, viewModel.state.value.discountAmount)
+
+        viewModel.onEvent(SalesEvent.DiscountTypeSelected(false))
+        assertEquals(10.0, viewModel.state.value.discountAmount)
+        assertEquals(140.0, viewModel.state.value.total)
+
+        viewModel.onEvent(SalesEvent.DiscountInputChanged("250"))
+        assertEquals(150.0, viewModel.state.value.discountAmount)
+        assertEquals(0.0, viewModel.state.value.total)
+    }
+
+    @Test
+    fun `cancel does not clear a checkout in progress`() = runBlocking<Unit> {
+        val checkoutGate = CompletableDeferred<Unit>()
+        fakeSalesRepo.checkoutGate = checkoutGate
+        val viewModel = SalesViewModel(
+            listProductsUseCase = listProductsUseCase,
+            findProductByBarcodeUseCase = findProductByBarcodeUseCase,
+            calculateSaleTotalsUseCase = calculateSaleTotalsUseCase,
+            checkoutSaleUseCase = checkoutSaleUseCase,
+            observeSessionUseCase = observeSessionUseCase
+        )
+
+        viewModel.onEvent(SalesEvent.AddProductToCart(product))
+        viewModel.onEvent(SalesEvent.CheckoutClicked)
+        viewModel.onEvent(SalesEvent.CancelSaleClicked)
+
+        assertTrue(viewModel.state.value.isSubmitting)
+        assertEquals(1, viewModel.state.value.cartItems.size)
+        checkoutGate.complete(Unit)
+        withTimeout(1_000) { viewModel.state.first { it.saleSuccess } }
+    }
+
     private class FakeAuthRepository(user: User?) : AuthRepository {
         private val _currentUser = MutableStateFlow(user)
         override val currentUser: StateFlow<User?> = _currentUser
@@ -161,8 +209,10 @@ class SalesViewModelTest {
 
     private class FakeSalesRepository : SalesRepository {
         val sales = mutableListOf<Sale>()
+        var checkoutGate: CompletableDeferred<Unit>? = null
 
         override suspend fun registerSale(sale: Sale, cartItems: List<CartItem>): Result<Unit> {
+            checkoutGate?.await()
             sales.add(sale)
             return Result.success(Unit)
         }

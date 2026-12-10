@@ -29,6 +29,7 @@ class SalesViewModel(
     }
 
     fun onEvent(event: SalesEvent) {
+        if (_state.value.isSubmitting) return
         if (_state.value.saleSuccess && event !is SalesEvent.DismissMessageClicked) {
             _state.value = _state.value.copy(
                 saleSuccess = false,
@@ -41,6 +42,7 @@ class SalesViewModel(
             is SalesEvent.IncrementCartItem -> incrementCartItem(event.productId)
             is SalesEvent.DecrementCartItem -> decrementCartItem(event.productId)
             is SalesEvent.RemoveCartItem -> removeCartItem(event.productId)
+            is SalesEvent.DiscountTypeSelected -> updateDiscountType(event.isPercentage)
             is SalesEvent.DiscountInputChanged -> updateDiscountInput(event.value)
             SalesEvent.CheckoutClicked -> checkout()
             SalesEvent.CancelSaleClicked -> cancelSale()
@@ -143,15 +145,7 @@ class SalesViewModel(
     private fun updateDiscountInput(value: String) {
         val currentState = _state.value
         val cleanValue = value.filter { it.isDigit() || it == '.' || it == ',' }
-        val numericValue = cleanValue.replace(',', '.').toDoubleOrNull() ?: 0.0
-        val clampedValue = numericValue.coerceIn(0.0, 100.0)
-
-        val newDiscountType = if (cleanValue.isBlank() || clampedValue <= 0.0) {
-            DiscountType.None
-        } else {
-            DiscountType.Percentage(clampedValue)
-        }
-
+        val newDiscountType = discountTypeFor(cleanValue, currentState.discountIsPercentage)
         val calculation = calculateSaleTotalsUseCase(currentState.cartItems, newDiscountType)
         _state.value = currentState.copy(
             discountInput = cleanValue,
@@ -160,6 +154,28 @@ class SalesViewModel(
             discountAmount = calculation.discountAmount,
             total = calculation.total
         )
+    }
+
+    private fun updateDiscountType(isPercentage: Boolean) {
+        val currentState = _state.value
+        val discountType = discountTypeFor(currentState.discountInput, isPercentage)
+        val calculation = calculateSaleTotalsUseCase(currentState.cartItems, discountType)
+        _state.value = currentState.copy(
+            discountIsPercentage = isPercentage,
+            discountType = discountType,
+            discountAmount = calculation.discountAmount,
+            total = calculation.total
+        )
+    }
+
+    private fun discountTypeFor(input: String, isPercentage: Boolean): DiscountType {
+        val amount = input.replace(',', '.').toDoubleOrNull() ?: 0.0
+        if (amount <= 0.0) return DiscountType.None
+        return if (isPercentage) {
+            DiscountType.Percentage(amount.coerceAtMost(100.0))
+        } else {
+            DiscountType.Fixed(amount)
+        }
     }
 
     private fun updateCartAndTotals(cartItems: List<CartItem>) {
