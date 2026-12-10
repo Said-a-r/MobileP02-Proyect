@@ -1,5 +1,4 @@
 package org.donnico.projectv1.home.presentation.screen
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -34,6 +33,7 @@ import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
 import org.donnico.projectv1.product.presentation.screen.ProductManagementScreen
 import org.donnico.projectv1.product.presentation.screen.ProductRegistrationScreen
+import org.donnico.projectv1.sales.presentation.screen.NewSaleScreen
 import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -113,6 +113,7 @@ fun HomeScreen(
                     HomeSection.MANAGEMENT -> ProductManagementScreen(
                         initialSearch = state.managementSearch,
                     )
+                    HomeSection.SALE -> NewSaleScreen()
                     HomeSection.EMPLOYEES -> EmployeesScreen()
                 }
             }

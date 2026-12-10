@@ -1,0 +1,129 @@
+package org.donnico.projectv1.sales.data.repository
+
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.runBlocking
+import org.donnico.projectv1.auth.data.local.UserEntity
+import org.donnico.projectv1.auth.domain.model.UserRole
+import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
+import org.donnico.projectv1.product.data.local.ProductEntity
+import org.donnico.projectv1.product.data.mapper.toDomain
+import org.donnico.projectv1.sales.data.datasource.SalesLocalDataSource
+import org.donnico.projectv1.sales.domain.model.CartItem
+import org.donnico.projectv1.sales.domain.model.DiscountType
+import org.donnico.projectv1.sales.domain.usecase.CalculateSaleTotalsUseCase
+import org.donnico.projectv1.sales.domain.usecase.CheckoutSaleUseCase
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+@RunWith(RobolectricTestRunner::class)
+class SalesIntegrationTest {
+
+    @Test
+    fun successfulCheckoutWithAdminAndEmployeeAppliesDiscountAndDecrementsStock() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+
+        try {
+            val userDao = database.userDao()
+            val productDao = database.productDao()
+            val saleDao = database.saleDao()
+
+            userDao.insert(UserEntity("admin", "Admin User", "pass", UserRole.ADMIN.name, true, "2026-01-01"))
+            userDao.insert(UserEntity("employee1", "Employee One", "pass", UserRole.EMPLOYEE.name, true, "2026-01-01"))
+
+            productDao.insertOrReplace(ProductEntity("p1", "111", "Zapatilla Nike", "Desc", 200.0, 100.0, 10, 2))
+            productDao.insertOrReplace(ProductEntity("p2", "222", "Zapatilla Adidas", "Desc", 150.0, 75.0, 5, 2))
+
+            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database)
+            val salesRepository = SalesRepositoryImpl(salesLocalDataSource)
+            val checkoutUseCase = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
+
+            // 1. Checkout with ADMIN
+            val p1 = productDao.findByBarcode("111")!!.toDomain()
+            val cartAdmin = listOf(CartItem(product = p1, quantity = 3L))
+
+            val resultAdmin = checkoutUseCase(
+                saleId = "sale-admin-1",
+                sellerUsername = "admin",
+                cartItems = cartAdmin,
+                discountType = DiscountType.Percentage(10.0),
+                timestamp = 1000L
+            )
+
+            assertTrue(resultAdmin.isSuccess)
+            assertEquals("admin", saleDao.getAll().first().sale.sellerUsername)
+            assertEquals(540.0, saleDao.getAll().first().sale.total)
+            assertEquals(60.0, saleDao.getAll().first().sale.discountAmount)
+            assertEquals(7, productDao.findByBarcode("111")?.stock)
+
+            // 2. Checkout with EMPLOYEE
+            val p2 = productDao.findByBarcode("222")!!.toDomain()
+            val cartEmployee = listOf(CartItem(product = p2, quantity = 2L))
+
+            val resultEmployee = checkoutUseCase(
+                saleId = "sale-emp-1",
+                sellerUsername = "employee1",
+                cartItems = cartEmployee,
+                discountType = DiscountType.None,
+                timestamp = 2000L
+            )
+
+            assertTrue(resultEmployee.isSuccess)
+            val salesList = saleDao.getAll()
+            assertEquals(2, salesList.size)
+            assertEquals("employee1", salesList.find { it.sale.id == "sale-emp-1" }?.sale?.sellerUsername)
+            assertEquals(3, productDao.findByBarcode("222")?.stock)
+
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun atomicRollbackOnFailureDoesNotModifyStockOrInsertSale() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+
+        try {
+            val userDao = database.userDao()
+            val productDao = database.productDao()
+            val saleDao = database.saleDao()
+
+            userDao.insert(UserEntity("admin", "Admin", "pass", UserRole.ADMIN.name, true, "2026-01-01"))
+            productDao.insertOrReplace(ProductEntity("p1", "111", "Zapatilla", "Desc", 100.0, 50.0, 5, 2))
+            productDao.insertOrReplace(ProductEntity("p2", "222", "Sandalia", "Desc", 80.0, 40.0, 1, 1))
+
+            val salesLocalDataSource = SalesLocalDataSource(saleDao, productDao, database)
+            val salesRepository = SalesRepositoryImpl(salesLocalDataSource)
+            val checkoutUseCase = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
+
+            val p1 = productDao.findByBarcode("111")!!.toDomain()
+            val p2 = productDao.findByBarcode("222")!!.toDomain()
+
+            val cartItems = listOf(
+                CartItem(product = p1, quantity = 2L),
+                CartItem(product = p2, quantity = 5L)
+            )
+
+            val result = checkoutUseCase(
+                saleId = "sale-fail-1",
+                sellerUsername = "admin",
+                cartItems = cartItems,
+                discountType = DiscountType.None,
+                timestamp = 3000L
+            )
+
+            assertTrue(result.isFailure)
+            assertEquals(0, saleDao.getAll().size)
+            assertEquals(5, productDao.findByBarcode("111")?.stock)
+            assertEquals(1, productDao.findByBarcode("222")?.stock)
+
+        } finally {
+            database.close()
+        }
+    }
+}
