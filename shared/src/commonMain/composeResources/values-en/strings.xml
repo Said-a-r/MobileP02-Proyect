@@ -161,4 +161,28 @@
     <string name="stock_error_movements">Unable to load stock movements</string>
     <string name="stock_error_products">Unable to load products</string>
     <string name="stock_error_save">Unable to record the stock entry</string>
+
+    <string name="sale_subtitle">Record a transaction</string>
+    <string name="sale_completed">Sale recorded • Bs %1$s</string>
+    <string name="sale_search_heading">SEARCH FOOTWEAR</string>
+    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_add">Add</string>
+    <string name="sale_summary">Summary</string>
+    <string name="sale_subtotal">Subtotal</string>
+    <string name="sale_discount">DISCOUNT</string>
+    <string name="sale_discount_percentage">Percentage</string>
+    <string name="sale_discount_fixed">Fixed amount</string>
+    <string name="sale_discount_applied">Discount applied</string>
+    <string name="sale_total">Total</string>
+    <string name="sale_charge">Charge</string>
+    <string name="sale_charge_total">Charge Bs %1$s</string>
+    <string name="sale_cancel">Cancel sale</string>
+
+    <string name="sale_error_empty_cart">The cart is empty</string>
+    <string name="sale_error_invalid_seller">Invalid seller</string>
+    <string name="sale_error_invalid_quantity">Invalid quantity for %1$s</string>
+    <string name="sale_error_stock_available">Insufficient stock for %1$s (available: %2$s)</string>
+    <string name="sale_error_stock_required">Insufficient stock for %1$s (available: %2$s, required: %3$s)</string>
+    <string name="sale_error_load_products">Unable to load products</string>
+    <string name="sale_error_checkout">Unable to register the sale</string>
 </resources>

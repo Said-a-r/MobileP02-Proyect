@@ -161,4 +161,28 @@
     <string name="stock_error_movements">No se pudieron cargar los movimientos</string>
     <string name="stock_error_products">No se pudieron cargar los productos</string>
     <string name="stock_error_save">No se pudo registrar la entrada</string>
+
+    <string name="sale_subtitle">Registrar una transacción</string>
+    <string name="sale_completed">Venta registrada • Bs %1$s</string>
+    <string name="sale_search_heading">BUSCAR CALZADO</string>
+    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_add">Agregar</string>
+    <string name="sale_summary">Resumen</string>
+    <string name="sale_subtotal">Subtotal</string>
+    <string name="sale_discount">DESCUENTO</string>
+    <string name="sale_discount_percentage">Porcentaje</string>
+    <string name="sale_discount_fixed">Monto fijo</string>
+    <string name="sale_discount_applied">Descuento aplicado</string>
+    <string name="sale_total">Total</string>
+    <string name="sale_charge">Cobrar</string>
+    <string name="sale_charge_total">Cobrar Bs %1$s</string>
+    <string name="sale_cancel">Cancelar venta</string>
+
+    <string name="sale_error_empty_cart">El carrito está vacío</string>
+    <string name="sale_error_invalid_seller">Vendedor no válido</string>
+    <string name="sale_error_invalid_quantity">Cantidad inválida para %1$s</string>
+    <string name="sale_error_stock_available">Stock insuficiente para %1$s (disponible: %2$s)</string>
+    <string name="sale_error_stock_required">Stock insuficiente para %1$s (disponible: %2$s, requerido: %3$s)</string>
+    <string name="sale_error_load_products">No se pudieron cargar los productos</string>
+    <string name="sale_error_checkout">No se pudo registrar la venta</string>
 </resources>
