@@ -1,6 +1,9 @@
 package org.donnico.projectv1
 
+import android.app.LocaleManager
+import android.os.Build
 import android.os.Bundle
+import android.os.LocaleList
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,7 +16,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App()
+            App(
+                onLanguageSelected = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    ::setAppLanguage
+                } else {
+                    null
+                },
+            )
+        }
+    }
+
+    private fun setAppLanguage(languageTag: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val localeManager = getSystemService(LocaleManager::class.java)
+            localeManager?.applicationLocales = LocaleList.forLanguageTags(languageTag)
         }
     }
 }

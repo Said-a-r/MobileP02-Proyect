@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,7 +43,6 @@ import donnico.shared.generated.resources.login_signing_in
 import donnico.shared.generated.resources.login_subtitle
 import donnico.shared.generated.resources.login_use_demo_account
 import donnico.shared.generated.resources.login_username
-import org.donnico.projectv1.auth.presentation.viewmodel.LoginError
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginEvent
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginState
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginViewModel
@@ -74,23 +74,44 @@ private val demoLogins = listOf(
 )
 
 @Composable
-fun LoginScreen(viewModel: LoginViewModel = koinViewModel()) {
+fun LoginScreen(
+    viewModel: LoginViewModel = koinViewModel(),
+    onLanguageSelected: ((String) -> Unit)? = null,
+) {
     val state by viewModel.state.collectAsState()
 
-    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+    BoxWithConstraints(
+        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
+    ) {
         Column(
             modifier = Modifier.fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
                 .padding(horizontal = DonNicoSpacing.Medium, vertical = DonNicoSpacing.Large),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(
+                DonNicoSpacing.Large,
+                Alignment.CenterVertically,
+            ),
         ) {
-            val cardModifier = Modifier.widthIn(max = DonNicoDimensions.FormMaxWidth).fillMaxWidth()
+            val cardModifier = Modifier.widthIn(max = DonNicoDimensions.FormMaxWidth)
+                .fillMaxWidth()
+
+            if (onLanguageSelected != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
+                    TextButton(onClick = { onLanguageSelected("es") }) {
+                        Text("Español")
+                    }
+                    TextButton(onClick = { onLanguageSelected("en") }) {
+                        Text("English")
+                    }
+                }
+            }
+
             LoginCard(state = state, onEvent = viewModel::onEvent, modifier = cardModifier)
             DemoAccountsCard(
-                onSelected = {
-                    viewModel.onEvent(LoginEvent.DemoAccountSelected(it.username, it.password))
+                onSelected = { demo ->
+                    viewModel.onEvent(LoginEvent.DemoAccountSelected(demo.username, demo.password))
                 },
                 modifier = cardModifier,
             )
@@ -99,7 +120,11 @@ fun LoginScreen(viewModel: LoginViewModel = koinViewModel()) {
 }
 
 @Composable
-private fun LoginCard(state: LoginState, onEvent: (LoginEvent) -> Unit, modifier: Modifier) {
+private fun LoginCard(
+    state: LoginState,
+    onEvent: (LoginEvent) -> Unit,
+    modifier: Modifier,
+) {
     DonNicoCard(
         modifier = modifier,
         contentPadding = PaddingValues(
@@ -115,6 +140,7 @@ private fun LoginCard(state: LoginState, onEvent: (LoginEvent) -> Unit, modifier
             verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large),
         ) {
             DonNicoMonogram(size = DonNicoDimensions.LoginMonogramSize)
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
@@ -132,6 +158,7 @@ private fun LoginCard(state: LoginState, onEvent: (LoginEvent) -> Unit, modifier
                     textAlign = TextAlign.Center,
                 )
             }
+
             Column(
                 modifier = Modifier.fillMaxWidth().padding(top = DonNicoSpacing.Medium),
                 verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large),
@@ -146,14 +173,24 @@ private fun LoginCard(state: LoginState, onEvent: (LoginEvent) -> Unit, modifier
                     onValueChange = { onEvent(LoginEvent.PasswordChanged(it)) },
                     label = stringResource(Res.string.login_password),
                 )
+
                 state.error?.let { error ->
-                    val resource = when (error) {
-                        LoginError.MISSING_CREDENTIALS.name -> Res.string.login_error_missing_credentials
-                        LoginError.INVALID_CREDENTIALS.name -> Res.string.login_error_invalid_credentials
-                        LoginError.INACTIVE_ACCOUNT.name -> Res.string.login_error_inactive_account
+                    val message = when (error) {
+                        "MISSING_CREDENTIALS",
+                        "Ingresa tu usuario y contraseña." ->
+                            Res.string.login_error_missing_credentials
+
+                        "INVALID_CREDENTIALS",
+                        "Usuario o contraseña incorrectos. Verifica tus credenciales." ->
+                            Res.string.login_error_invalid_credentials
+
+                        "INACTIVE_ACCOUNT",
+                        "Tu cuenta está desactivada. Consulta con el administrador." ->
+                            Res.string.login_error_inactive_account
+
                         else -> Res.string.login_error_generic
                     }
-                    DonNicoMessage(stringResource(resource), DonNicoStatus.Error)
+                    DonNicoMessage(stringResource(message), DonNicoStatus.Error)
                 }
 
                 val buttonLabel = if (state.loading) {
@@ -174,7 +211,10 @@ private fun LoginCard(state: LoginState, onEvent: (LoginEvent) -> Unit, modifier
 }
 
 @Composable
-private fun DemoAccountsCard(onSelected: (DemoLogin) -> Unit, modifier: Modifier) {
+private fun DemoAccountsCard(
+    onSelected: (DemoLogin) -> Unit,
+    modifier: Modifier,
+) {
     DonNicoCard(modifier = modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
             Text(
@@ -182,21 +222,26 @@ private fun DemoAccountsCard(onSelected: (DemoLogin) -> Unit, modifier: Modifier
                 style = MaterialTheme.typography.labelMedium,
                 color = DonNicoColors.TextMuted,
             )
+
             demoLogins.forEach { demo ->
-                val roleLabel = stringResource(demo.role)
-                val actionLabel = stringResource(Res.string.login_use_demo_account, roleLabel)
+                val role = stringResource(demo.role)
+                val actionLabel = stringResource(Res.string.login_use_demo_account, role)
 
                 Row(
                     modifier = Modifier.fillMaxWidth()
                         .heightIn(min = DonNicoDimensions.TouchTarget)
                         .clip(MaterialTheme.shapes.small)
-                        .border(DonNicoDimensions.Border, DonNicoColors.Border, MaterialTheme.shapes.small)
+                        .border(
+                            DonNicoDimensions.Border,
+                            DonNicoColors.Border,
+                            MaterialTheme.shapes.small,
+                        )
                         .clickable(onClickLabel = actionLabel) { onSelected(demo) }
                         .padding(horizontal = DonNicoSpacing.Medium),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(roleLabel, style = MaterialTheme.typography.labelLarge)
+                    Text(role, style = MaterialTheme.typography.labelLarge)
                     Text(
                         text = "${demo.username} / ${demo.password}",
                         style = DonNicoCodeStyle,

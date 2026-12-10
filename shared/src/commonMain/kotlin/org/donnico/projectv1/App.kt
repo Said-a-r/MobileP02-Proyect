@@ -14,16 +14,19 @@ import org.donnico.projectv1.home.presentation.screen.HomeScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun App() {
+fun App(onLanguageSelected: ((String) -> Unit)? = null) {
     val sessionViewModel: SessionViewModel = koinViewModel()
     val currentUser by sessionViewModel.currentUser.collectAsState()
 
     DonNicoTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
             if (currentUser != null) {
                 HomeScreen()
             } else {
-                LoginScreen()
+                LoginScreen(onLanguageSelected = onLanguageSelected)
             }
         }
     }
