@@ -15,4 +15,13 @@
     <string name="login_error_invalid_credentials">Usuario o contraseña incorrectos. Verifica tus credenciales.</string>
     <string name="login_error_inactive_account">Tu cuenta está desactivada. Consulta con el administrador.</string>
     <string name="login_error_generic">No se pudo iniciar sesión.</string>
+
+    <string name="home_open_menu">Abrir menú de navegación</string>
+    <string name="home_scanner">Escáner de productos</string>
+    <string name="home_registration">Añadir producto con escáner</string>
+    <string name="home_management">Gestión de productos</string>
+    <string name="home_sale">Nueva venta</string>
+    <string name="home_stock">Entrada de stock</string>
+    <string name="home_employees">Gestión de empleados</string>
+    <string name="home_logout">Cerrar sesión</string>
 </resources>

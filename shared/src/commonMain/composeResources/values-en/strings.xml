@@ -15,4 +15,13 @@
     <string name="login_error_invalid_credentials">Incorrect username or password. Check your credentials.</string>
     <string name="login_error_inactive_account">Your account is inactive. Contact the administrator.</string>
     <string name="login_error_generic">Unable to sign in.</string>
+
+    <string name="home_open_menu">Open navigation menu</string>
+    <string name="home_scanner">Product scanner</string>
+    <string name="home_registration">Add product with scanner</string>
+    <string name="home_management">Product management</string>
+    <string name="home_sale">New sale</string>
+    <string name="home_stock">Stock entry</string>
+    <string name="home_employees">Employee management</string>
+    <string name="home_logout">Sign out</string>
 </resources>
