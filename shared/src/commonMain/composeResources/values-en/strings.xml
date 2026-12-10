@@ -24,4 +24,44 @@
     <string name="home_stock">Stock entry</string>
     <string name="home_employees">Employee management</string>
     <string name="home_logout">Sign out</string>
+
+    <string name="employee_count">%1$d registered employees</string>
+    <string name="employee_add">+ Add</string>
+    <string name="employee_loading">Loading employees…</string>
+    <string name="employee_empty">No employees registered yet</string>
+    <string name="employee_created_at">Joined: %1$s</string>
+    <string name="employee_active">Active</string>
+    <string name="employee_inactive">Inactive</string>
+    <string name="employee_edit">Edit</string>
+    <string name="employee_reactivate">Reactivate</string>
+    <string name="employee_deactivate">Deactivate</string>
+    <string name="employee_confirm">Confirm</string>
+
+    <string name="employee_edit_title">Edit employee</string>
+    <string name="employee_add_title">Add employee</string>
+    <string name="employee_cancel">Cancel</string>
+    <string name="employee_save_changes">Save changes</string>
+    <string name="employee_create">Create employee</string>
+    <string name="employee_full_name">FULL NAME *</string>
+    <string name="employee_username_required">USERNAME *</string>
+    <string name="employee_username_readonly">The username identifies this employee’s sales and cannot be changed.</string>
+    <string name="employee_password_required">PASSWORD *</string>
+    <string name="employee_new_password">NEW PASSWORD (OPTIONAL)</string>
+    <string name="employee_keep_password">Leave blank to keep the current password</string>
+    <string name="employee_password_minimum">At least %1$d characters</string>
+
+    <string name="employee_admin_only">Only administrators can manage employees</string>
+    <string name="employee_error_name_required">Full name is required</string>
+    <string name="employee_error_username_required">Username is required</string>
+    <string name="employee_error_username_spaces">Usernames cannot contain spaces</string>
+    <string name="employee_error_password_short">Password must contain at least %1$d characters</string>
+    <string name="employee_error_duplicate">The username %1$s is already registered</string>
+    <string name="employee_error_save">Unable to save the employee</string>
+    <string name="employee_error_operation">Unable to complete the operation</string>
+    <string name="employee_error_load">Unable to load employees</string>
+
+    <string name="employee_updated">Employee updated</string>
+    <string name="employee_created">Employee created. They can now sign in as %1$s.</string>
+    <string name="employee_deactivated">%1$s was deactivated</string>
+    <string name="employee_reactivated">%1$s was reactivated</string>
 </resources>
