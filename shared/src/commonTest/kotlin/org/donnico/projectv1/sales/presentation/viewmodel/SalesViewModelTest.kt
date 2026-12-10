@@ -2,10 +2,15 @@ package org.donnico.projectv1.sales.presentation.viewmodel
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.donnico.projectv1.auth.domain.model.User
+import org.donnico.projectv1.auth.domain.model.UserRole
+import org.donnico.projectv1.auth.domain.repository.AuthRepository
+import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
@@ -28,6 +33,13 @@ class SalesViewModelTest {
         stock = 10,
         minStock = 2
     )
+    private val activeUser = User(
+        username = "vendedor1",
+        name = "Vendedor Uno",
+        role = UserRole.EMPLOYEE,
+        active = true,
+        createdAt = "2026-01-01"
+    )
 
     private val fakeRepo = FakeProductRepository(listOf(product))
     private val listProductsUseCase = ListProductsUseCase(fakeRepo)
@@ -35,6 +47,7 @@ class SalesViewModelTest {
     private val calculateSaleTotalsUseCase = CalculateSaleTotalsUseCase()
     private val fakeSalesRepo = FakeSalesRepository()
     private val checkoutSaleUseCase = CheckoutSaleUseCase(fakeSalesRepo, calculateSaleTotalsUseCase)
+    private val observeSessionUseCase = ObserveSessionUseCase(FakeAuthRepository(activeUser))
 
     @Test
     fun `adding product and modifying cart items updates totals`() = runBlocking {
@@ -42,7 +55,8 @@ class SalesViewModelTest {
             listProductsUseCase = listProductsUseCase,
             findProductByBarcodeUseCase = findProductByBarcodeUseCase,
             calculateSaleTotalsUseCase = calculateSaleTotalsUseCase,
-            checkoutSaleUseCase = checkoutSaleUseCase
+            checkoutSaleUseCase = checkoutSaleUseCase,
+            observeSessionUseCase = observeSessionUseCase
         )
 
         kotlinx.coroutines.delay(50)
@@ -70,7 +84,8 @@ class SalesViewModelTest {
             listProductsUseCase = listProductsUseCase,
             findProductByBarcodeUseCase = findProductByBarcodeUseCase,
             calculateSaleTotalsUseCase = calculateSaleTotalsUseCase,
-            checkoutSaleUseCase = checkoutSaleUseCase
+            checkoutSaleUseCase = checkoutSaleUseCase,
+            observeSessionUseCase = observeSessionUseCase
         )
 
         kotlinx.coroutines.delay(50)
@@ -84,6 +99,23 @@ class SalesViewModelTest {
         assertTrue(viewModel.state.value.saleSuccess)
         assertEquals(150.0, viewModel.state.value.lastCompletedTotal)
         assertTrue(viewModel.state.value.cartItems.isEmpty())
+        assertEquals("vendedor1", fakeSalesRepo.sales.single().sellerUsername)
+    }
+    private class FakeAuthRepository(user: User?) : AuthRepository {
+        private val _currentUser = MutableStateFlow(user)
+        override val currentUser: StateFlow<User?> = _currentUser
+
+        override suspend fun login(username: String, password: String): Result<User> {
+            val current = _currentUser.value
+            return if (current != null) {
+                Result.success(current)
+            } else {
+                Result.failure(IllegalStateException("Sin sesión"))
+            }
+        }
+        override fun logout() {
+            _currentUser.value = null
+        }
     }
 
     private class FakeProductRepository(

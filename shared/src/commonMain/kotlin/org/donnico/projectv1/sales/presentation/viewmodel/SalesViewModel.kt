@@ -1,5 +1,4 @@
 package org.donnico.projectv1.sales.presentation.viewmodel
-
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -13,15 +12,15 @@ import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
 import org.donnico.projectv1.sales.domain.usecase.CalculateSaleTotalsUseCase
 import org.donnico.projectv1.sales.domain.usecase.CheckoutSaleUseCase
-
+import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
 class SalesViewModel(
     private val listProductsUseCase: ListProductsUseCase,
     private val findProductByBarcodeUseCase: FindProductByBarcodeUseCase,
     private val calculateSaleTotalsUseCase: CalculateSaleTotalsUseCase,
-    private val checkoutSaleUseCase: CheckoutSaleUseCase
+    private val checkoutSaleUseCase: CheckoutSaleUseCase,
+    private val observeSessionUseCase: ObserveSessionUseCase
 ) : ViewModel() {
 
-    private val sellerUsername: String = "admin"
     private val _state = MutableStateFlow(SalesState())
     val state = _state.asStateFlow()
 
@@ -206,10 +205,10 @@ class SalesViewModel(
 
             val completedTotal = currentState.total
             val currentQuery = currentState.searchQuery
-
+            val activeSeller = observeSessionUseCase().value?.username.orEmpty()
             val result = checkoutSaleUseCase(
                 saleId = saleId,
-                sellerUsername = sellerUsername,
+                sellerUsername = activeSeller,
                 cartItems = currentState.cartItems,
                 discountType = currentState.discountType,
                 timestamp = timestamp
