@@ -18,6 +18,20 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.home_management
+import donnico.shared.generated.resources.product_barcode_value
+import donnico.shared.generated.resources.product_confirm
+import donnico.shared.generated.resources.product_delete
+import donnico.shared.generated.resources.product_edit
+import donnico.shared.generated.resources.product_empty
+import donnico.shared.generated.resources.product_error_delete
+import donnico.shared.generated.resources.product_error_load
+import donnico.shared.generated.resources.product_loading
+import donnico.shared.generated.resources.product_model_count
+import donnico.shared.generated.resources.product_search
+import donnico.shared.generated.resources.product_search_hint
+import donnico.shared.generated.resources.product_stock_pairs
 import org.donnico.projectv1.designsystem.components.DonNicoBadge
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
@@ -33,7 +47,9 @@ import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementEvent
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementViewModel
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import donnico.shared.generated.resources.product_manually_added_description
 
 @Composable
 fun ProductManagementScreen(
@@ -54,19 +70,26 @@ fun ProductManagementScreen(
     ) {
         item {
             DonNicoHeader(
-                title = "Gestión de productos",
-                subtitle = "${state.products.size} modelos registrados",
+                title = stringResource(Res.string.home_management),
+                subtitle = stringResource(Res.string.product_model_count, state.products.size),
             )
         }
-        state.actionError?.let { error ->
-            item { DonNicoMessage(error, DonNicoStatus.Error) }
+
+        if (state.actionError != null) {
+            item {
+                DonNicoMessage(
+                    stringResource(Res.string.product_error_delete),
+                    DonNicoStatus.Error,
+                )
+            }
         }
+
         item {
             DonNicoSearchField(
                 value = state.search,
                 onValueChange = viewModel::setSearch,
-                label = "Buscar producto",
-                placeholder = "Nombre o código",
+                label = stringResource(Res.string.product_search),
+                placeholder = stringResource(Res.string.product_search_hint),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -79,18 +102,27 @@ fun ProductManagementScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         DonNicoLoadingIndicator()
-                        Text("Cargando productos…", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = stringResource(Res.string.product_loading),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }
+
             state.error != null -> item {
-                DonNicoMessage(state.error.orEmpty(), DonNicoStatus.Error)
+                DonNicoMessage(
+                    stringResource(Res.string.product_error_load),
+                    DonNicoStatus.Error,
+                )
             }
+
             state.filteredProducts.isEmpty() -> item {
                 DonNicoCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues()) {
-                    DonNicoEmptyState("No se encontraron productos")
+                    DonNicoEmptyState(stringResource(Res.string.product_empty))
                 }
             }
+
             else -> items(state.filteredProducts, key = { it.id }) { product ->
                 ProductRow(
                     product = product,
@@ -111,21 +143,34 @@ private fun ProductRow(
     isDeletePending: Boolean,
     onEvent: (ProductManagementEvent) -> Unit,
 ) {
+    val deleteLabel = if (isDeletePending) {
+        Res.string.product_confirm
+    } else {
+        Res.string.product_delete
+    }
+
     DonNicoCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
             Text(product.name, style = MaterialTheme.typography.titleMedium)
+
             if (product.description.isNotBlank()) {
                 Text(
-                    text = product.description,
+                    text = if (product.description == "Producto agregado manualmente") {
+                        stringResource(Res.string.product_manually_added_description)
+                    } else {
+                        product.description
+                    },
                     color = DonNicoColors.TextMuted,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+
             Text(
-                text = "Código ${product.barcode}",
+                text = stringResource(Res.string.product_barcode_value, product.barcode),
                 color = DonNicoColors.TextMuted,
                 style = DonNicoCodeStyle,
             )
+
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium),
@@ -137,17 +182,18 @@ private fun ProductRow(
                     style = MaterialTheme.typography.titleMedium,
                 )
                 DonNicoBadge(
-                    label = "${product.stock} pares",
+                    label = stringResource(Res.string.product_stock_pairs, product.stock),
                     status = if (product.stock > 0) DonNicoStatus.Success else DonNicoStatus.Accent,
                 )
             }
+
             Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
                 DonNicoSecondaryButton(
-                    label = "Editar",
+                    label = stringResource(Res.string.product_edit),
                     onClick = { onEvent(ProductManagementEvent.EditClicked(product)) },
                 )
                 DonNicoSecondaryButton(
-                    label = if (isDeletePending) "Confirmar" else "Eliminar",
+                    label = stringResource(deleteLabel),
                     onClick = { onEvent(ProductManagementEvent.DeleteClicked(product.id)) },
                 )
             }

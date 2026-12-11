@@ -41,6 +41,9 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.product_enable_camera
+import org.jetbrains.compose.resources.stringResource
 
 private val CameraBackground = Color(0xFF2C1A0E)
 private val OrangeColor = Color(0xFFD4703A)
@@ -171,19 +174,19 @@ actual fun BarcodeCameraScanner(
 @Composable
 private fun CameraPermissionRequest(
     modifier: Modifier,
-    onRequestPermission: () -> Unit
+    onRequestPermission: () -> Unit,
 ) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(CameraBackground),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Button(
             onClick = onRequestPermission,
-            colors = ButtonDefaults.buttonColors(containerColor = OrangeColor)
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeColor),
         ) {
-            Text("Activar camara")
+            Text(stringResource(Res.string.product_enable_camera))
         }
     }
 }

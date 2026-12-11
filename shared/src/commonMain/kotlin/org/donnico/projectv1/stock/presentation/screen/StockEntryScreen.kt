@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import donnico.shared.generated.resources.*
 import org.donnico.projectv1.designsystem.components.DonNicoBadge
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
@@ -53,21 +54,23 @@ import org.donnico.projectv1.stock.domain.model.StockMovement
 import org.donnico.projectv1.stock.presentation.viewmodel.StockEvent
 import org.donnico.projectv1.stock.presentation.viewmodel.StockState
 import org.donnico.projectv1.stock.presentation.viewmodel.StockViewModel
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun StockEntryScreen(
-    viewModel: StockViewModel = koinViewModel()
+    viewModel: StockViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(Unit) { viewModel.emitEvent(StockEvent.ScreenShown) }
+    LaunchedEffect(Unit) {
+        viewModel.emitEvent(StockEvent.ScreenShown)
+    }
 
     StockEntryContent(state = state, onEvent = viewModel::emitEvent)
 }
 
-/** Contenido sin ViewModel: permite probar la pantalla con un estado fijo. */
-@OptIn(ExperimentalLayoutApi::class)
+/** Contenido sin ViewModel para probar la pantalla con un estado fijo. */
 @Composable
 fun StockEntryContent(
     state: StockState,
@@ -81,29 +84,42 @@ fun StockEntryContent(
         ) {
             item {
                 DonNicoHeader(
-                    title = "Entrada de Stock",
-                    subtitle = "Registrar ingreso de calzado",
+                    title = stringResource(Res.string.home_stock),
+                    subtitle = stringResource(Res.string.stock_subtitle),
                 )
             }
 
             state.errorMessage?.let { message ->
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall)) {
-                        DonNicoMessage(message = message, status = DonNicoStatus.Error)
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
+                    ) {
+                        DonNicoMessage(
+                            message = stockErrorText(message),
+                            status = DonNicoStatus.Error,
+                        )
                         TextButton(onClick = { onEvent(StockEvent.DismissMessageClicked) }) {
-                            Text("Descartar error", color = MaterialTheme.colorScheme.error)
+                            Text(
+                                text = stringResource(Res.string.stock_dismiss_error),
+                                color = MaterialTheme.colorScheme.error,
+                            )
                         }
                     }
                 }
             }
 
-            state.successMessage?.let { message ->
+            if (state.successMessage != null) {
                 item {
-                    DonNicoMessage(message = message, status = DonNicoStatus.Success)
+                    DonNicoMessage(
+                        message = stringResource(Res.string.stock_registered),
+                        status = DonNicoStatus.Success,
+                    )
                 }
             }
 
-            item { EntryFormCard(state = state, onEvent = onEvent) }
+            item {
+                EntryFormCard(state = state, onEvent = onEvent)
+            }
 
             item {
                 DonNicoCard(
@@ -111,7 +127,7 @@ fun StockEntryContent(
                     contentPadding = PaddingValues(0.dp),
                     header = {
                         Text(
-                            text = "MOVIMIENTOS REGISTRADOS",
+                            text = stringResource(Res.string.stock_movements),
                             style = MaterialTheme.typography.labelMedium,
                             color = DonNicoColors.TextMuted,
                             fontWeight = FontWeight.Bold,
@@ -119,7 +135,7 @@ fun StockEntryContent(
                     },
                 ) {
                     if (state.movements.isEmpty()) {
-                        DonNicoEmptyState(message = "No hay movimientos registrados aún")
+                        DonNicoEmptyState(message = stringResource(Res.string.stock_empty))
                     }
                 }
             }
@@ -143,7 +159,7 @@ private fun EntryFormCard(
         modifier = Modifier.fillMaxWidth(),
         header = {
             Text(
-                text = "REGISTRAR ENTRADA DE CALZADO",
+                text = stringResource(Res.string.stock_form_title),
                 style = MaterialTheme.typography.labelMedium,
                 color = DonNicoColors.TextMuted,
                 fontWeight = FontWeight.Bold,
@@ -151,19 +167,17 @@ private fun EntryFormCard(
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large)) {
-            // Modelo de calzado
             DonNicoSearchField(
                 value = state.searchQuery,
                 onValueChange = { onEvent(StockEvent.SearchQueryChanged(it)) },
-                label = "Modelo de calzado",
-                placeholder = "Buscar modelo de zapato...",
+                label = stringResource(Res.string.stock_model),
+                placeholder = stringResource(Res.string.stock_model_hint),
                 modifier = Modifier.fillMaxWidth(),
             )
 
             if (state.suggestions.isNotEmpty()) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth()
                         .clip(MaterialTheme.shapes.small)
                         .background(DonNicoColors.Field)
                         .padding(DonNicoSpacing.Small),
@@ -171,20 +185,19 @@ private fun EntryFormCard(
                 ) {
                     state.suggestions.forEach { product ->
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth()
                                 .clip(MaterialTheme.shapes.extraSmall)
                                 .clickable { onEvent(StockEvent.ProductSelected(product)) }
                                 .padding(DonNicoSpacing.Small),
                         ) {
                             Text(
-                                product.name,
+                                text = product.name,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = DonNicoColors.Text,
                             )
                             Text(
-                                "Stock actual: ${product.stock} pares",
+                                text = stringResource(Res.string.stock_current, product.stock),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = DonNicoColors.TextMuted,
                             )
@@ -193,7 +206,7 @@ private fun EntryFormCard(
                 }
             } else if (state.showNoResults) {
                 Text(
-                    text = "No se encontraron calzados",
+                    text = stringResource(Res.string.product_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = DonNicoColors.TextMuted,
                 )
@@ -211,19 +224,20 @@ private fun EntryFormCard(
                         verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
                     ) {
                         Text(
-                            product.name,
+                            text = product.name,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = DonNicoColors.Text,
                         )
                         Text(
-                            "Stock total actual: ${product.stock} pares",
+                            text = stringResource(Res.string.stock_current_total, product.stock),
                             style = MaterialTheme.typography.bodyMedium,
                             color = DonNicoColors.TextMuted,
                         )
+
                         state.resultingStock?.let { resulting ->
                             Text(
-                                "Stock resultante: $resulting pares",
+                                text = stringResource(Res.string.stock_resulting, resulting),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = DonNicoColors.OnSuccessContainer,
@@ -233,13 +247,13 @@ private fun EntryFormCard(
                 }
             }
 
-            // Sección (género)
             Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-                FieldLabel("Sección")
+                FieldLabel(stringResource(Res.string.stock_section))
+
                 Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
                     StockGender.entries.forEach { gender ->
                         SelectableChip(
-                            label = gender.label,
+                            label = stockGenderLabel(gender),
                             selected = state.gender == gender,
                             onClick = { onEvent(StockEvent.GenderSelected(gender)) },
                             modifier = Modifier.weight(1f),
@@ -248,9 +262,9 @@ private fun EntryFormCard(
                 }
             }
 
-            // Talle
             Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-                FieldLabel("Talle")
+                FieldLabel(stringResource(Res.string.stock_size))
+
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
                     verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
@@ -258,16 +272,24 @@ private fun EntryFormCard(
                     state.gender.sizes.forEach { size ->
                         SelectableChip(
                             label = size,
-                            description = "Talle $size",
+                            description = stringResource(Res.string.stock_size_value, size),
                             selected = state.size == size,
                             onClick = { onEvent(StockEvent.SizeSelected(size)) },
-                            modifier = Modifier.size(width = 56.dp, height = DonNicoDimensions.TouchTarget),
+                            modifier = Modifier.size(
+                                width = 56.dp,
+                                height = DonNicoDimensions.TouchTarget,
+                            ),
                         )
                     }
                 }
+
                 if (state.size.isNotEmpty()) {
                     Text(
-                        "Talle ${state.size} — ${state.gender.label}",
+                        text = stringResource(
+                            Res.string.stock_size_and_gender,
+                            state.size,
+                            stockGenderLabel(state.gender),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = DonNicoColors.Action,
@@ -275,9 +297,12 @@ private fun EntryFormCard(
                 }
             }
 
-            // Cantidad
+            val decreaseDescription = stringResource(Res.string.stock_decrease)
+            val increaseDescription = stringResource(Res.string.stock_increase)
+
             Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-                FieldLabel("Cantidad de pares")
+                FieldLabel(stringResource(Res.string.stock_pair_quantity))
+
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small),
                     verticalAlignment = Alignment.CenterVertically,
@@ -285,12 +310,12 @@ private fun EntryFormCard(
                     DonNicoSecondaryButton(
                         label = "−",
                         onClick = { onEvent(StockEvent.QuantityDecremented) },
-                        modifier = Modifier.semantics { contentDescription = "Disminuir cantidad" },
+                        modifier = Modifier.semantics { contentDescription = decreaseDescription },
                     )
                     DonNicoTextField(
                         value = state.quantityInput,
                         onValueChange = { onEvent(StockEvent.QuantityChanged(it)) },
-                        label = "Cantidad",
+                        label = stringResource(Res.string.stock_quantity),
                         placeholder = "0",
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
@@ -298,13 +323,13 @@ private fun EntryFormCard(
                     DonNicoSecondaryButton(
                         label = "+",
                         onClick = { onEvent(StockEvent.QuantityIncremented) },
-                        modifier = Modifier.semantics { contentDescription = "Aumentar cantidad" },
+                        modifier = Modifier.semantics { contentDescription = increaseDescription },
                     )
                 }
             }
 
             DonNicoPrimaryButton(
-                label = "Confirmar Entrada de Stock",
+                label = stringResource(Res.string.stock_confirm),
                 onClick = { onEvent(StockEvent.SubmitClicked) },
                 enabled = state.canSubmit,
                 loading = state.isSubmitting,
@@ -334,8 +359,7 @@ private fun SelectableChip(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier
-            .defaultMinSize(minHeight = DonNicoDimensions.TouchTarget)
+        modifier = modifier.defaultMinSize(minHeight = DonNicoDimensions.TouchTarget)
             .semantics {
                 contentDescription = description
                 this.selected = selected
@@ -345,11 +369,18 @@ private fun SelectableChip(
         contentColor = if (selected) DonNicoColors.OnAction else DonNicoColors.Text,
         border = BorderStroke(
             DonNicoDimensions.Border,
-            if (selected) DonNicoColors.Action else DonNicoColors.ControlBorder,
+            if (selected) DonNicoColors.Border else DonNicoColors.ControlBorder,
         ),
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(DonNicoSpacing.Small)) {
-            Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(DonNicoSpacing.Small),
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
 }
@@ -367,22 +398,64 @@ private fun MovementRow(movement: StockMovement) {
                 verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
             ) {
                 Text(
-                    movement.productName,
+                    text = movement.productName,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = DonNicoColors.Text,
                 )
+
                 Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-                    DonNicoBadge(label = movement.gender.label)
-                    DonNicoBadge(label = "Talle ${movement.size}")
+                    DonNicoBadge(label = stockGenderLabel(movement.gender))
+                    DonNicoBadge(
+                        label = stringResource(Res.string.stock_size_value, movement.size),
+                    )
                 }
+
                 Text(
-                    "${movement.userDisplayName} · ${formatMovementDate(movement.timestamp)}",
+                    text = "${movement.userDisplayName} · ${formatMovementDate(movement.timestamp)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = DonNicoColors.TextMuted,
                 )
             }
-            DonNicoBadge(label = "+${pairsLabel(movement.quantity)}", status = DonNicoStatus.Success)
+
+            DonNicoBadge(
+                label = stringResource(Res.string.stock_movement_quantity, movement.quantity),
+                status = DonNicoStatus.Success,
+            )
         }
     }
+}
+
+@Composable
+private fun stockGenderLabel(gender: StockGender): String {
+    val label = when (gender) {
+        StockGender.WOMEN -> Res.string.stock_gender_women
+        StockGender.MEN -> Res.string.stock_gender_men
+    }
+    return stringResource(label)
+}
+
+@Composable
+private fun stockErrorText(message: String): String {
+    val limitPrefix = "La cantidad no puede superar "
+    val limitSuffix = " pares por entrada"
+
+    if (message.startsWith(limitPrefix) && message.endsWith(limitSuffix)) {
+        val limit = message.removePrefix(limitPrefix).removeSuffix(limitSuffix)
+        return stringResource(Res.string.stock_error_max_quantity, limit)
+    }
+
+    val resource = when {
+        message == "Selecciona un modelo de calzado" -> Res.string.stock_error_model
+        message == "Selecciona un talle" -> Res.string.stock_error_size
+        message == "La cantidad debe ser mayor a cero" -> Res.string.stock_error_quantity
+        message == "No hay una sesión activa" -> Res.string.stock_error_session
+        message == "Usuario no válido" -> Res.string.stock_error_user
+        message.startsWith("Talle no válido para ") -> Res.string.stock_error_invalid_size
+        message.startsWith("Error al cargar movimientos:") -> Res.string.stock_error_movements
+        message.startsWith("Error al cargar productos:") -> Res.string.stock_error_products
+        else -> Res.string.stock_error_save
+    }
+
+    return stringResource(resource)
 }

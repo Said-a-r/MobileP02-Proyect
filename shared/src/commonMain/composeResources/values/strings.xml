@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_subtitle">Sistema de gestión de calzado</string>
+    <string name="login_username">NOMBRE DE USUARIO</string>
+    <string name="login_password">CONTRASEÑA</string>
+    <string name="login_sign_in">Ingresar al sistema</string>
+    <string name="login_signing_in">Ingresando…</string>
+
+    <string name="login_demo_accounts">USUARIOS DE PRUEBA</string>
+    <string name="login_role_admin">Administrador</string>
+    <string name="login_role_employee">Empleado</string>
+    <string name="login_use_demo_account">Completar con la cuenta %1$s</string>
+
+    <string name="login_error_missing_credentials">Ingresa tu usuario y contraseña.</string>
+    <string name="login_error_invalid_credentials">Usuario o contraseña incorrectos. Verifica tus credenciales.</string>
+    <string name="login_error_inactive_account">Tu cuenta está desactivada. Consulta con el administrador.</string>
+    <string name="login_error_generic">No se pudo iniciar sesión.</string>
+
+    <string name="home_open_menu">Abrir menú de navegación</string>
+    <string name="home_scanner">Escáner de productos</string>
+    <string name="home_registration">Añadir producto con escáner</string>
+    <string name="home_management">Gestión de productos</string>
+    <string name="home_sale">Nueva venta</string>
+    <string name="home_stock">Entrada de stock</string>
+    <string name="home_employees">Gestión de empleados</string>
+    <string name="home_logout">Cerrar sesión</string>
+
+    <string name="employee_count">%1$d empleados registrados</string>
+    <string name="employee_add">+ Agregar</string>
+    <string name="employee_loading">Cargando empleados…</string>
+    <string name="employee_empty">No hay empleados registrados aún</string>
+    <string name="employee_created_at">Alta: %1$s</string>
+    <string name="employee_active">Activo</string>
+    <string name="employee_inactive">Inactivo</string>
+    <string name="employee_edit">Editar</string>
+    <string name="employee_reactivate">Reactivar</string>
+    <string name="employee_deactivate">Desactivar</string>
+    <string name="employee_confirm">Confirmar</string>
+
+    <string name="employee_edit_title">Editar empleado</string>
+    <string name="employee_add_title">Agregar empleado</string>
+    <string name="employee_cancel">Cancelar</string>
+    <string name="employee_save_changes">Guardar cambios</string>
+    <string name="employee_create">Crear empleado</string>
+    <string name="employee_full_name">NOMBRE COMPLETO *</string>
+    <string name="employee_username_required">NOMBRE DE USUARIO *</string>
+    <string name="employee_username_readonly">No se puede cambiar porque identifica sus ventas.</string>
+    <string name="employee_password_required">CONTRASEÑA *</string>
+    <string name="employee_new_password">NUEVA CONTRASEÑA (OPCIONAL)</string>
+    <string name="employee_keep_password">Déjala vacía para mantener la actual</string>
+    <string name="employee_password_minimum">Mínimo %1$d caracteres</string>
+
+    <string name="employee_admin_only">Solo el administrador puede gestionar empleados</string>
+    <string name="employee_error_name_required">El nombre completo es obligatorio</string>
+    <string name="employee_error_username_required">El nombre de usuario es obligatorio</string>
+    <string name="employee_error_username_spaces">El nombre de usuario no puede tener espacios</string>
+    <string name="employee_error_password_short">La contraseña debe tener al menos %1$d caracteres</string>
+    <string name="employee_error_duplicate">El usuario %1$s ya está registrado</string>
+    <string name="employee_error_save">No se pudo guardar el empleado</string>
+    <string name="employee_error_operation">No se pudo completar la operación</string>
+    <string name="employee_error_load">No se pudieron cargar los empleados</string>
+
+    <string name="employee_updated">Empleado actualizado</string>
+    <string name="employee_created">Empleado creado. Ya puede ingresar como %1$s.</string>
+    <string name="employee_deactivated">Se desactivó a %1$s</string>
+    <string name="employee_reactivated">Se reactivó a %1$s</string>
+
+    <string name="product_model_count">Modelos registrados: %1$d</string>
+    <string name="product_search">Buscar producto</string>
+    <string name="product_search_hint">Nombre o código</string>
+    <string name="product_loading">Cargando productos…</string>
+    <string name="product_empty">No se encontraron productos</string>
+    <string name="product_barcode_value">Código %1$s</string>
+    <string name="product_stock_pairs">Pares: %1$d</string>
+    <string name="product_edit">Editar</string>
+    <string name="product_confirm">Confirmar</string>
+    <string name="product_delete">Eliminar</string>
+    <string name="product_error_load">No se pudieron cargar los productos</string>
+    <string name="product_error_delete">No se pudo eliminar el producto</string>
+
+    <string name="product_edit_title">Editar producto</string>
+    <string name="product_cancel">Cancelar</string>
+    <string name="product_save_changes">Guardar cambios</string>
+    <string name="product_barcode_required">CÓDIGO DE BARRAS *</string>
+    <string name="product_name_required">NOMBRE *</string>
+    <string name="product_description">DESCRIPCIÓN</string>
+    <string name="product_sale_price">PRECIO DE VENTA (Bs) *</string>
+    <string name="product_cost_price">PRECIO DE COSTO (Bs)</string>
+    <string name="product_stock">STOCK</string>
+
+    <string name="product_error_barcode">Ingresa el código de barras</string>
+    <string name="product_error_name">Ingresa el nombre del producto</string>
+    <string name="product_error_price">Ingresa un precio válido</string>
+    <string name="product_error_cost">Ingresa un costo válido</string>
+    <string name="product_error_stock">Ingresa una cantidad de stock válida</string>
+    <string name="product_error_duplicate">Este código ya está registrado</string>
+    <string name="product_error_changed">El producto cambió. Vuelve a abrirlo.</string>
+    <string name="product_error_save">No se pudo guardar el producto</string>
+
+    <string name="product_add">Añadir producto</string>
+    <string name="product_add_hint">Escanea el código y completa los datos del producto.</string>
+    <string name="product_manual_entry">Entrada manual</string>
+    <string name="product_barcode">CÓDIGO DE BARRAS</string>
+    <string name="product_continue">Continuar</string>
+    <string name="product_details">Datos del producto</string>
+    <string name="product_name_hint">Nombre del producto</string>
+    <string name="product_saving">Guardando…</string>
+    <string name="product_save">Guardar producto</string>
+    <string name="product_show">Mostrar producto</string>
+    <string name="product_scan_again">Escanear otro código</string>
+    <string name="product_error_scan_first">Primero escanea un código de barras</string>
+    <string name="product_error_add">No se pudo agregar el producto</string>
+    <string name="product_added">Producto agregado al catálogo</string>
+
+    <string name="product_searching_barcode">Buscando código…</string>
+    <string name="product_scanning_barcode">Buscando código</string>
+    <string name="product_scanner_hint">Escanea un código o ingrésalo manualmente</string>
+    <string name="product_found">PRODUCTO ENCONTRADO</string>
+    <string name="product_price">Precio</string>
+    <string name="product_current_stock">Stock actual</string>
+    <string name="product_manual_lookup">Consulta manual</string>
+    <string name="product_looking_up">Consultando…</string>
+    <string name="product_lookup">Consultar</string>
+    <string name="product_error_lookup_barcode">Ingresa un código de barras para realizar la consulta</string>
+    <string name="product_error_not_found">No se encontró el producto</string>
+    <string name="product_error_lookup">No se pudo consultar el producto. Intenta de nuevo.</string>
+
+    <string name="product_enable_camera">Activar cámara</string>
+    <string name="product_manually_added_description">Producto agregado manualmente</string>
+
+    <string name="stock_subtitle">Registrar ingreso de calzado</string>
+    <string name="stock_dismiss_error">Descartar error</string>
+    <string name="stock_movements">MOVIMIENTOS REGISTRADOS</string>
+    <string name="stock_empty">No hay movimientos registrados aún</string>
+    <string name="stock_form_title">REGISTRAR ENTRADA DE CALZADO</string>
+    <string name="stock_model">Modelo de calzado</string>
+    <string name="stock_model_hint">Buscar modelo de calzado…</string>
+    <string name="stock_current">Stock actual: %1$d pares</string>
+    <string name="stock_current_total">Stock total actual: %1$d pares</string>
+    <string name="stock_resulting">Stock resultante: %1$d pares</string>
+    <string name="stock_section">Sección</string>
+    <string name="stock_gender_women">Dama</string>
+    <string name="stock_gender_men">Caballero</string>
+    <string name="stock_size">Talle</string>
+    <string name="stock_size_value">Talle %1$s</string>
+    <string name="stock_size_and_gender">Talle %1$s — %2$s</string>
+    <string name="stock_pair_quantity">Cantidad de pares</string>
+    <string name="stock_quantity">Cantidad</string>
+    <string name="stock_decrease">Disminuir cantidad</string>
+    <string name="stock_increase">Aumentar cantidad</string>
+    <string name="stock_confirm">Confirmar entrada de stock</string>
+    <string name="stock_movement_quantity">+%1$d</string>
+    <string name="stock_registered">Entrada de stock registrada</string>
+    <string name="stock_error_model">Selecciona un modelo de calzado</string>
+    <string name="stock_error_size">Selecciona un talle</string>
+    <string name="stock_error_quantity">La cantidad debe ser mayor a cero</string>
+    <string name="stock_error_session">No hay una sesión activa</string>
+    <string name="stock_error_user">Usuario no válido</string>
+    <string name="stock_error_max_quantity">La cantidad no puede superar %1$s pares por entrada</string>
+    <string name="stock_error_invalid_size">Talle no válido para la sección seleccionada</string>
+    <string name="stock_error_movements">No se pudieron cargar los movimientos</string>
+    <string name="stock_error_products">No se pudieron cargar los productos</string>
+    <string name="stock_error_save">No se pudo registrar la entrada</string>
+
+    <string name="sale_subtitle">Registrar una transacción</string>
+    <string name="sale_completed">Venta registrada • Bs %1$s</string>
+    <string name="sale_search_heading">BUSCAR CALZADO</string>
+    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_add">Agregar</string>
+    <string name="sale_summary">Resumen</string>
+    <string name="sale_subtotal">Subtotal</string>
+    <string name="sale_discount">DESCUENTO</string>
+    <string name="sale_discount_percentage">Porcentaje</string>
+    <string name="sale_discount_fixed">Monto fijo</string>
+    <string name="sale_discount_applied">Descuento aplicado</string>
+    <string name="sale_total">Total</string>
+    <string name="sale_charge">Cobrar</string>
+    <string name="sale_charge_total">Cobrar Bs %1$s</string>
+    <string name="sale_cancel">Cancelar venta</string>
+
+    <string name="sale_error_empty_cart">El carrito está vacío</string>
+    <string name="sale_error_invalid_seller">Vendedor no válido</string>
+    <string name="sale_error_invalid_quantity">Cantidad inválida para %1$s</string>
+    <string name="sale_error_stock_available">Stock insuficiente para %1$s (disponible: %2$s)</string>
+    <string name="sale_error_stock_required">Stock insuficiente para %1$s (disponible: %2$s, requerido: %3$s)</string>
+    <string name="sale_error_load_products">No se pudieron cargar los productos</string>
+    <string name="sale_error_checkout">No se pudo registrar la venta</string>
+</resources>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_subtitle">Footwear management system</string>
+    <string name="login_username">USERNAME</string>
+    <string name="login_password">PASSWORD</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_signing_in">Signing in…</string>
+
+    <string name="login_demo_accounts">DEMO ACCOUNTS</string>
+    <string name="login_role_admin">Administrator</string>
+    <string name="login_role_employee">Employee</string>
+    <string name="login_use_demo_account">Fill in credentials for %1$s</string>
+
+    <string name="login_error_missing_credentials">Enter your username and password.</string>
+    <string name="login_error_invalid_credentials">Incorrect username or password. Check your credentials.</string>
+    <string name="login_error_inactive_account">Your account is inactive. Contact the administrator.</string>
+    <string name="login_error_generic">Unable to sign in.</string>
+
+    <string name="home_open_menu">Open navigation menu</string>
+    <string name="home_scanner">Product scanner</string>
+    <string name="home_registration">Add product with scanner</string>
+    <string name="home_management">Product management</string>
+    <string name="home_sale">New sale</string>
+    <string name="home_stock">Stock entry</string>
+    <string name="home_employees">Employee management</string>
+    <string name="home_logout">Sign out</string>
+
+    <string name="employee_count">%1$d registered employees</string>
+    <string name="employee_add">+ Add</string>
+    <string name="employee_loading">Loading employees…</string>
+    <string name="employee_empty">No employees registered yet</string>
+    <string name="employee_created_at">Joined: %1$s</string>
+    <string name="employee_active">Active</string>
+    <string name="employee_inactive">Inactive</string>
+    <string name="employee_edit">Edit</string>
+    <string name="employee_reactivate">Reactivate</string>
+    <string name="employee_deactivate">Deactivate</string>
+    <string name="employee_confirm">Confirm</string>
+
+    <string name="employee_edit_title">Edit employee</string>
+    <string name="employee_add_title">Add employee</string>
+    <string name="employee_cancel">Cancel</string>
+    <string name="employee_save_changes">Save changes</string>
+    <string name="employee_create">Create employee</string>
+    <string name="employee_full_name">FULL NAME *</string>
+    <string name="employee_username_required">USERNAME *</string>
+    <string name="employee_username_readonly">The username identifies this employee’s sales and cannot be changed.</string>
+    <string name="employee_password_required">PASSWORD *</string>
+    <string name="employee_new_password">NEW PASSWORD (OPTIONAL)</string>
+    <string name="employee_keep_password">Leave blank to keep the current password</string>
+    <string name="employee_password_minimum">At least %1$d characters</string>
+
+    <string name="employee_admin_only">Only administrators can manage employees</string>
+    <string name="employee_error_name_required">Full name is required</string>
+    <string name="employee_error_username_required">Username is required</string>
+    <string name="employee_error_username_spaces">Usernames cannot contain spaces</string>
+    <string name="employee_error_password_short">Password must contain at least %1$d characters</string>
+    <string name="employee_error_duplicate">The username %1$s is already registered</string>
+    <string name="employee_error_save">Unable to save the employee</string>
+    <string name="employee_error_operation">Unable to complete the operation</string>
+    <string name="employee_error_load">Unable to load employees</string>
+
+    <string name="employee_updated">Employee updated</string>
+    <string name="employee_created">Employee created. They can now sign in as %1$s.</string>
+    <string name="employee_deactivated">%1$s was deactivated</string>
+    <string name="employee_reactivated">%1$s was reactivated</string>
+
+    <string name="product_model_count">Registered models: %1$d</string>
+    <string name="product_search">Search products</string>
+    <string name="product_search_hint">Name or barcode</string>
+    <string name="product_loading">Loading products…</string>
+    <string name="product_empty">No products found</string>
+    <string name="product_barcode_value">Barcode %1$s</string>
+    <string name="product_stock_pairs">Pairs: %1$d</string>
+    <string name="product_edit">Edit</string>
+    <string name="product_confirm">Confirm</string>
+    <string name="product_delete">Delete</string>
+    <string name="product_error_load">Unable to load products</string>
+    <string name="product_error_delete">Unable to delete the product</string>
+
+    <string name="product_edit_title">Edit product</string>
+    <string name="product_cancel">Cancel</string>
+    <string name="product_save_changes">Save changes</string>
+    <string name="product_barcode_required">BARCODE *</string>
+    <string name="product_name_required">NAME *</string>
+    <string name="product_description">DESCRIPTION</string>
+    <string name="product_sale_price">SALE PRICE (Bs) *</string>
+    <string name="product_cost_price">COST PRICE (Bs)</string>
+    <string name="product_stock">STOCK</string>
+
+    <string name="product_error_barcode">Enter a barcode</string>
+    <string name="product_error_name">Enter the product name</string>
+    <string name="product_error_price">Enter a valid price</string>
+    <string name="product_error_cost">Enter a valid cost</string>
+    <string name="product_error_stock">Enter a valid stock quantity</string>
+    <string name="product_error_duplicate">This barcode is already registered</string>
+    <string name="product_error_changed">The product changed. Open it again.</string>
+    <string name="product_error_save">Unable to save the product</string>
+
+    <string name="product_add">Add product</string>
+    <string name="product_add_hint">Scan the barcode and fill in the product details.</string>
+    <string name="product_manual_entry">Manual entry</string>
+    <string name="product_barcode">BARCODE</string>
+    <string name="product_continue">Continue</string>
+    <string name="product_details">Product details</string>
+    <string name="product_name_hint">Product name</string>
+    <string name="product_saving">Saving…</string>
+    <string name="product_save">Save product</string>
+    <string name="product_show">View product</string>
+    <string name="product_scan_again">Scan another barcode</string>
+    <string name="product_error_scan_first">Scan a barcode first</string>
+    <string name="product_error_add">Unable to add the product</string>
+    <string name="product_added">Product added to the catalog</string>
+
+    <string name="product_searching_barcode">Looking up barcode…</string>
+    <string name="product_scanning_barcode">Scanning for a barcode</string>
+    <string name="product_scanner_hint">Scan a barcode or enter it manually</string>
+    <string name="product_found">PRODUCT FOUND</string>
+    <string name="product_price">Price</string>
+    <string name="product_current_stock">Current stock</string>
+    <string name="product_manual_lookup">Manual lookup</string>
+    <string name="product_looking_up">Looking up…</string>
+    <string name="product_lookup">Look up</string>
+    <string name="product_error_lookup_barcode">Enter a barcode to look up the product</string>
+    <string name="product_error_not_found">Product not found</string>
+    <string name="product_error_lookup">Unable to look up the product. Try again.</string>
+
+    <string name="product_enable_camera">Activar cámara</string>
+    <string name="product_manually_added_description">Product added manually</string>
+
+    <string name="stock_subtitle">Record incoming footwear</string>
+    <string name="stock_dismiss_error">Dismiss error</string>
+    <string name="stock_movements">STOCK MOVEMENTS</string>
+    <string name="stock_empty">No stock movements recorded yet</string>
+    <string name="stock_form_title">RECORD FOOTWEAR STOCK ENTRY</string>
+    <string name="stock_model">Footwear model</string>
+    <string name="stock_model_hint">Search footwear models…</string>
+    <string name="stock_current">Current stock: %1$d pairs</string>
+    <string name="stock_current_total">Current total stock: %1$d pairs</string>
+    <string name="stock_resulting">Resulting stock: %1$d pairs</string>
+    <string name="stock_section">Section</string>
+    <string name="stock_gender_women">Women</string>
+    <string name="stock_gender_men">Men</string>
+    <string name="stock_size">Size</string>
+    <string name="stock_size_value">Size %1$s</string>
+    <string name="stock_size_and_gender">Size %1$s — %2$s</string>
+    <string name="stock_pair_quantity">Number of pairs</string>
+    <string name="stock_quantity">Quantity</string>
+    <string name="stock_decrease">Decrease quantity</string>
+    <string name="stock_increase">Increase quantity</string>
+    <string name="stock_confirm">Confirm stock entry</string>
+    <string name="stock_movement_quantity">+%1$d</string>
+    <string name="stock_registered">Stock entry recorded</string>
+    <string name="stock_error_model">Select a footwear model</string>
+    <string name="stock_error_size">Select a size</string>
+    <string name="stock_error_quantity">Quantity must be greater than zero</string>
+    <string name="stock_error_session">No active session</string>
+    <string name="stock_error_user">Invalid user</string>
+    <string name="stock_error_max_quantity">Quantity cannot exceed %1$s pairs per entry</string>
+    <string name="stock_error_invalid_size">Invalid size for the selected section</string>
+    <string name="stock_error_movements">Unable to load stock movements</string>
+    <string name="stock_error_products">Unable to load products</string>
+    <string name="stock_error_save">Unable to record the stock entry</string>
+
+    <string name="sale_subtitle">Record a transaction</string>
+    <string name="sale_completed">Sale recorded • Bs %1$s</string>
+    <string name="sale_search_heading">SEARCH FOOTWEAR</string>
+    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_add">Add</string>
+    <string name="sale_summary">Summary</string>
+    <string name="sale_subtotal">Subtotal</string>
+    <string name="sale_discount">DISCOUNT</string>
+    <string name="sale_discount_percentage">Percentage</string>
+    <string name="sale_discount_fixed">Fixed amount</string>
+    <string name="sale_discount_applied">Discount applied</string>
+    <string name="sale_total">Total</string>
+    <string name="sale_charge">Charge</string>
+    <string name="sale_charge_total">Charge Bs %1$s</string>
+    <string name="sale_cancel">Cancel sale</string>
+
+    <string name="sale_error_empty_cart">The cart is empty</string>
+    <string name="sale_error_invalid_seller">Invalid seller</string>
+    <string name="sale_error_invalid_quantity">Invalid quantity for %1$s</string>
+    <string name="sale_error_stock_available">Insufficient stock for %1$s (available: %2$s)</string>
+    <string name="sale_error_stock_required">Insufficient stock for %1$s (available: %2$s, required: %3$s)</string>
+    <string name="sale_error_load_products">Unable to load products</string>
+    <string name="sale_error_checkout">Unable to register the sale</string>
+</resources>
