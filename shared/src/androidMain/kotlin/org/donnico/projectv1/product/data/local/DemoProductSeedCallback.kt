@@ -3,9 +3,31 @@ package org.donnico.projectv1.product.data.local
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-/** Inserta los productos de demostración solo cuando Room crea la base por primera vez. */
+/**
+ * Inserta los productos de demostración solo cuando la base queda vacía por Room:
+ * al crearla por primera vez o al rehacerla en una actualización destructiva.
+ * Abrir la app de nuevo no los vuelve a insertar, así un producto borrado no reaparece.
+ */
 object DemoProductSeedCallback : RoomDatabase.Callback() {
+    @Volatile
+    private var seedAfterDestructiveMigration = false
+
     override fun onCreate(db: SupportSQLiteDatabase) {
+        insertDemoProducts(db)
+    }
+
+    // Room llama a este método antes de recrear las tablas, por eso se inserta en onOpen.
+    override fun onDestructiveMigration(db: SupportSQLiteDatabase) {
+        seedAfterDestructiveMigration = true
+    }
+
+    override fun onOpen(db: SupportSQLiteDatabase) {
+        if (!seedAfterDestructiveMigration) return
+        seedAfterDestructiveMigration = false
+        insertDemoProducts(db)
+    }
+
+    private fun insertDemoProducts(db: SupportSQLiteDatabase) {
         val products = listOf(
             ProductEntity(
                 "product-1", "7790000000010", "Zapatilla urbana",
