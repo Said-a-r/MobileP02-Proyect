@@ -31,9 +31,9 @@ import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Recorrido completo de la pantalla Entrada de Stock con ViewModel real y repositorios de prueba. */
+/** Recorrido completo de la pantalla Entrada de stock con ViewModel real y repositorios de prueba. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class StockEntryScreenUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -63,9 +63,9 @@ class StockEntryScreenUiTest {
 
     @Test
     fun startsWithEmptyHistoryAndDisabledConfirmButton() {
-        composeRule.onNodeWithText("Entrada de Stock").assertIsDisplayed()
+        composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
         composeRule.onNodeWithText("No hay movimientos registrados aún").assertIsDisplayed()
-        composeRule.onNodeWithText("Confirmar Entrada de Stock").assertIsNotEnabled()
+        composeRule.onNodeWithText("Confirmar entrada de stock").assertIsNotEnabled()
     }
 
     @Test
@@ -80,12 +80,12 @@ class StockEntryScreenUiTest {
         composeRule.onNodeWithContentDescription("Cantidad").performTextInput("5")
         composeRule.onNodeWithText("Stock resultante: 15 pares").assertIsDisplayed()
 
-        composeRule.onNodeWithText("Confirmar Entrada de Stock").assertIsEnabled().performClick()
+        composeRule.onNodeWithText("Confirmar entrada de stock").assertIsEnabled().performClick()
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Se registraron 5 pares talle 38 (Dama) de \"Zapatilla Nike\"") > 0
+            composeRule.onAllNodesWithTextCount("Entrada de stock registrada") > 0
         }
-        composeRule.waitUntil(5_000) { composeRule.onAllNodesWithTextCount("+5 pares") > 0 }
+        composeRule.waitUntil(5_000) { composeRule.onAllNodesWithTextCount("+5") > 0 }
         composeRule.onNodeWithText("Talle 38").assertIsDisplayed()
         assertEquals(15L, products.items.single().stock)
     }

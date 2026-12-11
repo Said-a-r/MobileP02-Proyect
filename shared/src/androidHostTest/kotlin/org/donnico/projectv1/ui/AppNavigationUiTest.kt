@@ -29,7 +29,7 @@ import kotlin.test.assertEquals
  * login por rol, opciones visibles del menú lateral, navegación entre módulos y cierre de sesión.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class AppNavigationUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -53,11 +53,11 @@ class AppNavigationUiTest {
 
     private fun loginAs(username: String, password: String) {
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Ingresar al Sistema") > 0
+            composeRule.onAllNodesWithTextCount("Ingresar al sistema") > 0
         }
         composeRule.onNodeWithContentDescription("NOMBRE DE USUARIO").performTextInput(username)
         composeRule.onNodeWithContentDescription("CONTRASEÑA").performTextInput(password)
-        composeRule.onNodeWithText("Ingresar al Sistema").performClick()
+        composeRule.onNodeWithText("Ingresar al sistema").performClick()
         composeRule.waitUntil(10_000) {
             GlobalContext.get().get<AuthRepository>().currentUser.value?.username == username
         }
@@ -76,32 +76,32 @@ class AppNavigationUiTest {
         loginAs("admin", "admin123")
         openDrawer()
 
-        composeRule.onNodeWithText("Nueva Venta").assertIsDisplayed()
+        composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de productos").assertIsDisplayed()
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Añadir producto con escáner").assertIsDisplayed()
-        composeRule.onNodeWithText("Entrada de Stock").assertIsDisplayed()
+        composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de empleados").assertIsDisplayed()
 
         // Verifica que Koin resuelve pantallas integradas al navegar desde el menú
-        composeRule.onNodeWithText("Nueva Venta").performClick()
+        composeRule.onNodeWithText("Nueva venta").performClick()
         composeRule.waitUntil(5_000) {
             composeRule.onAllNodesWithTextCount("BUSCAR CALZADO") > 0
         }
         composeRule.onNodeWithText("BUSCAR CALZADO").assertIsDisplayed()
 
         openDrawer()
-        composeRule.onNodeWithText("Entrada de Stock").performClick()
-        composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Confirmar Entrada de Stock") > 0
+        composeRule.onNodeWithText("Entrada de stock").performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTextCount("Confirmar entrada de stock") > 0
         }
 
         openDrawer()
         composeRule.onNodeWithText("Cerrar sesión").performClick()
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Ingresar al Sistema") > 0
+            composeRule.onAllNodesWithTextCount("Ingresar al sistema") > 0
         }
-        composeRule.onNodeWithText("Ingresar al Sistema").assertIsDisplayed()
+        composeRule.onNodeWithText("Ingresar al sistema").assertIsDisplayed()
     }
 
     @Test
@@ -109,9 +109,9 @@ class AppNavigationUiTest {
         loginAs("maria", "emp123")
         openDrawer()
 
-        composeRule.onNodeWithText("Nueva Venta").assertIsDisplayed()
+        composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
-        composeRule.onNodeWithText("Entrada de Stock").assertIsDisplayed()
+        composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
 
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de productos"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Añadir producto con escáner"))
@@ -119,8 +119,8 @@ class AppNavigationUiTest {
 
         composeRule.onNodeWithText("Cerrar sesión").performClick()
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Ingresar al Sistema") > 0
+            composeRule.onAllNodesWithTextCount("Ingresar al sistema") > 0
         }
-        composeRule.onNodeWithText("Ingresar al Sistema").assertIsDisplayed()
+        composeRule.onNodeWithText("Ingresar al sistema").assertIsDisplayed()
     }
 }

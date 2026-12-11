@@ -24,7 +24,7 @@ import kotlin.test.assertNull
 
 /** Pruebas de UI Compose del login con el ViewModel y el repositorio reales (cuentas demo en memoria). */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class LoginScreenUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -47,7 +47,7 @@ class LoginScreenUiTest {
     }
 
     private fun submit() {
-        composeRule.onNodeWithText("Ingresar al Sistema").performClick()
+        composeRule.onNodeWithText("Ingresar al sistema").performClick()
     }
 
     @Test
@@ -55,7 +55,7 @@ class LoginScreenUiTest {
         composeRule.onNodeWithText("Comercial Don Nico").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("NOMBRE DE USUARIO").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("CONTRASEÑA").assertIsDisplayed()
-        composeRule.onNodeWithText("Ingresar al Sistema").assertIsDisplayed()
+        composeRule.onNodeWithText("Ingresar al sistema").assertIsDisplayed()
         composeRule.onNodeWithText("admin / admin123").assertIsDisplayed()
         composeRule.onNodeWithText("maria / emp123").assertIsDisplayed()
     }
