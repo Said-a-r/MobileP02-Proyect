@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,11 +23,26 @@ import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoDimensions
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 
-enum class DonNicoStatus(internal val background: Color, internal val foreground: Color) {
-    Accent(DonNicoColors.AccentContainer, DonNicoColors.OnAccentContainer),
-    Success(DonNicoColors.SuccessContainer, DonNicoColors.OnSuccessContainer),
-    Error(DonNicoColors.ErrorContainer, DonNicoColors.OnErrorContainer),
+enum class DonNicoStatus {
+    Accent,
+    Success,
+    Error,
 }
+
+// Los colores se leen de la paleta activa para que cambien con el modo oscuro.
+internal val DonNicoStatus.background: Color
+    @Composable @ReadOnlyComposable get() = when (this) {
+        DonNicoStatus.Accent -> DonNicoColors.AccentContainer
+        DonNicoStatus.Success -> DonNicoColors.SuccessContainer
+        DonNicoStatus.Error -> DonNicoColors.ErrorContainer
+    }
+
+internal val DonNicoStatus.foreground: Color
+    @Composable @ReadOnlyComposable get() = when (this) {
+        DonNicoStatus.Accent -> DonNicoColors.OnAccentContainer
+        DonNicoStatus.Success -> DonNicoColors.OnSuccessContainer
+        DonNicoStatus.Error -> DonNicoColors.OnErrorContainer
+    }
 
 @Composable
 fun DonNicoBadge(

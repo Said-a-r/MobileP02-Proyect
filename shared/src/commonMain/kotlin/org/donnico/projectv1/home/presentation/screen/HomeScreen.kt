@@ -36,6 +36,8 @@ import donnico.shared.generated.resources.home_scanner
 import donnico.shared.generated.resources.home_stock
 import donnico.shared.generated.resources.login_role_admin
 import donnico.shared.generated.resources.login_role_employee
+import donnico.shared.generated.resources.theme_dark
+import donnico.shared.generated.resources.theme_light
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionEvent
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
@@ -43,6 +45,8 @@ import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerUser
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
+import org.donnico.projectv1.designsystem.components.DonNicoThemeToggle
+import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.employees.presentation.screen.EmployeesScreen
 import org.donnico.projectv1.home.presentation.state.HomeSection
@@ -65,6 +69,8 @@ fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel(),
     sessionViewModel: SessionViewModel = koinViewModel(),
     onLanguageSelected: ((String) -> Unit)? = null,
+    darkTheme: Boolean = false,
+    onToggleDarkTheme: (() -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsState()
     val currentUser by sessionViewModel.currentUser.collectAsState()
@@ -99,6 +105,14 @@ fun HomeScreen(
                                 Text("English")
                             }
                         }
+                    }
+                    if (onToggleDarkTheme != null) {
+                        DonNicoThemeToggle(
+                            darkTheme = darkTheme,
+                            label = stringResource(if (darkTheme) Res.string.theme_light else Res.string.theme_dark),
+                            onToggle = onToggleDarkTheme,
+                            contentColor = DonNicoColors.OnDrawerMuted,
+                        )
                     }
                     val user = currentUser
                     if (user != null && roleLabel != null) {

@@ -24,6 +24,8 @@
     <string name="home_stock">Stock entry</string>
     <string name="home_employees">Employee management</string>
     <string name="home_logout">Sign out</string>
+    <string name="theme_dark">Dark mode</string>
+    <string name="theme_light">Light mode</string>
     <string name="home_dashboard">Dashboard</string>
     <string name="home_reports">Sales report</string>
     <string name="home_my_sales">My sales</string>

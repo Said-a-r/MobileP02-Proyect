@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -43,6 +45,8 @@ import donnico.shared.generated.resources.login_signing_in
 import donnico.shared.generated.resources.login_subtitle
 import donnico.shared.generated.resources.login_use_demo_account
 import donnico.shared.generated.resources.login_username
+import donnico.shared.generated.resources.theme_dark
+import donnico.shared.generated.resources.theme_light
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginEvent
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginState
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginViewModel
@@ -53,6 +57,7 @@ import org.donnico.projectv1.designsystem.components.DonNicoPasswordField
 import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoStatus
 import org.donnico.projectv1.designsystem.components.DonNicoTextField
+import org.donnico.projectv1.designsystem.components.DonNicoThemeToggle
 import org.donnico.projectv1.designsystem.theme.DonNicoCodeStyle
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoDimensions
@@ -73,10 +78,13 @@ private val demoLogins = listOf(
     DemoLogin(Res.string.login_role_employee, "maria", "emp123"),
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoginScreen(
     viewModel: LoginViewModel = koinViewModel(),
     onLanguageSelected: ((String) -> Unit)? = null,
+    darkTheme: Boolean = false,
+    onToggleDarkTheme: (() -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -97,13 +105,24 @@ fun LoginScreen(
             val cardModifier = Modifier.widthIn(max = DonNicoDimensions.FormMaxWidth)
                 .fillMaxWidth()
 
-            if (onLanguageSelected != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-                    TextButton(onClick = { onLanguageSelected("es") }) {
-                        Text("Español")
+            if (onLanguageSelected != null || onToggleDarkTheme != null) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small, Alignment.CenterHorizontally),
+                ) {
+                    if (onLanguageSelected != null) {
+                        TextButton(onClick = { onLanguageSelected("es") }) {
+                            Text("Español")
+                        }
+                        TextButton(onClick = { onLanguageSelected("en") }) {
+                            Text("English")
+                        }
                     }
-                    TextButton(onClick = { onLanguageSelected("en") }) {
-                        Text("English")
+                    if (onToggleDarkTheme != null) {
+                        DonNicoThemeToggle(
+                            darkTheme = darkTheme,
+                            label = stringResource(if (darkTheme) Res.string.theme_light else Res.string.theme_dark),
+                            onToggle = onToggleDarkTheme,
+                        )
                     }
                 }
             }
