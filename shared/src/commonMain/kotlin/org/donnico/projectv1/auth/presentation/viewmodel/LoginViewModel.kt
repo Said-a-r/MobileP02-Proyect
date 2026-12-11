@@ -2,6 +2,7 @@ package org.donnico.projectv1.auth.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -37,12 +38,12 @@ class LoginViewModel(private val loginUseCase: LoginUseCase) : ViewModel() {
     }
 
     private fun login() {
-        if (_state.value.loading) return
-
-        viewModelScope.launch {
-            _state.update { it.copy(loading = true, error = null) }
-
-            loginUseCase(_state.value.username, _state.value.password).fold(
+        val credentials = _state.value
+        if (credentials.loading) return
+        _state.update { it.copy(loading = true, error = null) }
+        viewModelScope.launch(Dispatchers.Default) {
+            loginUseCase(credentials.username, credentials.password).fold(
+                // La sesión queda en AuthRepository; aquí solo se limpia el formulario.
                 onSuccess = { _state.value = LoginState() },
                 onFailure = { exception ->
                     val error = when (exception) {

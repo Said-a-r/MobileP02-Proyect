@@ -58,12 +58,10 @@ fun HomeScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val currentUser by sessionViewModel.currentUser.collectAsState()
-    val isAdmin = currentUser?.isAdmin == true
-
-    val selectedSection = state.selectedSection.takeIf {
-        it != HomeSection.EMPLOYEES || isAdmin
-    } ?: HomeSection.SCANNER
-
+    val role = currentUser?.role
+    val visibleSections = HomeSection.forRole(role)
+    val selectedSection = state.selectedSection.takeIf { it.isAllowedFor(role) }
+        ?: HomeSection.defaultFor(role)
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val openMenuLabel = stringResource(Res.string.home_open_menu)
@@ -90,25 +88,22 @@ fun HomeScreen(
                             logoutLabel = stringResource(Res.string.home_logout),
                             onLogout = {
                                 scope.launch { drawerState.close() }
+                                viewModel.emitEvent(HomeEvent.SectionSelected(HomeSection.SCANNER))
                                 sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
                             },
                         )
                     }
                 },
             ) {
-                val sections = HomeSection.entries.filter {
-                    it != HomeSection.EMPLOYEES || isAdmin
-                }
-
-                sections.forEach { section ->
-                    val label = when (section) {
-                        HomeSection.SCANNER -> Res.string.home_scanner
-                        HomeSection.REGISTRATION -> Res.string.home_registration
-                        HomeSection.MANAGEMENT -> Res.string.home_management
-                        HomeSection.SALE -> Res.string.home_sale
-                        HomeSection.STOCK -> Res.string.home_stock
-                        HomeSection.EMPLOYEES -> Res.string.home_employees
-                    }
+                visibleSections.forEach { section ->
+                  val label = when (section) {
+                    HomeSection.SCANNER -> Res.string.home_scanner
+                    HomeSection.REGISTRATION -> Res.string.home_registration
+                    HomeSection.MANAGEMENT -> Res.string.home_management
+                    HomeSection.SALE -> Res.string.home_sale
+                    HomeSection.STOCK -> Res.string.home_stock
+                    HomeSection.EMPLOYEES -> Res.string.home_employees
+                  }
 
                     DonNicoDrawerItem(
                         label = stringResource(label),
@@ -141,7 +136,11 @@ fun HomeScreen(
             Box(modifier = Modifier.weight(1f)) {
                 when (selectedSection) {
                     HomeSection.SCANNER -> ProductScannerScreen(
-                        onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
+                        onShowProduct = { barcode ->
+                            if (HomeSection.MANAGEMENT.isAllowedFor(role)) {
+                                viewModel.emitEvent(HomeEvent.ShowProduct(barcode))
+                            }
+                        },
                     )
                     HomeSection.REGISTRATION -> ProductRegistrationScreen(
                         onShowProduct = { viewModel.emitEvent(HomeEvent.ShowProduct(it)) },
