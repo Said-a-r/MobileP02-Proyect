@@ -62,6 +62,17 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 - `LoginScreenUiTest`, `ProductManagementScreenUiTest` y `StockEntryScreenUiTest`: pruebas de pantallas individuales de autenticación, catálogo y entrada de stock.
 - `LocalizationUiTest`: comprueba el recorrido en inglés desde el login hasta el menú, catálogo y stock, y la selección de idioma desde el menú.
 - `ReportsIntegrationUiTest`: registra una venta en Room y comprueba que aparece en el panel, *Mis ventas* y el reporte de administración.
+## Resultados reales de pruebas
+
+Última ejecución verificada en Windows con `.\gradlew.bat :shared:testAndroidHostTest`:
+
+| Tipo de pruebas | Suites | Casos ejecutados | Fallos | Errores | Omitidas |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Unitarias e integración (dominio, ViewModels y Room) | 23 | 87 | 0 | 0 | 0 |
+| Interfaz de usuario (Compose UI Test + Robolectric) | 8 | 20 | 0 | 0 | 0 |
+| **Total** | **31** | **107** | **0** | **0** | **0** |
+
+Compilación de APK verificada con `.\gradlew.bat :androidApp:assembleDebug` (`BUILD SUCCESSFUL`).
 
 ## Guion sugerido para la demo
 
@@ -74,5 +85,5 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 
 ## Alcance Android vs. iOS
 
-- **Android:** compilación, persistencia en Room, escáner con CameraX/ML Kit y ejecución de pruebas unitarias y de UI verificadas en Windows y en dispositivo físico Android.
-- **iOS:** el módulo `:shared` declara los targets `iosArm64` e `iosSimulatorArm64`, pero la compilación de binarios nativos y las pruebas en simulador iOS (`iosSimulatorArm64Test`) requieren un entorno **macOS con Xcode**; en Windows Gradle deshabilita automáticamente esas tareas nativas.
+- **Android (verificado):** compilación de APK (`:androidApp:assembleDebug`), persistencia local con Room + SQLite, precarga de usuarios y productos demo, escáner con CameraX y ML Kit, cambio de idioma y ejecución completa de las 107 pruebas automatizadas (unitarias, integración y UI) en Windows y dispositivo físico Android.
+- **iOS (pendiente de trabajo adicional explícito):** el módulo `:shared` declara los targets `iosArm64` e `iosSimulatorArm64`, pero actualmente `PlatformDataModule.ios.kt` solo provee `InMemoryUserLocalDataSource` (sin persistencia Room ni fuentes de datos nativas de productos, ventas o stock) y `BarcodeCameraScanner.ios.kt` es un marcador de posición visual (`Box` negro sin cámara). Además, compilar binarios nativos y ejecutar `iosSimulatorArm64Test` requiere **macOS con Xcode**; en Windows Gradle deshabilita esas tareas automáticamente.
