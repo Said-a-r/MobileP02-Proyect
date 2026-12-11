@@ -77,11 +77,14 @@ class AppNavigationUiTest {
         openDrawer()
 
         composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Panel de control").onFirst().assertIsDisplayed()
+        composeRule.onAllNodesWithText("Reporte de ventas").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de productos").assertIsDisplayed()
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Añadir producto con escáner").assertIsDisplayed()
         composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de empleados").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTextCount("Mis ventas"))
 
         // Verifica que Koin resuelve pantallas integradas al navegar desde el menú
         composeRule.onNodeWithText("Nueva venta").performClick()
@@ -109,13 +112,16 @@ class AppNavigationUiTest {
         loginAs("maria", "emp123")
         openDrawer()
 
-        composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Nueva venta").onFirst().assertIsDisplayed()
+        composeRule.onAllNodesWithText("Panel de control").onFirst().assertIsDisplayed()
+        composeRule.onAllNodesWithText("Mis ventas").onFirst().assertIsDisplayed()
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
-        composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Entrada de stock").onFirst().assertIsDisplayed()
 
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de productos"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Añadir producto con escáner"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de empleados"))
+        assertEquals(0, composeRule.onAllNodesWithTextCount("Reporte de ventas"))
 
         composeRule.onNodeWithText("Cerrar sesión").performClick()
         composeRule.waitUntil(5_000) {

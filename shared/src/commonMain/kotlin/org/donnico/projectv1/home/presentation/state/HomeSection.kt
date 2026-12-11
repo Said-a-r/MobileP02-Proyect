@@ -7,12 +7,15 @@ enum class HomeSection(
     val adminOnly: Boolean = false,
     val employeeOnly: Boolean = false,
 ) {
+    DASHBOARD("Panel de control"),
     SALE("Nueva Venta"),
     MANAGEMENT("Gestión de productos", adminOnly = true),
     SCANNER("Escáner de productos"),
     REGISTRATION("Añadir producto con escáner", adminOnly = true),
     STOCK("Entrada de Stock"),
-    EMPLOYEES("Gestión de empleados", adminOnly = true);
+    EMPLOYEES("Gestión de empleados", adminOnly = true),
+    REPORTS("Reporte de ventas", adminOnly = true),
+    MY_SALES("Mis ventas", employeeOnly = true);
 
     fun isAllowedFor(role: UserRole?): Boolean = when (role) {
         UserRole.ADMIN -> !employeeOnly
@@ -25,6 +28,6 @@ enum class HomeSection(
             entries.filter { it.isAllowedFor(role) }
 
         fun defaultFor(role: UserRole?): HomeSection =
-            SCANNER.takeIf { it.isAllowedFor(role) } ?: forRole(role).firstOrNull() ?: SCANNER
+            DASHBOARD.takeIf { it.isAllowedFor(role) } ?: forRole(role).firstOrNull() ?: DASHBOARD
     }
 }

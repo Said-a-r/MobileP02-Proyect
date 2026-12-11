@@ -32,10 +32,10 @@ Al iniciar la base de datos por primera vez en Android se insertan tres producto
 
 ## Permisos y navegación por rol
 
-- **Administrador:** acceso completo al menú lateral (*Nueva Venta*, *Gestión de productos*, *Escáner de productos*, *Añadir producto con escáner*, *Entrada de Stock* y *Gestión de empleados*).
-- **Empleado:** acceso restringido a operaciones diarias (*Nueva Venta*, *Escáner de productos* y *Entrada de Stock*). Las secciones exclusivas de administración quedan ocultas y bloqueadas.
+- **Administrador:** panel con ventas de hoy, ingresos, poco stock y ventas recientes; acceso a *Reporte de ventas* con filtros por período y vendedor, además de las funciones de catálogo, venta, stock y empleados.
+- **Empleado:** panel con sus propios resultados y acceso a *Mis ventas*, *Nueva venta*, *Escáner de productos* y *Entrada de stock*. Las secciones exclusivas de administración quedan ocultas y bloqueadas.
 - **Idiomas:** español e inglés en login, menú y pantallas integradas. En Android se puede cambiar desde el login o el pie del menú; en iOS se usa el idioma configurado en el sistema.
-- **Módulos en integración pendiente:** la estructura de navegación (`HomeSection`) y Koin está preparada para conectar *Panel de Control*, *Reportes* / *Mis Ventas* cuando se integren sus ramas.
+- Los paneles y reportes consultan ventas guardadas en Room y productos del catálogo. *Mis ventas* se filtra por el usuario de la sesión.
 
 ## Comandos de compilación y pruebas (Windows / PowerShell)
 
@@ -61,15 +61,16 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 - `NewSaleScreenUiTest`: búsqueda de calzado, carrito, aplicación de descuento, cobro con reducción real de stock en Room, validación de stock insuficiente y cancelación de venta.
 - `LoginScreenUiTest`, `ProductManagementScreenUiTest` y `StockEntryScreenUiTest`: pruebas de pantallas individuales de autenticación, catálogo y entrada de stock.
 - `LocalizationUiTest`: comprueba el recorrido en inglés desde el login hasta el menú, catálogo y stock, y la selección de idioma desde el menú.
+- `ReportsIntegrationUiTest`: registra una venta en Room y comprueba que aparece en el panel, *Mis ventas* y el reporte de administración.
 
 ## Guion sugerido para la demo
 
-1. **Inicio de sesión como Administrador (`admin` / `admin123`):** abrir el menú lateral (`☰`) y mostrar las 6 secciones habilitadas.
+1. **Inicio de sesión como Administrador (`admin` / `admin123`):** mostrar el panel y abrir el menú lateral (`☰`) para revisar las secciones habilitadas.
 2. **Escáner y catálogo:** consultar manualmente `7790000000010`, verificar precio/stock y abrir el producto en *Gestión de productos*.
 3. **Añadir producto:** registrar un código nuevo (por ejemplo `7799999999991`) y comprobar que aparece en el catálogo.
-4. **Entrada de stock y Nueva Venta:** registrar ingreso de pares y luego realizar una venta con descuento verificando que el stock se actualiza.
+4. **Entrada de stock y Nueva Venta:** registrar ingreso de pares y luego realizar una venta con descuento verificando que el stock se actualiza y aparece en *Reporte de ventas*.
 5. **Cambio de idioma:** elegir *English* desde el menú lateral, recorrer catálogo y stock, cerrar sesión y comprobar el login en inglés.
-6. **Cambio de rol a Empleado (`maria` / `emp123`):** iniciar sesión como empleado y abrir el menú lateral para confirmar que solo se muestran *Nueva Venta*, *Escáner de productos* y *Entrada de Stock*.
+6. **Cambio de rol a Empleado (`maria` / `emp123`):** iniciar sesión como empleado, comprobar su panel y *Mis ventas*, y verificar que no ve gestión de productos, empleados ni reportes generales.
 
 ## Alcance Android vs. iOS
 

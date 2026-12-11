@@ -6,6 +6,7 @@ import org.donnico.projectv1.employees.presentation.viewmodel.EmployeesViewModel
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
 import org.donnico.projectv1.product.presentation.viewmodel.ProductRegistrationViewModel
 import org.donnico.projectv1.product.presentation.viewmodel.ProductManagementViewModel
+import org.donnico.projectv1.reports.presentation.viewmodel.ReportsViewModel
 import org.donnico.projectv1.scanner.presentation.viewmodel.ProductScannerViewModel
 import org.donnico.projectv1.sales.presentation.viewmodel.SalesViewModel
 import org.donnico.projectv1.stock.presentation.viewmodel.StockViewModel
@@ -22,4 +23,5 @@ val presentationModule = module {
     viewModelOf(::ProductManagementViewModel)
     viewModelOf(::SalesViewModel)
     viewModelOf(::StockViewModel)
+    viewModelOf(::ReportsViewModel)
 }

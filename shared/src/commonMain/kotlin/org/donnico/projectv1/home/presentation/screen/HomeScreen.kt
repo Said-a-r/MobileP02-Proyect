@@ -24,6 +24,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import donnico.shared.generated.resources.Res
 import donnico.shared.generated.resources.home_employees
+import donnico.shared.generated.resources.home_dashboard
+import donnico.shared.generated.resources.home_reports
+import donnico.shared.generated.resources.home_my_sales
 import donnico.shared.generated.resources.home_logout
 import donnico.shared.generated.resources.home_management
 import donnico.shared.generated.resources.home_open_menu
@@ -47,6 +50,10 @@ import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
 import org.donnico.projectv1.product.presentation.screen.ProductManagementScreen
 import org.donnico.projectv1.product.presentation.screen.ProductRegistrationScreen
+import org.donnico.projectv1.reports.presentation.screen.AdminDashboardScreen
+import org.donnico.projectv1.reports.presentation.screen.EmployeeDashboardScreen
+import org.donnico.projectv1.reports.presentation.screen.MySalesScreen
+import org.donnico.projectv1.reports.presentation.screen.SalesReportScreen
 import org.donnico.projectv1.sales.presentation.screen.NewSaleScreen
 import org.donnico.projectv1.scanner.presentation.screen.ProductScannerScreen
 import org.donnico.projectv1.stock.presentation.screen.StockEntryScreen
@@ -101,7 +108,7 @@ fun HomeScreen(
                             logoutLabel = stringResource(Res.string.home_logout),
                             onLogout = {
                                 scope.launch { drawerState.close() }
-                                viewModel.emitEvent(HomeEvent.SectionSelected(HomeSection.SCANNER))
+                                viewModel.emitEvent(HomeEvent.SectionSelected(HomeSection.DASHBOARD))
                                 sessionViewModel.emitEvent(SessionEvent.LogoutClicked)
                             },
                         )
@@ -110,12 +117,15 @@ fun HomeScreen(
             ) {
                 visibleSections.forEach { section ->
                     val label = when (section) {
+                        HomeSection.DASHBOARD -> Res.string.home_dashboard
                         HomeSection.SCANNER -> Res.string.home_scanner
                         HomeSection.REGISTRATION -> Res.string.home_registration
                         HomeSection.MANAGEMENT -> Res.string.home_management
                         HomeSection.SALE -> Res.string.home_sale
                         HomeSection.STOCK -> Res.string.home_stock
                         HomeSection.EMPLOYEES -> Res.string.home_employees
+                        HomeSection.REPORTS -> Res.string.home_reports
+                        HomeSection.MY_SALES -> Res.string.home_my_sales
                     }
 
                     DonNicoDrawerItem(
@@ -148,6 +158,19 @@ fun HomeScreen(
 
             Box(modifier = Modifier.weight(1f)) {
                 when (selectedSection) {
+                    HomeSection.DASHBOARD -> currentUser?.let { user ->
+                        if (user.isAdmin) {
+                            AdminDashboardScreen(
+                                activeUser = user,
+                                onNavigate = { viewModel.emitEvent(HomeEvent.SectionSelected(it)) },
+                            )
+                        } else {
+                            EmployeeDashboardScreen(
+                                activeUser = user,
+                                onNavigate = { viewModel.emitEvent(HomeEvent.SectionSelected(it)) },
+                            )
+                        }
+                    }
                     HomeSection.SCANNER -> ProductScannerScreen(
                         onShowProduct = { barcode ->
                             if (HomeSection.MANAGEMENT.isAllowedFor(role)) {
@@ -164,6 +187,8 @@ fun HomeScreen(
                     HomeSection.SALE -> NewSaleScreen()
                     HomeSection.STOCK -> StockEntryScreen()
                     HomeSection.EMPLOYEES -> EmployeesScreen()
+                    HomeSection.REPORTS -> currentUser?.let { SalesReportScreen(activeUser = it) }
+                    HomeSection.MY_SALES -> currentUser?.let { MySalesScreen(activeUser = it) }
                 }
             }
         }
