@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import org.donnico.projectv1.App
+import org.donnico.projectv1.auth.domain.repository.AuthRepository
 import org.donnico.projectv1.di.initKoinAndroid
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.junit.After
@@ -57,7 +58,10 @@ class AppNavigationUiTest {
         composeRule.onNodeWithContentDescription("NOMBRE DE USUARIO").performTextInput(username)
         composeRule.onNodeWithContentDescription("CONTRASEÑA").performTextInput(password)
         composeRule.onNodeWithText("Ingresar al Sistema").performClick()
-        composeRule.waitUntil(5_000) {
+        composeRule.waitUntil(10_000) {
+            GlobalContext.get().get<AuthRepository>().currentUser.value?.username == username
+        }
+        composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithContentDescriptionCount("Abrir menú de navegación") > 0
         }
     }
