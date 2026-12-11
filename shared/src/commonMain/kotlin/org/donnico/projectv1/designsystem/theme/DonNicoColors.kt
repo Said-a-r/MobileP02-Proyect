@@ -1,68 +1,82 @@
 package org.donnico.projectv1.designsystem.theme
 
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 
+/**
+ * Colores de la paleta activa (clara u oscura) que instala [DonNicoTheme].
+ * Se usan igual que antes, por ejemplo `DonNicoColors.Text`, desde funciones @Composable.
+ */
 object DonNicoColors {
-    val Brand = Color(0xFFE07A3A)
-    val Action = Color(0xFFA9471B)
-    val OnAction = Color.White
-    val Background = Color(0xFFF5E6D3)
-    val Surface = Color(0xFFFEFAF5)
-    val Field = Color(0xFFFDF6EE)
-    val Section = Color(0xFFFDF0E0)
-    val Border = Color(0xFFE8D5BC)
-    val ControlBorder = Color(0xFF96785B)
-    val Text = Color(0xFF4A3020)
-    val TextMuted = Color(0xFF725547)
-    val Disabled = Color(0xFFF0D8C0)
-    val OnDisabled = TextMuted
-    val AccentContainer = Color(0xFFFDE8D5)
-    val OnAccentContainer = Color(0xFF8D3817)
-    val Drawer = Color(0xFF2C1A0E)
-    val DrawerHighlight = Color(0xFF352011)
-    val OnDrawer = Color(0xFFFDF6EE)
-    val OnDrawerMuted = Color(0xFFBF9A72)
-    val DrawerDivider = Color(0x14FFFFFF)
-    val SuccessContainer = Color(0xFFE8F5EC)
-    val OnSuccessContainer = Color(0xFF315C3B)
-    val ErrorContainer = Color(0xFFFFEDEA)
-    val OnErrorContainer = Color(0xFF962C23)
+    private val palette: DonNicoPalette
+        @Composable @ReadOnlyComposable get() = LocalDonNicoPalette.current
+
+    val Brand: Color @Composable @ReadOnlyComposable get() = palette.brand
+    val Action: Color @Composable @ReadOnlyComposable get() = palette.action
+    val OnAction: Color @Composable @ReadOnlyComposable get() = palette.onAction
+    val Background: Color @Composable @ReadOnlyComposable get() = palette.background
+    val Surface: Color @Composable @ReadOnlyComposable get() = palette.surface
+    val Field: Color @Composable @ReadOnlyComposable get() = palette.field
+    val Section: Color @Composable @ReadOnlyComposable get() = palette.section
+    val Border: Color @Composable @ReadOnlyComposable get() = palette.border
+    val ControlBorder: Color @Composable @ReadOnlyComposable get() = palette.controlBorder
+    val Text: Color @Composable @ReadOnlyComposable get() = palette.text
+    val TextMuted: Color @Composable @ReadOnlyComposable get() = palette.textMuted
+    val Disabled: Color @Composable @ReadOnlyComposable get() = palette.disabled
+    val OnDisabled: Color @Composable @ReadOnlyComposable get() = palette.onDisabled
+    val AccentContainer: Color @Composable @ReadOnlyComposable get() = palette.accentContainer
+    val OnAccentContainer: Color @Composable @ReadOnlyComposable get() = palette.onAccentContainer
+    val Drawer: Color @Composable @ReadOnlyComposable get() = palette.drawer
+    val DrawerHighlight: Color @Composable @ReadOnlyComposable get() = palette.drawerHighlight
+    val OnDrawer: Color @Composable @ReadOnlyComposable get() = palette.onDrawer
+    val OnDrawerMuted: Color @Composable @ReadOnlyComposable get() = palette.onDrawerMuted
+    val DrawerDivider: Color @Composable @ReadOnlyComposable get() = palette.drawerDivider
+    val SuccessContainer: Color @Composable @ReadOnlyComposable get() = palette.successContainer
+    val OnSuccessContainer: Color @Composable @ReadOnlyComposable get() = palette.onSuccessContainer
+    val ErrorContainer: Color @Composable @ReadOnlyComposable get() = palette.errorContainer
+    val OnErrorContainer: Color @Composable @ReadOnlyComposable get() = palette.onErrorContainer
 }
 
-internal val DonNicoLightColorScheme = lightColorScheme(
-    primary = DonNicoColors.Action,
-    onPrimary = DonNicoColors.OnAction,
-    primaryContainer = DonNicoColors.AccentContainer,
-    onPrimaryContainer = DonNicoColors.OnAccentContainer,
-    secondary = DonNicoColors.TextMuted,
-    onSecondary = DonNicoColors.OnAction,
-    secondaryContainer = DonNicoColors.Section,
-    onSecondaryContainer = DonNicoColors.Text,
-    tertiary = DonNicoColors.OnSuccessContainer,
-    onTertiary = DonNicoColors.OnAction,
-    tertiaryContainer = DonNicoColors.SuccessContainer,
-    onTertiaryContainer = DonNicoColors.OnSuccessContainer,
-    background = DonNicoColors.Background,
-    onBackground = DonNicoColors.Text,
-    surface = DonNicoColors.Surface,
-    onSurface = DonNicoColors.Text,
-    surfaceVariant = DonNicoColors.Field,
-    onSurfaceVariant = DonNicoColors.TextMuted,
-    surfaceDim = DonNicoColors.Background,
-    surfaceBright = DonNicoColors.Surface,
-    surfaceContainerLowest = DonNicoColors.Surface,
-    surfaceContainerLow = DonNicoColors.Field,
-    surfaceContainer = DonNicoColors.Section,
-    surfaceContainerHigh = DonNicoColors.Background,
-    surfaceContainerHighest = DonNicoColors.Disabled,
-    inverseSurface = DonNicoColors.Drawer,
-    inverseOnSurface = DonNicoColors.OnDrawer,
-    inversePrimary = DonNicoColors.Brand,
-    outline = DonNicoColors.ControlBorder,
-    outlineVariant = DonNicoColors.Border,
-    error = DonNicoColors.OnErrorContainer,
-    onError = DonNicoColors.OnAction,
-    errorContainer = DonNicoColors.ErrorContainer,
-    onErrorContainer = DonNicoColors.OnErrorContainer,
-)
+internal fun DonNicoPalette.toColorScheme(dark: Boolean): ColorScheme {
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = action,
+        onPrimary = onAction,
+        primaryContainer = accentContainer,
+        onPrimaryContainer = onAccentContainer,
+        secondary = textMuted,
+        onSecondary = onAction,
+        secondaryContainer = section,
+        onSecondaryContainer = text,
+        tertiary = onSuccessContainer,
+        onTertiary = onAction,
+        tertiaryContainer = successContainer,
+        onTertiaryContainer = onSuccessContainer,
+        background = background,
+        onBackground = text,
+        surface = surface,
+        onSurface = text,
+        surfaceVariant = field,
+        onSurfaceVariant = textMuted,
+        surfaceDim = background,
+        surfaceBright = surface,
+        surfaceContainerLowest = surface,
+        surfaceContainerLow = field,
+        surfaceContainer = section,
+        surfaceContainerHigh = background,
+        surfaceContainerHighest = disabled,
+        inverseSurface = drawer,
+        inverseOnSurface = onDrawer,
+        inversePrimary = brand,
+        outline = controlBorder,
+        outlineVariant = border,
+        error = onErrorContainer,
+        onError = onAction,
+        errorContainer = errorContainer,
+        onErrorContainer = onErrorContainer,
+    )
+}

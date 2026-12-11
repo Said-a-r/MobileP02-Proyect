@@ -6,43 +6,54 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class DonNicoContrastTest {
+    private val palettes = mapOf(
+        "clara" to DonNicoLightPalette,
+        "oscura" to DonNicoDarkPalette,
+    )
+
     @Test
     fun textAndStatusColorsMeetMinimumContrast() {
-        val colors = DonNicoColors
-        val pairs = listOf(
-            colors.OnAction to colors.Action,
-            colors.Drawer to colors.Brand,
-            colors.OnDrawer to colors.Drawer,
-            colors.OnDrawerMuted to colors.Drawer,
-            colors.OnDrawerMuted to colors.DrawerHighlight,
-            colors.Text to colors.Surface,
-            colors.TextMuted to colors.Background,
-            colors.TextMuted to colors.Field,
-            colors.OnDisabled to colors.Disabled,
-            colors.OnAccentContainer to colors.AccentContainer,
-            colors.OnSuccessContainer to colors.SuccessContainer,
-            colors.OnErrorContainer to colors.ErrorContainer,
-        )
+        palettes.forEach { (name, colors) ->
+            val pairs = listOf(
+                colors.onAction to colors.action,
+                colors.drawer to colors.brand,
+                colors.onDrawer to colors.drawer,
+                colors.onDrawerMuted to colors.drawer,
+                colors.onDrawerMuted to colors.drawerHighlight,
+                colors.text to colors.surface,
+                colors.text to colors.background,
+                colors.textMuted to colors.background,
+                colors.textMuted to colors.field,
+                colors.onDisabled to colors.disabled,
+                colors.onAccentContainer to colors.accentContainer,
+                colors.onSuccessContainer to colors.successContainer,
+                colors.onErrorContainer to colors.errorContainer,
+            )
 
-        pairs.forEach { (foreground, background) ->
-            assertContrast(foreground, background, minimum = 4.5)
+            pairs.forEach { (foreground, background) ->
+                assertContrast(name, foreground, background, minimum = 4.5)
+            }
         }
     }
 
     @Test
     fun fieldAndSecondaryButtonBordersMeetMinimumContrast() {
-        val colors = DonNicoColors
-        assertContrast(colors.ControlBorder, colors.Field, minimum = 3.0)
-        assertContrast(colors.ControlBorder, colors.Background, minimum = 3.0)
-        assertContrast(colors.ControlBorder, colors.Surface, minimum = 3.0)
+        palettes.forEach { (name, colors) ->
+            assertContrast(name, colors.controlBorder, colors.field, minimum = 3.0)
+            assertContrast(name, colors.controlBorder, colors.background, minimum = 3.0)
+            assertContrast(name, colors.controlBorder, colors.surface, minimum = 3.0)
+        }
     }
 
-    private fun assertContrast(first: Color, second: Color, minimum: Double) {
+    private fun assertContrast(palette: String, first: Color, second: Color, minimum: Double) {
         val firstLuminance = first.luminance()
         val secondLuminance = second.luminance()
         val ratio = (maxOf(firstLuminance, secondLuminance) + 0.05) /
             (minOf(firstLuminance, secondLuminance) + 0.05)
 
-        assertTrue(ratio >= minimum, "Contrast of $first and $second is $ratio, expected at least $minimum")
+        assertTrue(
+            ratio >= minimum,
+            "Paleta $palette: contraste de $first y $second es $ratio, se esperaba al menos $minimum",
+        )
     }
 }
