@@ -28,7 +28,6 @@ import donnico.shared.generated.resources.employee_admin_only
 import donnico.shared.generated.resources.employee_confirm
 import donnico.shared.generated.resources.employee_count
 import donnico.shared.generated.resources.employee_created
-import donnico.shared.generated.resources.employee_created_at
 import donnico.shared.generated.resources.employee_deactivate
 import donnico.shared.generated.resources.employee_deactivated
 import donnico.shared.generated.resources.employee_edit
@@ -178,11 +177,6 @@ private fun EmployeeRow(
                 ) {
                     Text(employee.name, style = MaterialTheme.typography.titleMedium)
                     Text(employee.username, style = DonNicoCodeStyle, color = DonNicoColors.TextMuted)
-                    Text(
-                        text = stringResource(Res.string.employee_created_at, employee.createdAt),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DonNicoColors.TextMuted,
-                    )
                 }
 
                 val statusLabel = if (employee.active) {

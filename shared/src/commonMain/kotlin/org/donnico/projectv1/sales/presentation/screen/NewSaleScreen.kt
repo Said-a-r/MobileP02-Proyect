@@ -121,7 +121,6 @@ fun NewSaleScreen(
                                 viewModel.onEvent(SalesEvent.SearchQueryChanged(it))
                             },
                             label = "",
-                            placeholder = stringResource(Res.string.stock_model_hint),
                             modifier = Modifier.fillMaxWidth(),
                         )
 

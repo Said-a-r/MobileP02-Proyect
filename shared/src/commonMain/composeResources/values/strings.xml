@@ -62,7 +62,6 @@
     <string name="employee_add">+ Agregar</string>
     <string name="employee_loading">Cargando empleados…</string>
     <string name="employee_empty">No hay empleados registrados aún</string>
-    <string name="employee_created_at">Alta: %1$s</string>
     <string name="employee_active">Activo</string>
     <string name="employee_inactive">Inactivo</string>
     <string name="employee_edit">Editar</string>
@@ -167,7 +166,6 @@
     <string name="stock_empty">No hay movimientos registrados aún</string>
     <string name="stock_form_title">REGISTRAR ENTRADA DE CALZADO</string>
     <string name="stock_model">Modelo de calzado</string>
-    <string name="stock_model_hint">Buscar modelo de calzado…</string>
     <string name="stock_current">Stock actual: %1$d pares</string>
     <string name="stock_current_total">Stock total actual: %1$d pares</string>
     <string name="stock_resulting">Stock resultante: %1$d pares</string>

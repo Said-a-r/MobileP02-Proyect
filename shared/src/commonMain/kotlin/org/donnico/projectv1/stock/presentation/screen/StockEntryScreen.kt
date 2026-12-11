@@ -171,7 +171,6 @@ private fun EntryFormCard(
                 value = state.searchQuery,
                 onValueChange = { onEvent(StockEvent.SearchQueryChanged(it)) },
                 label = stringResource(Res.string.stock_model),
-                placeholder = stringResource(Res.string.stock_model_hint),
                 modifier = Modifier.fillMaxWidth(),
             )
 

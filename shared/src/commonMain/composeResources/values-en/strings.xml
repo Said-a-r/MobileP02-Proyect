@@ -62,7 +62,6 @@
     <string name="employee_add">+ Add</string>
     <string name="employee_loading">Loading employees…</string>
     <string name="employee_empty">No employees registered yet</string>
-    <string name="employee_created_at">Joined: %1$s</string>
     <string name="employee_active">Active</string>
     <string name="employee_inactive">Inactive</string>
     <string name="employee_edit">Edit</string>
@@ -167,7 +166,6 @@
     <string name="stock_empty">No stock movements recorded yet</string>
     <string name="stock_form_title">RECORD FOOTWEAR STOCK ENTRY</string>
     <string name="stock_model">Footwear model</string>
-    <string name="stock_model_hint">Search footwear models…</string>
     <string name="stock_current">Current stock: %1$d pairs</string>
     <string name="stock_current_total">Current total stock: %1$d pairs</string>
     <string name="stock_resulting">Resulting stock: %1$d pairs</string>

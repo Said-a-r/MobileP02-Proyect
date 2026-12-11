@@ -122,7 +122,6 @@ private fun EmployeeFormFields(
         value = form.name,
         onValueChange = { onEvent(EmployeesEvent.NameChanged(it)) },
         label = stringResource(Res.string.employee_full_name),
-        placeholder = "Said García",
     )
 
     if (form.isEditing) {
@@ -144,7 +143,6 @@ private fun EmployeeFormFields(
             value = form.username,
             onValueChange = { onEvent(EmployeesEvent.UsernameChanged(it)) },
             label = stringResource(Res.string.employee_username_required),
-            placeholder = "said.garcia",
         )
     }
 
