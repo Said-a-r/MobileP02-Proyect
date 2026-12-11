@@ -33,6 +33,9 @@ class HomeViewModelTest {
     fun adminSeesAllCurrentSections() {
         val sections = HomeSection.forRole(UserRole.ADMIN)
 
+        assertTrue(HomeSection.DASHBOARD in sections)
+        assertTrue(HomeSection.REPORTS in sections)
+        assertFalse(HomeSection.MY_SALES.isAllowedFor(UserRole.ADMIN))
         assertTrue(HomeSection.SALE in sections)
         assertTrue(HomeSection.MANAGEMENT in sections)
         assertTrue(HomeSection.SCANNER in sections)
@@ -46,11 +49,18 @@ class HomeViewModelTest {
         val sections = HomeSection.forRole(UserRole.EMPLOYEE)
 
         assertEquals(
-            listOf(HomeSection.SALE, HomeSection.SCANNER, HomeSection.STOCK),
+            listOf(
+                HomeSection.DASHBOARD,
+                HomeSection.SALE,
+                HomeSection.SCANNER,
+                HomeSection.STOCK,
+                HomeSection.MY_SALES,
+            ),
             sections
         )
         assertFalse(HomeSection.MANAGEMENT.isAllowedFor(UserRole.EMPLOYEE))
         assertFalse(HomeSection.REGISTRATION.isAllowedFor(UserRole.EMPLOYEE))
         assertFalse(HomeSection.EMPLOYEES.isAllowedFor(UserRole.EMPLOYEE))
+        assertFalse(HomeSection.REPORTS.isAllowedFor(UserRole.EMPLOYEE))
     }
 }
