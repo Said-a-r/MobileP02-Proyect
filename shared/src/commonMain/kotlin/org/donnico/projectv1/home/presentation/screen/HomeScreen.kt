@@ -2,6 +2,7 @@ package org.donnico.projectv1.home.presentation.screen
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,6 +13,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -55,6 +57,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel(),
     sessionViewModel: SessionViewModel = koinViewModel(),
+    onLanguageSelected: ((String) -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsState()
     val currentUser by sessionViewModel.currentUser.collectAsState()
@@ -80,6 +83,16 @@ fun HomeScreen(
                 subtitle = roleLabel,
                 drawerState = drawerState,
                 footer = {
+                    if (onLanguageSelected != null) {
+                        Row {
+                            TextButton(onClick = { onLanguageSelected("es") }) {
+                                Text("Español")
+                            }
+                            TextButton(onClick = { onLanguageSelected("en") }) {
+                                Text("English")
+                            }
+                        }
+                    }
                     val user = currentUser
                     if (user != null && roleLabel != null) {
                         DonNicoDrawerUser(
@@ -96,14 +109,14 @@ fun HomeScreen(
                 },
             ) {
                 visibleSections.forEach { section ->
-                  val label = when (section) {
-                    HomeSection.SCANNER -> Res.string.home_scanner
-                    HomeSection.REGISTRATION -> Res.string.home_registration
-                    HomeSection.MANAGEMENT -> Res.string.home_management
-                    HomeSection.SALE -> Res.string.home_sale
-                    HomeSection.STOCK -> Res.string.home_stock
-                    HomeSection.EMPLOYEES -> Res.string.home_employees
-                  }
+                    val label = when (section) {
+                        HomeSection.SCANNER -> Res.string.home_scanner
+                        HomeSection.REGISTRATION -> Res.string.home_registration
+                        HomeSection.MANAGEMENT -> Res.string.home_management
+                        HomeSection.SALE -> Res.string.home_sale
+                        HomeSection.STOCK -> Res.string.home_stock
+                        HomeSection.EMPLOYEES -> Res.string.home_employees
+                    }
 
                     DonNicoDrawerItem(
                         label = stringResource(label),

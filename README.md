@@ -34,7 +34,8 @@ Al iniciar la base de datos por primera vez en Android se insertan tres producto
 
 - **Administrador:** acceso completo al menú lateral (*Nueva Venta*, *Gestión de productos*, *Escáner de productos*, *Añadir producto con escáner*, *Entrada de Stock* y *Gestión de empleados*).
 - **Empleado:** acceso restringido a operaciones diarias (*Nueva Venta*, *Escáner de productos* y *Entrada de Stock*). Las secciones exclusivas de administración quedan ocultas y bloqueadas.
-- **Módulos en integración pendiente:** la estructura de navegación (`HomeSection`) y Koin está preparada para conectar *Panel de Control*, *Reportes* / *Mis Ventas* y recursos multi-idioma una vez se integren sus ramas.
+- **Idiomas:** español e inglés en login, menú y pantallas integradas. En Android se puede cambiar desde el login o el pie del menú; en iOS se usa el idioma configurado en el sistema.
+- **Módulos en integración pendiente:** la estructura de navegación (`HomeSection`) y Koin está preparada para conectar *Panel de Control*, *Reportes* / *Mis Ventas* cuando se integren sus ramas.
 
 ## Comandos de compilación y pruebas (Windows / PowerShell)
 
@@ -59,6 +60,7 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 - `ProductRegistrationAndScannerUiTest`: registro de producto por código manual, validación de código duplicado y consulta de productos existentes e inexistentes en el escáner.
 - `NewSaleScreenUiTest`: búsqueda de calzado, carrito, aplicación de descuento, cobro con reducción real de stock en Room, validación de stock insuficiente y cancelación de venta.
 - `LoginScreenUiTest`, `ProductManagementScreenUiTest` y `StockEntryScreenUiTest`: pruebas de pantallas individuales de autenticación, catálogo y entrada de stock.
+- `LocalizationUiTest`: comprueba el recorrido en inglés desde el login hasta el menú, catálogo y stock, y la selección de idioma desde el menú.
 
 ## Guion sugerido para la demo
 
@@ -66,7 +68,8 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 2. **Escáner y catálogo:** consultar manualmente `7790000000010`, verificar precio/stock y abrir el producto en *Gestión de productos*.
 3. **Añadir producto:** registrar un código nuevo (por ejemplo `7799999999991`) y comprobar que aparece en el catálogo.
 4. **Entrada de stock y Nueva Venta:** registrar ingreso de pares y luego realizar una venta con descuento verificando que el stock se actualiza.
-5. **Cambio de rol a Empleado (`maria` / `emp123`):** cerrar sesión, volver a iniciar como empleado y abrir el menú lateral para confirmar que solo se muestran *Nueva Venta*, *Escáner de productos* y *Entrada de Stock*.
+5. **Cambio de idioma:** elegir *English* desde el menú lateral, recorrer catálogo y stock, cerrar sesión y comprobar el login en inglés.
+6. **Cambio de rol a Empleado (`maria` / `emp123`):** iniciar sesión como empleado y abrir el menú lateral para confirmar que solo se muestran *Nueva Venta*, *Escáner de productos* y *Entrada de Stock*.
 
 ## Alcance Android vs. iOS
 

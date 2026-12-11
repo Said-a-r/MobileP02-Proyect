@@ -29,7 +29,7 @@ import kotlin.test.assertEquals
  * contra Room y Koin reales.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class ProductRegistrationAndScannerUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -69,9 +69,9 @@ class ProductRegistrationAndScannerUiTest {
         composeRule.onNodeWithText("Guardar producto").performClick()
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Producto agregado al catalogo") > 0
+            composeRule.onAllNodesWithTextCount("Producto agregado al catálogo") > 0
         }
-        composeRule.onNodeWithText("Producto agregado al catalogo").assertIsDisplayed()
+        composeRule.onNodeWithText("Producto agregado al catálogo").assertIsDisplayed()
 
         composeRule.onNodeWithText("Mostrar producto").performClick()
         assertEquals("7799999999991", shownBarcode)
@@ -115,7 +115,7 @@ class ProductRegistrationAndScannerUiTest {
         }
         composeRule.onNodeWithText("Zapatilla urbana").assertIsDisplayed()
         composeRule.onNodeWithText("Bs 350").assertIsDisplayed()
-        composeRule.onNodeWithText("12 pares").assertIsDisplayed()
+        composeRule.onNodeWithText("Pares: 12").assertIsDisplayed()
 
         composeRule.onNodeWithText("Mostrar producto").performClick()
         assertEquals("7790000000010", shownBarcode)
@@ -125,8 +125,8 @@ class ProductRegistrationAndScannerUiTest {
         composeRule.onNodeWithText("Consultar").performClick()
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("El producto no fue encontrado") > 0
+            composeRule.onAllNodesWithTextCount("No se encontró el producto") > 0
         }
-        composeRule.onNodeWithText("El producto no fue encontrado").assertIsDisplayed()
+        composeRule.onNodeWithText("No se encontró el producto").assertIsDisplayed()
     }
 }

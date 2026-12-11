@@ -29,11 +29,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Pruebas UI integradas de Nueva Venta con Koin y Room reales:
+ * Pruebas UI integradas de Nueva venta con Koin y Room reales:
  * carrito, descuento, cobro con actualización de stock y control de stock insuficiente.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class NewSaleScreenUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -62,7 +62,7 @@ class NewSaleScreenUiTest {
 
     @Test
     fun completesSaleWithDiscountAndReducesStockInRoom() {
-        composeRule.onNodeWithText("Nueva Venta").assertIsDisplayed()
+        composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
         composeRule.onNodeWithText("Cobrar").assertIsNotEnabled()
 
         // Buscar Zapatilla urbana (Bs 350, stock inicial 12) y agregar 2 pares
@@ -108,12 +108,12 @@ class NewSaleScreenUiTest {
         }
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Stock insuficiente para Bota caballero (Disponible: 5)") > 0
+            composeRule.onAllNodesWithTextCount("Stock insuficiente para Bota caballero (disponible: 5)") > 0
         }
-        composeRule.onNodeWithText("Stock insuficiente para Bota caballero (Disponible: 5)").assertIsDisplayed()
+        composeRule.onNodeWithText("Stock insuficiente para Bota caballero (disponible: 5)").assertIsDisplayed()
 
         // Cancelar venta limpia el carrito y vuelve a deshabilitar Cobrar
-        composeRule.onNodeWithText("Cancelar Venta").performClick()
+        composeRule.onNodeWithText("Cancelar venta").performClick()
         composeRule.onNodeWithText("Cobrar").assertIsNotEnabled()
     }
 }

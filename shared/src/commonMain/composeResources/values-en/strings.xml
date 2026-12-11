@@ -125,7 +125,7 @@
     <string name="product_error_not_found">Product not found</string>
     <string name="product_error_lookup">Unable to look up the product. Try again.</string>
 
-    <string name="product_enable_camera">Activar cámara</string>
+    <string name="product_enable_camera">Enable camera</string>
     <string name="product_manually_added_description">Product added manually</string>
 
     <string name="stock_subtitle">Record incoming footwear</string>

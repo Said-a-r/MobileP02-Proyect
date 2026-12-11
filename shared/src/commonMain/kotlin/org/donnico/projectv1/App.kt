@@ -24,7 +24,7 @@ fun App(onLanguageSelected: ((String) -> Unit)? = null) {
             color = MaterialTheme.colorScheme.background,
         ) {
             if (currentUser != null) {
-                HomeScreen()
+                HomeScreen(onLanguageSelected = onLanguageSelected)
             } else {
                 LoginScreen(onLanguageSelected = onLanguageSelected)
             }

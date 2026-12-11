@@ -20,7 +20,7 @@ import kotlin.test.Test
 
 /** Pruebas de UI Compose de la pantalla de gestión de productos con un repositorio de prueba. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w411dp-h2400dp")
+@Config(sdk = [34], qualifiers = "es-rBO-w411dp-h2400dp")
 class ProductManagementScreenUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -46,11 +46,11 @@ class ProductManagementScreenUiTest {
     @Test
     fun listsAllProductsWithCountAndStock() {
         composeRule.onNodeWithText("Gestión de productos").assertIsDisplayed()
-        composeRule.onNodeWithText("3 modelos registrados").assertIsDisplayed()
+        composeRule.onNodeWithText("Modelos registrados: 3").assertIsDisplayed()
         composeRule.onNodeWithText("Zapatilla urbana").assertIsDisplayed()
         composeRule.onNodeWithText("Sandalia dama").assertIsDisplayed()
         composeRule.onNodeWithText("Bota caballero").assertIsDisplayed()
-        composeRule.onNodeWithText("12 pares").assertIsDisplayed()
+        composeRule.onNodeWithText("Pares: 12").assertIsDisplayed()
     }
 
     @Test
