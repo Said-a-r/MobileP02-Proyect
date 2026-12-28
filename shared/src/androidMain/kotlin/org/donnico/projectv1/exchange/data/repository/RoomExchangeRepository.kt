@@ -77,6 +77,8 @@ class RoomExchangeRepository(
         require(sender?.role == "EMPLOYEE") { "Vendedor no reconocido" }
         require(archive.sales.all { it.sale.sellerUsername == archive.sourceUsername }) { "Vendedor de venta inválido" }
         require(archive.movements.all { it.username == archive.sourceUsername }) { "Vendedor de movimiento inválido" }
+        require(archive.sales.map { it.sale.id }.distinct().size == archive.sales.size) { "Ventas duplicadas en archivo" }
+        require(archive.movements.map { it.id }.distinct().size == archive.movements.size) { "Entradas duplicadas en archivo" }
 
         // Las entradas se aplican antes que las ventas que pueden consumir ese stock.
         archive.movements.forEach { record ->
@@ -98,6 +100,9 @@ class RoomExchangeRepository(
             val existing = sales.findById(record.sale.id)
             if (existing != null) {
                 require(existing.sale == record.sale) { "Venta duplicada con datos distintos" }
+                require(existing.items.map { it.copy(id = 0L) }.toSet() == record.items.map { it.copy(id = 0L) }.toSet()) {
+                    "Detalle de venta duplicada con datos distintos"
+                }
             } else {
                 record.items.forEach { item ->
                     require(products.adjustStock(item.productId, -item.quantity) == 1) {
@@ -120,12 +125,18 @@ class RoomExchangeRepository(
                 require(archive.users.any { it.username == currentSeller && it.active }) {
                     "El vendedor no figura activo en el archivo"
                 }
-                val saleIds = archive.sales.map { it.sale.id }.toSet()
-                val movementIds = archive.movements.map { it.id }.toSet()
-                require(sales.getAll().filter { it.sale.sellerUsername == currentSeller }.all { it.sale.id in saleIds }) {
+                val archivedSales = archive.sales.associateBy { it.sale.id }
+                val archivedMovements = archive.movements.associateBy { it.id }
+                require(sales.getAll().filter { it.sale.sellerUsername == currentSeller }.all { local ->
+                    val remote = archivedSales[local.sale.id]
+                    remote != null && remote.sale == local.sale &&
+                        remote.items.map { it.copy(id = 0L) }.toSet() == local.items.map { it.copy(id = 0L) }.toSet()
+                }) {
                     "Hay ventas locales pendientes de enviar al administrador"
                 }
-                require(movements.getAll().filter { it.username == currentSeller }.all { it.id in movementIds }) {
+                require(movements.getAll().filter { it.username == currentSeller }.all { local ->
+                    archivedMovements[local.id] == local
+                }) {
                     "Hay entradas de stock pendientes de enviar al administrador"
                 }
             }
