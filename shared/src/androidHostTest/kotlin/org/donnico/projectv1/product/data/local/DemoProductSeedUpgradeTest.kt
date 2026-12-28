@@ -29,7 +29,7 @@ class DemoProductSeedUpgradeTest {
             .build()
         try {
             val names = database.productDao().getAll().map { it.name }.sorted()
-            assertEquals(listOf("Bota caballero", "Sandalia dama", "Zapatilla urbana"), names)
+            assertEquals(listOf("Bota caballero (ejemplo)", "Sandalia dama (ejemplo)", "Zapatilla urbana (ejemplo)"), names)
         } finally {
             database.close()
             context.deleteDatabase(databaseName)

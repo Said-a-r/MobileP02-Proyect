@@ -35,6 +35,7 @@ import donnico.shared.generated.resources.home_registration
 import donnico.shared.generated.resources.home_sale
 import donnico.shared.generated.resources.home_scanner
 import donnico.shared.generated.resources.home_stock
+import donnico.shared.generated.resources.home_exchange
 import donnico.shared.generated.resources.login_role_admin
 import donnico.shared.generated.resources.login_role_employee
 import donnico.shared.generated.resources.theme_dark
@@ -51,6 +52,7 @@ import org.donnico.projectv1.designsystem.components.DonNicoThemeToggle
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.employees.presentation.screen.EmployeesScreen
+import org.donnico.projectv1.exchange.presentation.screen.ExchangeScreen
 import org.donnico.projectv1.home.presentation.state.HomeSection
 import org.donnico.projectv1.home.presentation.viewmodel.HomeEvent
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
@@ -139,6 +141,7 @@ fun HomeScreen(
                         HomeSection.MANAGEMENT -> Res.string.home_management
                         HomeSection.SALE -> Res.string.home_sale
                         HomeSection.STOCK -> Res.string.home_stock
+                        HomeSection.EXCHANGE -> Res.string.home_exchange
                         HomeSection.EMPLOYEES -> Res.string.home_employees
                         HomeSection.ADMIN_ACCOUNT -> Res.string.home_admin_account
                         HomeSection.REPORTS -> Res.string.home_reports
@@ -184,7 +187,6 @@ fun HomeScreen(
                         } else {
                             EmployeeDashboardScreen(
                                 activeUser = user,
-                                onNavigate = { viewModel.emitEvent(HomeEvent.SectionSelected(it)) },
                             )
                         }
                     }
@@ -203,6 +205,7 @@ fun HomeScreen(
                     )
                     HomeSection.SALE -> NewSaleScreen()
                     HomeSection.STOCK -> StockEntryScreen()
+                    HomeSection.EXCHANGE -> ExchangeScreen(user = currentUser)
                     HomeSection.EMPLOYEES -> EmployeesScreen()
                     HomeSection.ADMIN_ACCOUNT -> AdminSetupScreen(initialSetup = false)
                     HomeSection.REPORTS -> currentUser?.let { SalesReportScreen(activeUser = it) }

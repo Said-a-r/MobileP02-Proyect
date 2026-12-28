@@ -19,6 +19,12 @@ interface UserDao {
     @Query("SELECT * FROM app_user WHERE role = :role ORDER BY name COLLATE NOCASE")
     suspend fun getByRole(role: String): List<UserEntity>
 
+    @Query("SELECT * FROM app_user")
+    suspend fun getAll(): List<UserEntity>
+
+    @Query("DELETE FROM app_user")
+    suspend fun deleteAll()
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(user: UserEntity)
 

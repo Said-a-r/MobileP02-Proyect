@@ -1,14 +1,11 @@
 package org.donnico.projectv1.auth.presentation.screen
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,23 +24,18 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import donnico.shared.generated.resources.Res
-import donnico.shared.generated.resources.login_demo_accounts
 import donnico.shared.generated.resources.login_error_generic
 import donnico.shared.generated.resources.login_error_inactive_account
 import donnico.shared.generated.resources.login_error_invalid_credentials
 import donnico.shared.generated.resources.login_error_missing_credentials
 import donnico.shared.generated.resources.login_password
-import donnico.shared.generated.resources.login_role_admin
-import donnico.shared.generated.resources.login_role_employee
 import donnico.shared.generated.resources.login_sign_in
 import donnico.shared.generated.resources.login_signing_in
 import donnico.shared.generated.resources.login_subtitle
-import donnico.shared.generated.resources.login_use_demo_account
 import donnico.shared.generated.resources.login_username
 import donnico.shared.generated.resources.theme_dark
 import donnico.shared.generated.resources.theme_light
@@ -58,25 +50,11 @@ import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoStatus
 import org.donnico.projectv1.designsystem.components.DonNicoTextField
 import org.donnico.projectv1.designsystem.components.DonNicoThemeToggle
-import org.donnico.projectv1.designsystem.theme.DonNicoCodeStyle
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoDimensions
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-
-private data class DemoLogin(
-    val role: StringResource,
-    val username: String,
-    val password: String,
-)
-
-// Deben coincidir con las cuentas sembradas en auth/data/datasource/DemoAccounts.
-private val demoLogins = listOf(
-    DemoLogin(Res.string.login_role_admin, "admin", "admin123"),
-    DemoLogin(Res.string.login_role_employee, "maria", "emp123"),
-)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -128,12 +106,7 @@ fun LoginScreen(
             }
 
             LoginCard(state = state, onEvent = viewModel::onEvent, modifier = cardModifier)
-            DemoAccountsCard(
-                onSelected = { demo ->
-                    viewModel.onEvent(LoginEvent.DemoAccountSelected(demo.username, demo.password))
-                },
-                modifier = cardModifier,
-            )
+
         }
     }
 }
@@ -224,49 +197,6 @@ private fun LoginCard(
                     modifier = Modifier.fillMaxWidth(),
                     loading = state.loading,
                 )
-            }
-        }
-    }
-}
-
-@Composable
-private fun DemoAccountsCard(
-    onSelected: (DemoLogin) -> Unit,
-    modifier: Modifier,
-) {
-    DonNicoCard(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
-            Text(
-                text = stringResource(Res.string.login_demo_accounts),
-                style = MaterialTheme.typography.labelMedium,
-                color = DonNicoColors.TextMuted,
-            )
-
-            demoLogins.forEach { demo ->
-                val role = stringResource(demo.role)
-                val actionLabel = stringResource(Res.string.login_use_demo_account, role)
-
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .heightIn(min = DonNicoDimensions.TouchTarget)
-                        .clip(MaterialTheme.shapes.small)
-                        .border(
-                            DonNicoDimensions.Border,
-                            DonNicoColors.Border,
-                            MaterialTheme.shapes.small,
-                        )
-                        .clickable(onClickLabel = actionLabel) { onSelected(demo) }
-                        .padding(horizontal = DonNicoSpacing.Medium),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(role, style = MaterialTheme.typography.labelLarge)
-                    Text(
-                        text = "${demo.username} / ${demo.password}",
-                        style = DonNicoCodeStyle,
-                        color = DonNicoColors.TextMuted,
-                    )
-                }
             }
         }
     }

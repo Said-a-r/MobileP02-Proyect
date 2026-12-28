@@ -16,6 +16,9 @@ interface ProductDao {
     @Query("SELECT * FROM product ORDER BY name COLLATE NOCASE")
     suspend fun getAll(): List<ProductEntity>
 
+    @Query("DELETE FROM product")
+    suspend fun deleteAll()
+
     @Query("SELECT COUNT(*) FROM product")
     suspend fun countProducts(): Long
 

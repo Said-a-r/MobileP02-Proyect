@@ -70,10 +70,10 @@ class EmployeesViewModel(
             updateForm { it.copy(isSaving = true, error = null) }
             val editingUsername = form.editingUsername
             val result = if (editingUsername != null) {
-                updateEmployee(editingUsername, form.name, form.password).map { "Empleado actualizado" }
+                updateEmployee(editingUsername, form.name, form.password).map { "Vendedor actualizado" }
             } else {
                 createEmployee(form.name, form.username, form.password).map {
-                    "Empleado creado. Ya puede ingresar como \"${it.username}\"."
+                    "Vendedor creado. Ya puede ingresar como \"${it.username}\"."
                 }
             }
             result.fold(
@@ -114,7 +114,7 @@ class EmployeesViewModel(
             onSuccess = { employees -> _state.update { it.copy(isLoading = false, employees = employees) } },
             onFailure = { e ->
                 _state.update {
-                    it.copy(isLoading = false, error = e.message ?: "No se pudieron cargar los empleados")
+                    it.copy(isLoading = false, error = e.message ?: "No se pudieron cargar los vendedores")
                 }
             }
         )

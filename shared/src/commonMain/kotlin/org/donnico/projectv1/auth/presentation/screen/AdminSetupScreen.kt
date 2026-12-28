@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,13 +21,14 @@ import org.donnico.projectv1.designsystem.components.DonNicoPasswordField
 import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoTextField
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.donnico.projectv1.exchange.presentation.screen.ExchangeScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AdminSetupScreen(initialSetup: Boolean, viewModel: AdminSetupViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsState()
     Column(
-        modifier = Modifier.fillMaxSize().padding(DonNicoSpacing.Large),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DonNicoSpacing.Large),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -62,5 +65,6 @@ fun AdminSetupScreen(initialSetup: Boolean, viewModel: AdminSetupViewModel = koi
                 )
             }
         }
+        if (initialSetup) ExchangeScreen(user = null, onImported = viewModel::refresh, compact = true)
     }
 }

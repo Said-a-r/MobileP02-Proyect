@@ -5,11 +5,13 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = "sale",
     indices = [Index(value = ["timestamp"])]
 )
+@Serializable
 data class SaleEntity(
     @PrimaryKey val id: String,
     val timestamp: Long,
@@ -23,6 +25,7 @@ data class SaleEntity(
     tableName = "sale_item",
     indices = [Index(value = ["saleId"])]
 )
+@Serializable
 data class SaleItemEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     val saleId: String,

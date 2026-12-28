@@ -42,6 +42,8 @@ class HomeViewModelTest {
         assertTrue(HomeSection.REGISTRATION in sections)
         assertTrue(HomeSection.STOCK in sections)
         assertTrue(HomeSection.EMPLOYEES in sections)
+        assertTrue(HomeSection.ADMIN_ACCOUNT in sections)
+        assertTrue(HomeSection.EXCHANGE in sections)
     }
 
     @Test
@@ -54,6 +56,7 @@ class HomeViewModelTest {
                 HomeSection.SALE,
                 HomeSection.SCANNER,
                 HomeSection.STOCK,
+                HomeSection.EXCHANGE,
                 HomeSection.MY_SALES,
             ),
             sections
@@ -62,5 +65,6 @@ class HomeViewModelTest {
         assertFalse(HomeSection.REGISTRATION.isAllowedFor(UserRole.EMPLOYEE))
         assertFalse(HomeSection.EMPLOYEES.isAllowedFor(UserRole.EMPLOYEE))
         assertFalse(HomeSection.REPORTS.isAllowedFor(UserRole.EMPLOYEE))
+        assertFalse(HomeSection.ADMIN_ACCOUNT.isAllowedFor(UserRole.EMPLOYEE))
     }
 }

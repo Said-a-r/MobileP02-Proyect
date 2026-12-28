@@ -8,6 +8,7 @@ import org.donnico.projectv1.employees.domain.usecase.CreateEmployeeUseCase
 import org.donnico.projectv1.employees.domain.usecase.ListEmployeesUseCase
 import org.donnico.projectv1.employees.domain.usecase.SetEmployeeActiveUseCase
 import org.donnico.projectv1.employees.domain.usecase.UpdateEmployeeUseCase
+import org.donnico.projectv1.exchange.domain.usecase.ExchangeFilesUseCase
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.SaveProductUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -22,6 +23,7 @@ import org.koin.dsl.module
 
 val domainModule = module {
     singleOf(::ConfigureAdminUseCase)
+    singleOf(::ExchangeFilesUseCase)
     singleOf(::LoginUseCase)
     singleOf(::LogoutUseCase)
     singleOf(::ObserveSessionUseCase)

@@ -44,6 +44,7 @@ class NewSaleScreenUiTest {
         val app = RuntimeEnvironment.getApplication()
         app.deleteDatabase("donnico_room.db")
         initKoinAndroid(app)
+        seedTestUsers()
         runBlocking {
             GlobalContext.get().get<AuthRepository>().login("maria", "emp123")
         }
@@ -65,12 +66,12 @@ class NewSaleScreenUiTest {
         composeRule.onNodeWithText("Nueva venta").assertIsDisplayed()
         composeRule.onNodeWithText("Cobrar").assertIsNotEnabled()
 
-        // Buscar Zapatilla urbana (Bs 350, stock inicial 12) y agregar 2 pares
+        // Buscar Zapatilla urbana (ejemplo) (Bs 350, stock inicial 12) y agregar 2 pares
         composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("Zapatilla")
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Zapatilla urbana") > 0
+            composeRule.onAllNodesWithTextCount("Zapatilla urbana (ejemplo)") > 0
         }
-        composeRule.onNodeWithText("Zapatilla urbana").performClick()
+        composeRule.onNodeWithText("Zapatilla urbana (ejemplo)").performClick()
         composeRule.onNodeWithText("+").performClick()
 
         // Aplicar 10% de descuento sobre Bs 700 -> total Bs 630,00
@@ -95,12 +96,12 @@ class NewSaleScreenUiTest {
 
     @Test
     fun showsInsufficientStockErrorAndCancelClearsCart() {
-        // Bota caballero tiene stock inicial 5 en la base demo
+        // Bota caballero (ejemplo) tiene stock inicial 5 en la base demo
         composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("Bota")
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Bota caballero") > 0
+            composeRule.onAllNodesWithTextCount("Bota caballero (ejemplo)") > 0
         }
-        composeRule.onNodeWithText("Bota caballero").performClick()
+        composeRule.onNodeWithText("Bota caballero (ejemplo)").performClick()
 
         // Subir hasta 5 y luego intentar uno más (6 > 5)
         repeat(5) {
@@ -108,9 +109,9 @@ class NewSaleScreenUiTest {
         }
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Stock insuficiente para Bota caballero (disponible: 5)") > 0
+            composeRule.onAllNodesWithTextCount("Stock insuficiente para Bota caballero (ejemplo) (disponible: 5)") > 0
         }
-        composeRule.onNodeWithText("Stock insuficiente para Bota caballero (disponible: 5)").assertIsDisplayed()
+        composeRule.onNodeWithText("Stock insuficiente para Bota caballero (ejemplo) (disponible: 5)").assertIsDisplayed()
 
         // Cancelar venta limpia el carrito y vuelve a deshabilitar Cobrar
         composeRule.onNodeWithText("Cancelar venta").performClick()

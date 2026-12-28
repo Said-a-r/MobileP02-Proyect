@@ -14,6 +14,12 @@ interface StockMovementDao {
     @Query("SELECT * FROM stock_movement ORDER BY timestamp DESC")
     fun observeAll(): Flow<List<StockMovementEntity>>
 
+    @Query("SELECT * FROM stock_movement WHERE id = :id LIMIT 1")
+    suspend fun findById(id: String): StockMovementEntity?
+
+    @Query("DELETE FROM stock_movement")
+    suspend fun deleteAll()
+
     // ABORT: un id repetido falla y la transacción completa se revierte (no se suma stock dos veces).
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(movement: StockMovementEntity)
