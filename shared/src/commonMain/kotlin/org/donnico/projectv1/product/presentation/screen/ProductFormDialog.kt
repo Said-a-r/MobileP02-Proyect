@@ -31,10 +31,12 @@ import donnico.shared.generated.resources.product_error_name
 import donnico.shared.generated.resources.product_error_price
 import donnico.shared.generated.resources.product_error_save
 import donnico.shared.generated.resources.product_error_stock
+import donnico.shared.generated.resources.product_error_min_stock
 import donnico.shared.generated.resources.product_name_required
 import donnico.shared.generated.resources.product_sale_price
 import donnico.shared.generated.resources.product_save_changes
 import donnico.shared.generated.resources.product_stock
+import donnico.shared.generated.resources.product_min_stock
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
 import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
@@ -82,6 +84,7 @@ internal fun ProductFormDialog(
                         "Ingresa un precio valido" -> Res.string.product_error_price
                         "Ingresa un costo valido" -> Res.string.product_error_cost
                         "Ingresa un stock valido" -> Res.string.product_error_stock
+                        "Ingresa un stock minimo valido" -> Res.string.product_error_min_stock
                         "Este código ya está registrado" -> Res.string.product_error_duplicate
                         "El producto cambió; vuelve a abrirlo" -> Res.string.product_error_changed
                         else -> Res.string.product_error_save
@@ -146,6 +149,12 @@ private fun ProductFormFields(
         value = form.stock,
         onValueChange = { onEvent(ProductManagementEvent.StockChanged(it)) },
         label = stringResource(Res.string.product_stock),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+    )
+    DonNicoTextField(
+        value = form.minStock,
+        onValueChange = { onEvent(ProductManagementEvent.MinStockChanged(it)) },
+        label = stringResource(Res.string.product_min_stock),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     )
 }

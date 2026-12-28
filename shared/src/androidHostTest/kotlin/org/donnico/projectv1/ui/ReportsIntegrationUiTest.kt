@@ -12,6 +12,8 @@ import org.donnico.projectv1.di.initKoinAndroid
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.domain.model.ProductSearchResult
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
+import org.donnico.projectv1.reports.presentation.screen.SalesReportScreen
+import org.donnico.projectv1.reports.presentation.viewmodel.ReportsViewModel
 import org.donnico.projectv1.sales.domain.model.CartItem
 import org.donnico.projectv1.sales.domain.model.DiscountType
 import org.donnico.projectv1.sales.domain.usecase.CheckoutSaleUseCase
@@ -88,5 +90,19 @@ class ReportsIntegrationUiTest {
             composeRule.onAllNodesWithTextCount("Zapatilla urbana × 1") > 0
         }
         assertTrue(composeRule.onAllNodesWithTextCount("Bs 315,00") > 0)
+    }
+
+    @Test
+    fun sellerWithoutSalesCanBeSelectedInReport() {
+        val koin = GlobalContext.get()
+        val admin = runBlocking { koin.get<AuthRepository>().login("admin", "admin123").getOrThrow() }
+        val viewModel = ReportsViewModel(koin.get(), koin.get(), koin.get(), koin.get())
+        composeRule.setContent { SalesReportScreen(activeUser = admin, viewModel = viewModel) }
+
+        composeRule.waitUntil(10_000) { composeRule.onAllNodesWithTextCount("juan") > 0 }
+        composeRule.onAllNodesWithText("juan").onFirst().performClick()
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllNodesWithTextCount("No hay ventas en el período seleccionado") > 0
+        }
     }
 }

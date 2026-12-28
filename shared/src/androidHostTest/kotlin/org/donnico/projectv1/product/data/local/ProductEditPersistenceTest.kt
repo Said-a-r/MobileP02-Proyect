@@ -25,13 +25,13 @@ class ProductEditPersistenceTest {
         var database = openDatabase()
         database.productDao().insertOrReplace(shoe)
         database.productDao().insertOrReplace(sandal)
-        database.productDao().updateProduct(shoe.copy(name = "Zapatilla editada"), shoe.stock, false)
+        database.productDao().updateProduct(shoe.copy(name = "Zapatilla editada", minStock = 5), shoe.stock, false)
         database.productDao().deleteById(sandal.id)
         database.close()
 
         database = openDatabase()
         try {
-            assertEquals(listOf(shoe.copy(name = "Zapatilla editada")), database.productDao().getAll())
+            assertEquals(listOf(shoe.copy(name = "Zapatilla editada", minStock = 5)), database.productDao().getAll())
         } finally {
             database.close()
         }
@@ -122,6 +122,6 @@ class ProductEditPersistenceTest {
         stockEdited: Boolean
     ): Int = update(
         product.id, product.barcode, product.name, product.description,
-        product.price, product.costPrice, product.stock, expectedStock, stockEdited
+        product.price, product.costPrice, product.minStock, product.stock, expectedStock, stockEdited
     )
 }

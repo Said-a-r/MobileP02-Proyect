@@ -121,12 +121,14 @@
     <string name="product_sale_price">PRECIO DE VENTA (Bs) *</string>
     <string name="product_cost_price">PRECIO DE COSTO (Bs)</string>
     <string name="product_stock">STOCK</string>
+    <string name="product_min_stock">STOCK MÍNIMO</string>
 
     <string name="product_error_barcode">Ingresa el código de barras</string>
     <string name="product_error_name">Ingresa el nombre del producto</string>
     <string name="product_error_price">Ingresa un precio válido</string>
     <string name="product_error_cost">Ingresa un costo válido</string>
     <string name="product_error_stock">Ingresa una cantidad de stock válida</string>
+    <string name="product_error_min_stock">Ingresa un stock mínimo válido</string>
     <string name="product_error_duplicate">Este código ya está registrado</string>
     <string name="product_error_changed">El producto cambió. Vuelve a abrirlo.</string>
     <string name="product_error_save">No se pudo guardar el producto</string>

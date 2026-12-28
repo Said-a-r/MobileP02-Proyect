@@ -10,6 +10,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +50,7 @@ import kotlin.time.Clock
 @Composable
 fun SalesReportScreen(activeUser: User, viewModel: ReportsViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsState()
+    LaunchedEffect(activeUser.username) { viewModel.refreshSellers() }
     val today = Instant.fromEpochMilliseconds(Clock.System.now().toEpochMilliseconds())
         .toLocalDateTime(TimeZone.currentSystemDefault()).date
     var fromText by rememberSaveable { mutableStateOf(today.minus(6, DateTimeUnit.DAY).toString()) }
@@ -77,13 +79,14 @@ fun SalesReportScreen(activeUser: User, viewModel: ReportsViewModel = koinViewMo
                     onClick = { seller = null },
                     label = { Text(stringResource(Res.string.report_all_sellers)) },
                 )
-                state.sales.map { it.sellerUsername }.distinct().sorted().forEach { username ->
-                    FilterChip(
-                        selected = seller == username,
-                        onClick = { seller = username },
-                        label = { Text(username) },
-                    )
-                }
+                (state.sellerUsernames + activeUser.username + state.sales.map { it.sellerUsername })
+                    .distinct().sorted().forEach { username ->
+                        FilterChip(
+                            selected = seller == username,
+                            onClick = { seller = username },
+                            label = { Text(username) },
+                        )
+                    }
                 if (!validPeriod) {
                     DonNicoEmptyState(stringResource(Res.string.report_invalid_period))
                 } else {

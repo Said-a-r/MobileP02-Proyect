@@ -10,6 +10,7 @@ sealed interface ProductManagementEvent {
     data class PriceChanged(val value: String) : ProductManagementEvent
     data class CostPriceChanged(val value: String) : ProductManagementEvent
     data class StockChanged(val value: String) : ProductManagementEvent
+    data class MinStockChanged(val value: String) : ProductManagementEvent
     data object SaveClicked : ProductManagementEvent
     data object FormDismissed : ProductManagementEvent
     data class DeleteClicked(val productId: String) : ProductManagementEvent

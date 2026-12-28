@@ -38,7 +38,8 @@ class UpdateAndDeleteProductUseCaseTest {
             shoe.copy(price = 0.0),
             shoe.copy(price = Double.NaN),
             shoe.copy(costPrice = -1.0),
-            shoe.copy(stock = -1)
+            shoe.copy(stock = -1),
+            shoe.copy(minStock = -1)
         )
 
         invalid.forEach { assertIs<ProductUpdateResult.Invalid>(update(it, shoe.stock, false)) }

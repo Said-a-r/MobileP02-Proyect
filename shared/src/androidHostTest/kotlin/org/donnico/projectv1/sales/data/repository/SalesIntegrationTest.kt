@@ -169,4 +169,71 @@ class SalesIntegrationTest {
             database.close()
         }
     }
+
+    @Test
+    fun duplicateSaleIdFailsWithoutReplacingSaleOrDiscountingStockAgain() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val database = Room.inMemoryDatabaseBuilder(context, DonNicoRoomDatabase::class.java).build()
+        try {
+            database.productDao().insertOrReplace(
+                ProductEntity("duplicate-product", "dup-111", "Zapatilla", "", 100.0, 50.0, 5, 2)
+            )
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(database.productDao()))
+            val salesRepository = SalesRepositoryImpl(
+                SalesLocalDataSource(database.saleDao(), database.productDao(), database, productRepository)
+            )
+            val checkout = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
+            val product = database.productDao().findById("duplicate-product")!!.toDomain()
+            assertTrue(checkout("same-sale", "admin", listOf(CartItem(product, 1)), DiscountType.None, 1000L).isSuccess)
+            assertTrue(checkout("same-sale", "maria", listOf(CartItem(product, 1)), DiscountType.None, 2000L).isFailure)
+
+            assertEquals(4L, database.productDao().findById("duplicate-product")?.stock)
+            val saved = database.saleDao().getAll().single()
+            assertEquals("admin", saved.sale.sellerUsername)
+            assertEquals(1000L, saved.sale.timestamp)
+            assertEquals(1, saved.items.size)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun checkoutAndStockSurviveDatabaseReopening() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val databaseName = "sale-reopen-test.db"
+        context.deleteDatabase(databaseName)
+        fun openDatabase() = Room.databaseBuilder(context, DonNicoRoomDatabase::class.java, databaseName).build()
+
+        var database = openDatabase()
+        try {
+            database.productDao().insertOrReplace(
+                ProductEntity("reopen-product", "reopen-222", "Sandalia", "", 80.0, 40.0, 5, 2)
+            )
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(database.productDao()))
+            val salesRepository = SalesRepositoryImpl(
+                SalesLocalDataSource(database.saleDao(), database.productDao(), database, productRepository)
+            )
+            val product = database.productDao().findById("reopen-product")!!.toDomain()
+            val checkout = CheckoutSaleUseCase(salesRepository, CalculateSaleTotalsUseCase())
+            assertTrue(
+                checkout("reopen-sale", "maria", listOf(CartItem(product, 2)), DiscountType.Fixed(10.0), 3000L)
+                    .isSuccess
+            )
+        } finally {
+            database.close()
+        }
+
+        database = openDatabase()
+        try {
+            assertEquals(3L, database.productDao().findById("reopen-product")?.stock)
+            val saved = database.saleDao().getAll().single()
+            assertEquals("reopen-sale", saved.sale.id)
+            assertEquals("maria", saved.sale.sellerUsername)
+            assertEquals(150.0, saved.sale.total)
+            assertEquals(2L, saved.items.single().quantity)
+        } finally {
+            database.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
 }

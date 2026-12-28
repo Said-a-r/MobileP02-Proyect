@@ -5,6 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -189,6 +191,7 @@ class SalesViewModel(
         )
     }
 
+    @OptIn(ExperimentalUuidApi::class)
     private fun checkout() {
         val currentState = _state.value
         if (currentState.isSubmitting) return
@@ -200,7 +203,7 @@ class SalesViewModel(
         _state.value = currentState.copy(isSubmitting = true, errorMessage = null)
 
         viewModelScope.launch(Dispatchers.Default) {
-            val saleId = "SALE-${kotlin.time.Clock.System.now().toEpochMilliseconds()}"
+            val saleId = "SALE-${Uuid.random()}"
             val timestamp = kotlin.time.Clock.System.now().toEpochMilliseconds()
 
             val completedTotal = currentState.total

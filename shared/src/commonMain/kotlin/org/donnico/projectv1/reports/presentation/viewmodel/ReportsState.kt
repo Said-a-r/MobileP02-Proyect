@@ -8,6 +8,7 @@ data class ReportsState(
     val currentUser: User? = null,
     val sales: List<Sale> = emptyList(),
     val products: List<Product> = emptyList(),
+    val sellerUsernames: List<String> = emptyList(),
     val isLoading: Boolean = true,
     val error: String? = null,
 )

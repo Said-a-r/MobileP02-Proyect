@@ -25,6 +25,7 @@ class ProductLocalDataSource(
             product.description,
             product.price,
             product.costPrice,
+            product.minStock,
             product.stock,
             expectedStock,
             stockEdited

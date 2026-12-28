@@ -121,12 +121,14 @@
     <string name="product_sale_price">SALE PRICE (Bs) *</string>
     <string name="product_cost_price">COST PRICE (Bs)</string>
     <string name="product_stock">STOCK</string>
+    <string name="product_min_stock">MINIMUM STOCK</string>
 
     <string name="product_error_barcode">Enter a barcode</string>
     <string name="product_error_name">Enter the product name</string>
     <string name="product_error_price">Enter a valid price</string>
     <string name="product_error_cost">Enter a valid cost</string>
     <string name="product_error_stock">Enter a valid stock quantity</string>
+    <string name="product_error_min_stock">Enter a valid minimum stock</string>
     <string name="product_error_duplicate">This barcode is already registered</string>
     <string name="product_error_changed">The product changed. Open it again.</string>
     <string name="product_error_save">Unable to save the product</string>

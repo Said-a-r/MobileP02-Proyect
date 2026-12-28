@@ -17,9 +17,9 @@ interface SaleDao {
     @Query("SELECT * FROM sale ORDER BY timestamp DESC")
     fun observeAll(): Flow<List<SaleWithItemsEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSale(sale: SaleEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSaleItems(items: List<SaleItemEntity>)
 }

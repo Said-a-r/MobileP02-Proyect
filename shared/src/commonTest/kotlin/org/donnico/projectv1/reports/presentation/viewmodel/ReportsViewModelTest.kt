@@ -10,6 +10,8 @@ import org.donnico.projectv1.auth.domain.model.User
 import org.donnico.projectv1.auth.domain.model.UserRole
 import org.donnico.projectv1.auth.domain.repository.AuthRepository
 import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
+import org.donnico.projectv1.employees.domain.repository.EmployeeRepository
+import org.donnico.projectv1.employees.domain.usecase.ListEmployeesUseCase
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -34,6 +36,7 @@ class ReportsViewModelTest {
             ObserveSalesUseCase(sales),
             ObserveSessionUseCase(session),
             ListProductsUseCase(products),
+            ListEmployeesUseCase(session, FakeEmployeeRepository()),
         )
 
         withTimeout(5_000) { viewModel.state.first { !it.isLoading && it.currentUser?.username == "maria" } }
@@ -49,6 +52,7 @@ class ReportsViewModelTest {
         val adminState = withTimeout(5_000) { viewModel.state.first { it.currentUser?.username == "admin" } }
         assertEquals(2, adminState.sales.size)
         assertTrue(adminState.products.isEmpty())
+        assertTrue("without-sales" in adminState.sellerUsernames)
 
         products.items = listOf(Product("p1", "111", "Zapatilla", "", 100.0, 50.0, 2, 3))
         viewModel.refreshProducts()
@@ -79,5 +83,16 @@ class ReportsViewModelTest {
         override suspend fun delete(productId: String) = Unit
         override suspend fun increaseStock(productId: String, quantity: Long): Boolean = false
         override suspend fun decreaseStock(productId: String, quantity: Long): Boolean = false
+    }
+
+    private class FakeEmployeeRepository : EmployeeRepository {
+        override suspend fun getAll(): List<User> = listOf(
+            User("without-sales", "without-sales", UserRole.EMPLOYEE, true, "2026-01-01")
+        )
+        override suspend fun exists(username: String): Boolean = false
+        override suspend fun create(name: String, username: String, password: String): User = error("not used")
+        override suspend fun updateName(username: String, name: String) = Unit
+        override suspend fun updatePassword(username: String, password: String) = Unit
+        override suspend fun setActive(username: String, active: Boolean) = Unit
     }
 }
