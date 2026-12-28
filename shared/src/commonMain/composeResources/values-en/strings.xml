@@ -41,7 +41,6 @@
     <string name="report_recent_sales">Recent sales</string>
     <string name="report_recent_empty">No sales yet</string>
     <string name="report_my_recent_empty">You have not made any sales yet</string>
-    <string name="report_quick_actions">Quick actions</string>
     <string name="report_last_seven_days">Revenue in the last 7 days</string>
     <string name="report_period">Period</string>
     <string name="report_from">From (YYYY-MM-DD)</string>

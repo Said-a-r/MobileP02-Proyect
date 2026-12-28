@@ -187,7 +187,6 @@ fun HomeScreen(
                         } else {
                             EmployeeDashboardScreen(
                                 activeUser = user,
-                                onNavigate = { viewModel.emitEvent(HomeEvent.SectionSelected(it)) },
                             )
                         }
                     }

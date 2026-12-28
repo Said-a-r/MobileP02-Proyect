@@ -41,7 +41,6 @@
     <string name="report_recent_sales">Ventas recientes</string>
     <string name="report_recent_empty">Todavía no hay ventas</string>
     <string name="report_my_recent_empty">Todavía no realizaste ventas</string>
-    <string name="report_quick_actions">Acciones rápidas</string>
     <string name="report_last_seven_days">Ingresos de los últimos 7 días</string>
     <string name="report_period">Período</string>
     <string name="report_from">Desde (AAAA-MM-DD)</string>
