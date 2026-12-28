@@ -22,23 +22,35 @@ object DemoProductSeedCallback : RoomDatabase.Callback() {
     }
 
     override fun onOpen(db: SupportSQLiteDatabase) {
-        if (!seedAfterDestructiveMigration) return
-        seedAfterDestructiveMigration = false
-        insertDemoProducts(db)
+        if (seedAfterDestructiveMigration) {
+            seedAfterDestructiveMigration = false
+            insertDemoProducts(db)
+        }
+        markExistingDemoProducts(db)
+    }
+
+    private fun markExistingDemoProducts(db: SupportSQLiteDatabase) {
+        listOf(
+            Triple("product-1", "Zapatilla urbana", "Zapatilla urbana (ejemplo)"),
+            Triple("product-2", "Sandalia dama", "Sandalia dama (ejemplo)"),
+            Triple("product-3", "Bota caballero", "Bota caballero (ejemplo)"),
+        ).forEach { (id, oldName, newName) ->
+            db.execSQL("UPDATE product SET name = ? WHERE id = ? AND name = ?", arrayOf(newName, id, oldName))
+        }
     }
 
     private fun insertDemoProducts(db: SupportSQLiteDatabase) {
         val products = listOf(
             ProductEntity(
-                "product-1", "7790000000010", "Zapatilla urbana",
+                "product-1", "7790000000010", "Zapatilla urbana (ejemplo)",
                 "Zapatilla de uso diario", 350.0, 190.0, 12, 3
             ),
             ProductEntity(
-                "product-2", "7790000000027", "Sandalia dama",
+                "product-2", "7790000000027", "Sandalia dama (ejemplo)",
                 "Sandalia de tiras para temporada de verano", 220.0, 115.0, 8, 3
             ),
             ProductEntity(
-                "product-3", "7790000000034", "Bota caballero",
+                "product-3", "7790000000034", "Bota caballero (ejemplo)",
                 "Bota de cuero con suela de goma", 480.0, 265.0, 5, 2
             )
         )
