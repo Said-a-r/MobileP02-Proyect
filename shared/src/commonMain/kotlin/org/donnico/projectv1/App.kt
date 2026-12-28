@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -45,7 +49,14 @@ fun App(
             color = MaterialTheme.colorScheme.background,
         ) {
             if (adminSetupState.requiresSetup == null) {
-                CircularProgressIndicator()
+                if (adminSetupState.error == null) {
+                    CircularProgressIndicator()
+                } else {
+                    Column(verticalArrangement = Arrangement.Center) {
+                        Text(adminSetupState.error ?: "Error al abrir la base de datos")
+                        TextButton(onClick = adminSetupViewModel::refresh) { Text("Reintentar") }
+                    }
+                }
             } else if (adminSetupState.requiresSetup == true) {
                 AdminSetupScreen(initialSetup = true, viewModel = adminSetupViewModel)
             } else if (currentUser != null) {

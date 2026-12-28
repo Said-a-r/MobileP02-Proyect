@@ -36,13 +36,14 @@ actual fun ExchangeScreen(user: User?, onImported: () -> Unit, compact: Boolean)
     val resolver = LocalContext.current.contentResolver
     val scope = rememberCoroutineScope()
     var passphrase by remember { mutableStateOf("") }
+    var pendingPassphrase by remember { mutableStateOf("") }
     var status by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
         if (uri != null) scope.launch {
             busy = true
             val result = withContext(Dispatchers.IO) {
-                exchange.export(passphrase).mapCatching { bytes ->
+                exchange.export(pendingPassphrase).mapCatching { bytes ->
                     resolver.openOutputStream(uri, "w")?.use { it.write(bytes) }
                         ?: error("No se pudo crear el archivo")
                 }
@@ -56,7 +57,7 @@ actual fun ExchangeScreen(user: User?, onImported: () -> Unit, compact: Boolean)
             busy = true
             val result = withContext(Dispatchers.IO) {
                 runCatching { resolver.openInputStream(uri)?.use { it.readBytes() } ?: error("No se pudo abrir el archivo") }
-                    .fold({ exchange.import(it, passphrase) }, { Result.failure(it) })
+                    .fold({ exchange.import(it, pendingPassphrase) }, { Result.failure(it) })
             }
             status = result.fold({ "Archivo importado" }, { it.message ?: "Error al importar" })
             busy = false
@@ -87,7 +88,10 @@ actual fun ExchangeScreen(user: User?, onImported: () -> Unit, compact: Boolean)
                 label = "Exportar archivo",
                 onClick = {
                     if (passphrase.length < 8) status = "La clave debe tener al menos 8 caracteres"
-                    else exportLauncher.launch(if (user.isAdmin) "donnico_admin.dnx" else "donnico_${user.username}.dnx")
+                    else {
+                        pendingPassphrase = passphrase
+                        exportLauncher.launch(if (user.isAdmin) "donnico_admin.dnx" else "donnico_${user.username}.dnx")
+                    }
                 },
                 enabled = !busy,
             )
@@ -96,7 +100,10 @@ actual fun ExchangeScreen(user: User?, onImported: () -> Unit, compact: Boolean)
             label = "Importar archivo",
             onClick = {
                 if (passphrase.length < 8) status = "La clave debe tener al menos 8 caracteres"
-                else importLauncher.launch(arrayOf("application/octet-stream", "*/*"))
+                else {
+                    pendingPassphrase = passphrase
+                    importLauncher.launch(arrayOf("application/octet-stream", "*/*"))
+                }
             },
             modifier = Modifier.fillMaxWidth(),
             loading = busy,

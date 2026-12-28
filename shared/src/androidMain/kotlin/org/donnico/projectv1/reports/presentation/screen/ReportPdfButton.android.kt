@@ -16,11 +16,13 @@ import org.koin.compose.koinInject
 @Composable
 actual fun ReportPdfButton(sales: List<Sale>, from: String, to: String, seller: String?) {
     val writer: SalesReportPdfWriter = koinInject()
-    var pending by remember { mutableStateOf<List<Sale>?>(null) }
+    data class PendingReport(val sales: List<Sale>, val from: String, val to: String, val seller: String?)
+    var pending by remember { mutableStateOf<PendingReport?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
         if (uri != null) {
-            message = writer.write(uri, pending.orEmpty(), from, to, seller).fold(
+            val report = pending
+            message = writer.write(uri, report?.sales.orEmpty(), report?.from.orEmpty(), report?.to.orEmpty(), report?.seller).fold(
                 onSuccess = { "PDF guardado" },
                 onFailure = { it.message ?: "No se pudo guardar el PDF" },
             )
@@ -28,7 +30,7 @@ actual fun ReportPdfButton(sales: List<Sale>, from: String, to: String, seller: 
         pending = null
     }
     TextButton(onClick = {
-        pending = sales.toList()
+        pending = PendingReport(sales.toList(), from, to, seller)
         launcher.launch("reporte_ventas_${from}_${to}.pdf")
     }) { Text("Descargar PDF") }
     message?.let { Text(it) }
