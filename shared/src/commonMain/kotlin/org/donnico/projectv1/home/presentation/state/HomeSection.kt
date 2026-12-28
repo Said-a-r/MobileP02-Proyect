@@ -14,6 +14,7 @@ enum class HomeSection(
     REGISTRATION("Añadir producto con escáner", adminOnly = true),
     STOCK("Entrada de Stock"),
     EMPLOYEES("Gestión de empleados", adminOnly = true),
+    ADMIN_ACCOUNT("Cuenta administrador", adminOnly = true),
     REPORTS("Reporte de ventas", adminOnly = true),
     MY_SALES("Mis ventas", employeeOnly = true);
 

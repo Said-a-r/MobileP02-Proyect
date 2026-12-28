@@ -22,4 +22,7 @@ interface SaleDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSaleItems(items: List<SaleItemEntity>)
+
+    @Query("UPDATE sale SET sellerUsername = :newUsername WHERE sellerUsername = :oldUsername")
+    suspend fun renameSeller(oldUsername: String, newUsername: String)
 }

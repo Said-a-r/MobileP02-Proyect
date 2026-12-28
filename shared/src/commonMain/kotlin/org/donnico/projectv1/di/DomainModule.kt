@@ -1,6 +1,7 @@
 package org.donnico.projectv1.di
 
 import org.donnico.projectv1.auth.domain.usecase.LoginUseCase
+import org.donnico.projectv1.auth.domain.usecase.ConfigureAdminUseCase
 import org.donnico.projectv1.auth.domain.usecase.LogoutUseCase
 import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
 import org.donnico.projectv1.employees.domain.usecase.CreateEmployeeUseCase
@@ -20,6 +21,7 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val domainModule = module {
+    singleOf(::ConfigureAdminUseCase)
     singleOf(::LoginUseCase)
     singleOf(::LogoutUseCase)
     singleOf(::ObserveSessionUseCase)

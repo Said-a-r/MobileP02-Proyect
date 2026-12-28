@@ -17,4 +17,7 @@ interface StockMovementDao {
     // ABORT: un id repetido falla y la transacción completa se revierte (no se suma stock dos veces).
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(movement: StockMovementEntity)
+
+    @Query("UPDATE stock_movement SET username = :newUsername, userDisplayName = :newUsername WHERE username = :oldUsername")
+    suspend fun renameUser(oldUsername: String, newUsername: String)
 }

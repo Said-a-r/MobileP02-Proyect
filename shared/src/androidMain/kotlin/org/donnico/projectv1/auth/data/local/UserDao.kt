@@ -10,7 +10,10 @@ interface UserDao {
     @Query("SELECT COUNT(*) FROM app_user")
     suspend fun countUsers(): Long
 
-    @Query("SELECT * FROM app_user WHERE username = :username LIMIT 1")
+    @Query("SELECT * FROM app_user WHERE role = 'ADMIN' LIMIT 1")
+    suspend fun findAdmin(): UserEntity?
+
+    @Query("SELECT * FROM app_user WHERE username = :username COLLATE NOCASE LIMIT 1")
     suspend fun findByUsername(username: String): UserEntity?
 
     @Query("SELECT * FROM app_user WHERE role = :role ORDER BY name COLLATE NOCASE")
@@ -27,4 +30,7 @@ interface UserDao {
 
     @Query("UPDATE app_user SET active = :active WHERE username = :username")
     suspend fun setActive(username: String, active: Boolean)
+
+    @Query("UPDATE app_user SET username = :newUsername, name = :newUsername, password = :password WHERE username = :oldUsername")
+    suspend fun updateAdminCredentials(oldUsername: String, newUsername: String, password: String)
 }

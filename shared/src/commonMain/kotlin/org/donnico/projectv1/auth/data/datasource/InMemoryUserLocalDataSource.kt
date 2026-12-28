@@ -7,10 +7,11 @@ import org.donnico.projectv1.auth.domain.model.UserRole
  * Cuentas en memoria para iOS, donde el proyecto todavía no tiene Room.
  * También sirve en las pruebas comunes.
  */
-class InMemoryUserLocalDataSource : UserLocalDataSource {
+class InMemoryUserLocalDataSource(private val seedDemos: Boolean = true) : UserLocalDataSource {
     private val accounts = mutableMapOf<String, StoredAccount>()
 
     override suspend fun seedIfEmpty() {
+        if (!seedDemos) return
         if (accounts.isNotEmpty()) return
         DemoAccounts.all.forEach { accounts[it.user.username] = it }
     }
@@ -38,6 +39,11 @@ class InMemoryUserLocalDataSource : UserLocalDataSource {
 
     override suspend fun setActive(username: String, active: Boolean) {
         update(username) { it.copy(user = it.user.copy(active = active)) }
+    }
+
+    fun replaceAdmin(oldUsername: String, newUsername: String, password: String) {
+        val old = accounts.remove(oldUsername) ?: error("Administrador no encontrado")
+        accounts[newUsername] = old.copy(user = old.user.copy(username = newUsername, name = newUsername), password = password)
     }
 
     private fun update(username: String, change: (StoredAccount) -> StoredAccount) {

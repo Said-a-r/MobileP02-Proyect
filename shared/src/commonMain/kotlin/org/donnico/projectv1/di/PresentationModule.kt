@@ -1,6 +1,7 @@
 package org.donnico.projectv1.di
 
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginViewModel
+import org.donnico.projectv1.auth.presentation.viewmodel.AdminSetupViewModel
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
 import org.donnico.projectv1.employees.presentation.viewmodel.EmployeesViewModel
 import org.donnico.projectv1.home.presentation.viewmodel.HomeViewModel
@@ -14,6 +15,7 @@ import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val presentationModule = module {
+    viewModelOf(::AdminSetupViewModel)
     viewModelOf(::LoginViewModel)
     viewModelOf(::SessionViewModel)
     viewModelOf(::EmployeesViewModel)

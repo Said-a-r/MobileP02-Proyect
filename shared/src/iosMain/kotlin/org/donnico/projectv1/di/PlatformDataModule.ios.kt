@@ -2,8 +2,12 @@ package org.donnico.projectv1.di
 
 import org.donnico.projectv1.auth.data.datasource.InMemoryUserLocalDataSource
 import org.donnico.projectv1.auth.data.datasource.UserLocalDataSource
+import org.donnico.projectv1.auth.data.repository.InMemoryAdminSetupRepository
+import org.donnico.projectv1.auth.domain.repository.AdminSetupRepository
 import org.koin.dsl.module
 
 actual fun platformDataModule() = module {
-    single<UserLocalDataSource> { InMemoryUserLocalDataSource() }
+    single { InMemoryUserLocalDataSource(seedDemos = false) }
+    single<UserLocalDataSource> { get<InMemoryUserLocalDataSource>() }
+    single<AdminSetupRepository> { InMemoryAdminSetupRepository(get()) }
 }
