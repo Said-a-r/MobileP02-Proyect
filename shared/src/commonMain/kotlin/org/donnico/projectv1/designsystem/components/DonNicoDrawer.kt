@@ -51,7 +51,6 @@ fun DonNicoDrawer(
     drawerState: DrawerState,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    monogram: String = "DN",
     footer: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -62,7 +61,7 @@ fun DonNicoDrawer(
         drawerContentColor = DonNicoColors.OnDrawer,
     ) {
         Column(Modifier.fillMaxHeight()) {
-            DrawerHeader(title = title, subtitle = subtitle, monogram = monogram)
+            DrawerHeader(title = title, subtitle = subtitle)
             HorizontalDivider(color = DonNicoColors.DrawerDivider)
             Column(
                 modifier = Modifier.weight(1f)
@@ -85,7 +84,7 @@ fun DonNicoDrawer(
 }
 
 @Composable
-private fun DrawerHeader(title: String, subtitle: String?, monogram: String) {
+private fun DrawerHeader(title: String, subtitle: String?) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
             horizontal = DonNicoSpacing.Large,
@@ -94,7 +93,7 @@ private fun DrawerHeader(title: String, subtitle: String?, monogram: String) {
         horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        DonNicoMonogram(label = monogram)
+        DonNicoLogo()
         Column {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             subtitle?.let {

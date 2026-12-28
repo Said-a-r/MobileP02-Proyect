@@ -65,10 +65,10 @@ DonNicoSearchField(query, onQueryChange, label = "Buscar producto", placeholder 
 
 ## Tarjetas y encabezados
 
-`DonNicoCard` proporciona una superficie con borde y un encabezado tintado opcional. Acepta forma, elevación y relleno. `DonNicoHeader` presenta un título con semántica de encabezado, subtítulo, contenido inicial y acción opcionales. `DonNicoMonogram` dibuja la marca «DN» como un elemento decorativo.
+`DonNicoCard` proporciona una superficie con borde y un encabezado tintado opcional. Acepta forma, elevación y relleno. `DonNicoHeader` presenta un título con semántica de encabezado, subtítulo, contenido inicial y acción opcionales. `DonNicoLogo` muestra la marca gráfica.
 
 ```kotlin
-DonNicoMonogram()
+DonNicoLogo()
 DonNicoHeader(
     title = "Gestión de productos",
     subtitle = "8 modelos registrados",

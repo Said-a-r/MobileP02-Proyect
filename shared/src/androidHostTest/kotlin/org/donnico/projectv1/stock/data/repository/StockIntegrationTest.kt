@@ -133,4 +133,47 @@ class StockIntegrationTest {
         assertTrue(repository.getMovements().isEmpty())
         assertEquals(10L, database.productDao().findByBarcode("111")?.stock)
     }
+
+    @Test
+    fun `movement and product stock survive database reopening`() = runBlocking<Unit> {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val databaseName = "stock-reopen-test.db"
+        context.deleteDatabase(databaseName)
+        fun openDatabase() = Room.databaseBuilder(context, DonNicoRoomDatabase::class.java, databaseName).build()
+
+        var fileDatabase = openDatabase()
+        try {
+            fileDatabase.productDao().insertOrReplace(
+                ProductEntity("reopen-product", "reopen-111", "Zapatilla", "", 100.0, 50.0, 4, 2)
+            )
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(fileDatabase.productDao()))
+            val stockRepository = StockRepositoryImpl(
+                StockLocalDataSource(fileDatabase.stockMovementDao(), fileDatabase.productDao(), fileDatabase, productRepository)
+            )
+            val product = fileDatabase.productDao().findById("reopen-product")!!.toDomain()
+            assertTrue(
+                RegisterStockEntryUseCase(stockRepository)(
+                    "reopen-movement", product, 3, StockGender.WOMEN, "38", "maria", "Ana", 1000L
+                ).isSuccess
+            )
+        } finally {
+            fileDatabase.close()
+        }
+
+        fileDatabase = openDatabase()
+        try {
+            assertEquals(7L, fileDatabase.productDao().findById("reopen-product")?.stock)
+            val productRepository = ProductRepositoryImpl(ProductLocalDataSource(fileDatabase.productDao()))
+            val stockRepository = StockRepositoryImpl(
+                StockLocalDataSource(fileDatabase.stockMovementDao(), fileDatabase.productDao(), fileDatabase, productRepository)
+            )
+            val movement = stockRepository.getMovements().single()
+            assertEquals("reopen-movement", movement.id)
+            assertEquals("maria", movement.username)
+            assertEquals(3L, movement.quantity)
+        } finally {
+            fileDatabase.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
 }

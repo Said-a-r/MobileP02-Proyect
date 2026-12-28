@@ -23,6 +23,7 @@ class UpdateProductUseCase(
             !updated.price.isFinite() || updated.price <= 0 -> "Ingresa un precio valido"
             !updated.costPrice.isFinite() || updated.costPrice < 0 -> "Ingresa un costo valido"
             updated.stock < 0 -> "Ingresa un stock valido"
+            updated.minStock < 0 -> "Ingresa un stock minimo valido"
             else -> null
         }
         if (error != null) return ProductUpdateResult.Invalid(error)

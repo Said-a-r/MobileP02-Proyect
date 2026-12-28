@@ -95,7 +95,7 @@ class ProductRegistrationViewModel(
                         price = validPrice,
                         costPrice = 0.0,
                         stock = 0,
-                        minStock = 0
+                        minStock = 3
                     )
                 )
                 _state.value = currentState.copy(

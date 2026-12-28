@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.auth.domain.usecase.ObserveSessionUseCase
+import org.donnico.projectv1.employees.domain.usecase.ListEmployeesUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
 import org.donnico.projectv1.sales.domain.usecase.ObserveSalesUseCase
 
@@ -17,6 +18,7 @@ class ReportsViewModel(
     private val observeSalesUseCase: ObserveSalesUseCase,
     private val observeSessionUseCase: ObserveSessionUseCase,
     private val listProductsUseCase: ListProductsUseCase,
+    private val listEmployeesUseCase: ListEmployeesUseCase,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReportsState())
     val state = _state.asStateFlow()
@@ -32,17 +34,22 @@ class ReportsViewModel(
                     val visibleSales = if (user.isAdmin) sales else sales.filter {
                         it.sellerUsername == user.username
                     }
+                    val sellerUsernames = if (user.isAdmin) {
+                        listEmployeesUseCase().getOrDefault(emptyList()).map { it.username }
+                    } else emptyList()
                     try {
                         _state.value = ReportsState(
                             currentUser = user,
                             sales = visibleSales,
                             products = listProductsUseCase(),
+                            sellerUsernames = sellerUsernames,
                             isLoading = false,
                         )
                     } catch (error: Exception) {
                         _state.value = ReportsState(
                             currentUser = user,
                             sales = visibleSales,
+                            sellerUsernames = sellerUsernames,
                             isLoading = false,
                             error = error.message ?: "No se pudieron cargar los productos",
                         )
@@ -66,6 +73,17 @@ class ReportsViewModel(
                         current.copy(error = error.message ?: "No se pudieron cargar los productos")
                     } else current
                 }
+            }
+        }
+    }
+
+    fun refreshSellers() {
+        viewModelScope.launch(Dispatchers.Default) {
+            val username = observeSessionUseCase().value?.takeIf { it.isAdmin }?.username ?: return@launch
+            val sellers = listEmployeesUseCase().getOrDefault(emptyList()).map { it.username }
+            _state.update { current ->
+                if (current.currentUser?.username == username) current.copy(sellerUsernames = sellers)
+                else current
             }
         }
     }

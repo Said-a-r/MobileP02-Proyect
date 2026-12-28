@@ -25,7 +25,7 @@ interface ProductDao {
     // Conserva el stock actual si el formulario no lo cambió. Si lo cambió, evita pisar otro movimiento.
     @Query("""
         UPDATE product SET barcode = :barcode, name = :name, description = :description,
-            price = :price, costPrice = :costPrice,
+            price = :price, costPrice = :costPrice, minStock = :minStock,
             stock = CASE WHEN :stockEdited THEN :stock ELSE stock END
         WHERE id = :id AND (NOT :stockEdited OR stock = :expectedStock)
     """)
@@ -36,6 +36,7 @@ interface ProductDao {
         description: String,
         price: Double,
         costPrice: Double,
+        minStock: Long,
         stock: Long,
         expectedStock: Long,
         stockEdited: Boolean

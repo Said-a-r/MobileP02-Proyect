@@ -1,24 +1,25 @@
 package org.donnico.projectv1.designsystem.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import donnico.shared.generated.resources.Res
+import donnico.shared.generated.resources.donnico_logo
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoDimensions
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun DonNicoHeader(
@@ -53,19 +54,13 @@ fun DonNicoHeader(
 }
 
 @Composable
-fun DonNicoMonogram(
+fun DonNicoLogo(
     modifier: Modifier = Modifier,
     size: Dp = DonNicoDimensions.MonogramSize,
-    label: String = "DN",
 ) {
-    Surface(
-        modifier = modifier.size(size).clearAndSetSemantics {},
-        shape = MaterialTheme.shapes.medium,
-        color = DonNicoColors.Brand,
-        contentColor = DonNicoColors.Drawer,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(label, style = MaterialTheme.typography.titleMedium)
-        }
-    }
+    Image(
+        painter = painterResource(Res.drawable.donnico_logo),
+        contentDescription = null,
+        modifier = modifier.size(size),
+    )
 }

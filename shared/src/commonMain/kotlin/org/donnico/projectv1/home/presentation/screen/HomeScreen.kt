@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import donnico.shared.generated.resources.Res
 import donnico.shared.generated.resources.home_employees
+import donnico.shared.generated.resources.home_admin_account
 import donnico.shared.generated.resources.home_dashboard
 import donnico.shared.generated.resources.home_reports
 import donnico.shared.generated.resources.home_my_sales
@@ -41,6 +42,7 @@ import donnico.shared.generated.resources.theme_light
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionEvent
 import org.donnico.projectv1.auth.presentation.viewmodel.SessionViewModel
+import org.donnico.projectv1.auth.presentation.screen.AdminSetupScreen
 import org.donnico.projectv1.designsystem.components.DonNicoDrawer
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerItem
 import org.donnico.projectv1.designsystem.components.DonNicoDrawerUser
@@ -138,6 +140,7 @@ fun HomeScreen(
                         HomeSection.SALE -> Res.string.home_sale
                         HomeSection.STOCK -> Res.string.home_stock
                         HomeSection.EMPLOYEES -> Res.string.home_employees
+                        HomeSection.ADMIN_ACCOUNT -> Res.string.home_admin_account
                         HomeSection.REPORTS -> Res.string.home_reports
                         HomeSection.MY_SALES -> Res.string.home_my_sales
                     }
@@ -201,6 +204,7 @@ fun HomeScreen(
                     HomeSection.SALE -> NewSaleScreen()
                     HomeSection.STOCK -> StockEntryScreen()
                     HomeSection.EMPLOYEES -> EmployeesScreen()
+                    HomeSection.ADMIN_ACCOUNT -> AdminSetupScreen(initialSetup = false)
                     HomeSection.REPORTS -> currentUser?.let { SalesReportScreen(activeUser = it) }
                     HomeSection.MY_SALES -> currentUser?.let { MySalesScreen(activeUser = it) }
                 }

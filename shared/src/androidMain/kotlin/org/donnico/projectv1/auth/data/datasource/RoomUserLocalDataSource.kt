@@ -7,15 +7,19 @@ import org.donnico.projectv1.auth.domain.model.User
 import org.donnico.projectv1.auth.domain.model.UserRole
 
 class RoomUserLocalDataSource(
-    private val userDao: UserDao
+    private val userDao: UserDao,
+    private val passwordHasher: PasswordHasher,
 ) : UserLocalDataSource {
-    override suspend fun seedIfEmpty() {
-        if (userDao.countUsers() > 0L) return
-        DemoAccounts.all.forEach { insert(it.user, it.password) }
-    }
+    override suspend fun seedIfEmpty() = Unit
 
-    override suspend fun findByCredentials(username: String, password: String): User? =
-        userDao.findByUsername(username)?.takeIf { it.password == password }?.toDomain()
+    override suspend fun findByCredentials(username: String, password: String): User? {
+        val stored = userDao.findByUsername(username) ?: return null
+        if (!passwordHasher.verify(password, stored.password)) return null
+        if (!passwordHasher.isHashed(stored.password)) {
+            userDao.updatePassword(stored.username, passwordHasher.hash(password))
+        }
+        return stored.toDomain()
+    }
 
     override suspend fun findByUsername(username: String): User? =
         userDao.findByUsername(username)?.toDomain()
@@ -24,7 +28,7 @@ class RoomUserLocalDataSource(
         userDao.getByRole(role.name).map { it.toDomain() }
 
     override suspend fun insert(user: User, password: String) {
-        userDao.insert(user.toEntity(password))
+        userDao.insert(user.toEntity(passwordHasher.hash(password)))
     }
 
     override suspend fun updateName(username: String, name: String) {
@@ -32,7 +36,7 @@ class RoomUserLocalDataSource(
     }
 
     override suspend fun updatePassword(username: String, password: String) {
-        userDao.updatePassword(username, password)
+        userDao.updatePassword(username, passwordHasher.hash(password))
     }
 
     override suspend fun setActive(username: String, active: Boolean) {

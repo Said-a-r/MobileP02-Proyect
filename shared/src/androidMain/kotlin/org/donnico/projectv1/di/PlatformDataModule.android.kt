@@ -3,7 +3,10 @@ package org.donnico.projectv1.di
 import android.content.Context
 import androidx.room.Room
 import org.donnico.projectv1.auth.data.datasource.RoomUserLocalDataSource
+import org.donnico.projectv1.auth.data.datasource.PasswordHasher
+import org.donnico.projectv1.auth.data.repository.RoomAdminSetupRepository
 import org.donnico.projectv1.auth.data.datasource.UserLocalDataSource
+import org.donnico.projectv1.auth.domain.repository.AdminSetupRepository
 import org.donnico.projectv1.product.data.datasource.ProductLocalDataSource
 import org.donnico.projectv1.product.data.local.DemoProductSeedCallback
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
@@ -34,7 +37,9 @@ actual fun platformDataModule() = module {
     single { ProductLocalDataSource(get()) }
     single<ProductRepository> { ProductRepositoryImpl(get()) }
 
-    single<UserLocalDataSource> { RoomUserLocalDataSource(get()) }
+    single { PasswordHasher() }
+    single<UserLocalDataSource> { RoomUserLocalDataSource(get(), get()) }
+    single<AdminSetupRepository> { RoomAdminSetupRepository(get(), get(), get(), get(), get()) }
 
     single { SalesLocalDataSource(get(), get(), get(), get()) }
     single<SalesRepository> { SalesRepositoryImpl(get()) }
