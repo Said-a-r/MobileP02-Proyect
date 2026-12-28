@@ -25,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -180,7 +179,7 @@ fun NewSaleScreen(
                                                 Text(
                                                     text = stringResource(Res.string.sale_add),
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = Color.White,
+                                                    color = DonNicoColors.Drawer,
                                                     modifier = Modifier.padding(
                                                         horizontal = 10.dp,
                                                         vertical = 4.dp,

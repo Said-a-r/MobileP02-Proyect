@@ -30,7 +30,7 @@ DonNicoTheme {
 | `DonNicoSpacing` | Controla márgenes, rellenos y separaciones. |
 | `DonNicoDimensions` | Reúne medidas compartidas como el objetivo táctil de 48 dp y el tamaño de la guía de escaneo. |
 
-La paleta clara usa crema `#F5E6D3`, marfil `#FEFAF5`, marrón `#4A3020` y naranja de marca `#E07A3A`. El naranja de acción `#A9471B` con blanco alcanza aproximadamente 5,83:1. El elemento seleccionado del menú usa texto marrón oscuro sobre el naranja de marca y alcanza 5,56:1. La familia sans serif del sistema aproxima las capturas y respeta la escala de fuente de la plataforma.
+La paleta usa azul profundo `#002C7A` para acciones, turquesa `#00ADAE` para selección y acentos fucsia `#E1007C` y verde `#4AA308` para estados. El modo claro usa fondos blancos y azulados; el oscuro usa superficies azul marino. La familia sans serif del sistema respeta la escala de fuente de la plataforma.
 
 ## Botones
 
