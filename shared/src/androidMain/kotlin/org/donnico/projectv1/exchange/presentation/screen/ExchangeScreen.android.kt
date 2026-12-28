@@ -77,7 +77,7 @@ actual fun ExchangeScreen(user: User?, onImported: () -> Unit, compact: Boolean)
                 else -> "Exporta tus ventas y entradas de stock para el administrador. Importa después su base consolidada."
             }
         )
-        Text("Acordad una clave de archivo de al menos 8 caracteres y compártela por un medio seguro. No es tu contraseña de inicio de sesión.")
+        Text("Acuerden una clave de archivo de al menos 8 caracteres y compártanla por un medio seguro. Es distinta de la contraseña de inicio de sesión.")
         DonNicoPasswordField(
             value = passphrase,
             onValueChange = { passphrase = it; status = null },

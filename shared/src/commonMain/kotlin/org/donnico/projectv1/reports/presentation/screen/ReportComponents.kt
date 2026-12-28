@@ -16,6 +16,7 @@ import kotlinx.datetime.toLocalDateTime
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
 import org.donnico.projectv1.designsystem.components.DonNicoTextField
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.designsystem.theme.DonNicoColors
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
 import org.donnico.projectv1.sales.domain.model.Sale
@@ -25,12 +26,6 @@ import donnico.shared.generated.resources.report_sale_discount
 import donnico.shared.generated.resources.report_subtotal
 import donnico.shared.generated.resources.report_from
 import donnico.shared.generated.resources.report_to
-import kotlin.math.roundToLong
-
-internal fun formatReportMoney(amount: Double): String {
-    val cents = (amount * 100).roundToLong()
-    return "${cents / 100},${(cents % 100).toString().padStart(2, '0')}"
-}
 
 internal fun formatReportDate(timestamp: Long, timeZone: TimeZone = TimeZone.currentSystemDefault()): String {
     val dateTime = Instant.fromEpochMilliseconds(timestamp).toLocalDateTime(timeZone)
@@ -71,17 +66,17 @@ internal fun ReportSaleList(sales: List<Sale>, emptyLabel: String, showSeller: B
                             color = DonNicoColors.TextMuted,
                         )
                     }
-                    Text("Bs ${formatReportMoney(sale.total)}", style = MaterialTheme.typography.titleMedium)
+                    Text(formatBolivianos(sale.total), style = MaterialTheme.typography.titleMedium)
                 }
                 if (sale.discountAmount > 0) {
                     Text(
-                        stringResource(Res.string.report_sale_discount, formatReportMoney(sale.discountAmount)),
+                        stringResource(Res.string.report_sale_discount, formatBolivianos(sale.discountAmount)),
                         style = MaterialTheme.typography.bodySmall,
                         color = DonNicoColors.TextMuted,
                     )
                 }
                 Text(
-                    "${stringResource(Res.string.report_subtotal)}: Bs ${formatReportMoney(sale.subtotal)}",
+                    "${stringResource(Res.string.report_subtotal)}: ${formatBolivianos(sale.subtotal)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = DonNicoColors.TextMuted,
                 )
@@ -118,7 +113,7 @@ internal fun DailyRevenueChart(days: List<Pair<kotlinx.datetime.LocalDate, Doubl
         days.forEach { (day, total) ->
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
                 Text("${day.dayOfMonth}/${day.monthNumber}", modifier = Modifier.weight(1f))
-                Text("Bs ${formatReportMoney(total)}")
+                Text(formatBolivianos(total))
             }
             LinearProgressIndicator(
                 progress = { (total / maximum).toFloat() },

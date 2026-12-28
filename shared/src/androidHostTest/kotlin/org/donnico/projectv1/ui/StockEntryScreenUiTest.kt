@@ -76,7 +76,7 @@ class StockEntryScreenUiTest {
 
         composeRule.onNodeWithText("Stock total actual: 10 pares").assertIsDisplayed()
 
-        composeRule.onNodeWithContentDescription("Talle 38").performClick()
+        composeRule.onNodeWithContentDescription("Talla 38").performClick()
         composeRule.onNodeWithContentDescription("Cantidad").performTextInput("5")
         composeRule.onNodeWithText("Stock resultante: 15 pares").assertIsDisplayed()
 
@@ -86,17 +86,17 @@ class StockEntryScreenUiTest {
             composeRule.onAllNodesWithTextCount("Entrada de stock registrada") > 0
         }
         composeRule.waitUntil(5_000) { composeRule.onAllNodesWithTextCount("+5") > 0 }
-        composeRule.onNodeWithText("Talle 38").assertIsDisplayed()
+        composeRule.onNodeWithText("Talla 38").assertIsDisplayed()
         assertEquals(15L, products.items.single().stock)
     }
 
     @Test
     fun switchingSectionShowsItsOwnSizes() {
-        composeRule.onNodeWithContentDescription("Talle 35").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Talla 35").assertIsDisplayed()
 
         composeRule.onNodeWithContentDescription("Caballero").performClick()
 
-        composeRule.onNodeWithContentDescription("Talle 46").assertIsDisplayed()
-        assertEquals(0, composeRule.onAllNodesWithContentDescriptionCount("Talle 35"))
+        composeRule.onNodeWithContentDescription("Talla 46").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithContentDescriptionCount("Talla 35"))
     }
 }

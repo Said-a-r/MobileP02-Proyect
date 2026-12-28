@@ -43,8 +43,8 @@
     <string name="report_my_recent_empty">You have not made any sales yet</string>
     <string name="report_last_seven_days">Revenue in the last 7 days</string>
     <string name="report_period">Period</string>
-    <string name="report_from">From (YYYY-MM-DD)</string>
-    <string name="report_to">To (YYYY-MM-DD)</string>
+    <string name="report_from">From (DD/MM/YYYY)</string>
+    <string name="report_to">To (DD/MM/YYYY)</string>
     <string name="report_invalid_period">Enter valid dates in order</string>
     <string name="report_seller">Seller</string>
     <string name="report_all_sellers">All</string>
@@ -56,7 +56,7 @@
     <string name="report_empty_period">No sales in the selected period</string>
     <string name="report_product_stock">%1$d pairs · minimum %2$d</string>
     <string name="report_items">%1$s × %2$d</string>
-    <string name="report_sale_discount">Discount: Bs %1$s</string>
+    <string name="report_sale_discount">Discount: %1$s</string>
     <string name="report_loading">Loading data…</string>
     <string name="report_error">Unable to load data</string>
     <string name="report_no_access">You cannot access this section</string>
@@ -199,9 +199,9 @@
     <string name="stock_error_save">Unable to record the stock entry</string>
 
     <string name="sale_subtitle">Record a transaction</string>
-    <string name="sale_completed">Sale recorded • Bs %1$s</string>
+    <string name="sale_completed">Sale recorded • %1$s Bs</string>
     <string name="sale_search_heading">SEARCH FOOTWEAR</string>
-    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_stock_and_price">Stock: %1$d | %2$s Bs</string>
     <string name="sale_add">Add</string>
     <string name="sale_summary">Summary</string>
     <string name="sale_subtotal">Subtotal</string>
@@ -211,7 +211,7 @@
     <string name="sale_discount_applied">Discount applied</string>
     <string name="sale_total">Total</string>
     <string name="sale_charge">Charge</string>
-    <string name="sale_charge_total">Charge Bs %1$s</string>
+    <string name="sale_charge_total">Charge %1$s Bs</string>
     <string name="sale_cancel">Cancel sale</string>
 
     <string name="sale_error_empty_cart">The cart is empty</string>

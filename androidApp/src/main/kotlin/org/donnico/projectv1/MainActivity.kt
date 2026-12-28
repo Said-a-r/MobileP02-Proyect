@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
             newBase
         } else {
             val configuration = Configuration(newBase.resources.configuration).apply {
-                setLocale(Locale.forLanguageTag(language))
+                setLocale(Locale.forLanguageTag(if (language == "es") "es-BO" else language))
             }
             newBase.createConfigurationContext(configuration)
         }
@@ -71,12 +71,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun setAppLanguage(languageTag: String) {
+        val regionalTag = if (languageTag == "es") "es-BO" else languageTag
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val localeManager = getSystemService(LocaleManager::class.java)
-            localeManager?.applicationLocales = LocaleList.forLanguageTags(languageTag)
+            localeManager?.applicationLocales = LocaleList.forLanguageTags(regionalTag)
         } else {
             getSharedPreferences("app_language", MODE_PRIVATE).edit()
-                .putString("language", languageTag)
+                .putString("language", regionalTag)
                 .apply()
             recreate()
         }

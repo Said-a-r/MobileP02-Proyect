@@ -108,7 +108,7 @@ class StockViewModel(
             return
         }
         if (current.size.isEmpty()) {
-            fail("Selecciona un talle")
+            fail("Selecciona una talla")
             return
         }
         val quantity = current.quantity
@@ -169,7 +169,7 @@ class StockViewModel(
 
     private fun successText(quantity: Long, size: String, gender: StockGender, productName: String): String {
         val pares = if (quantity == 1L) "par" else "pares"
-        return "Se registraron $quantity $pares talle $size (${gender.label}) de \"$productName\""
+        return "Se registraron $quantity $pares de la talla $size (${gender.label}) de \"$productName\""
     }
 
     private companion object {

@@ -33,6 +33,7 @@ import donnico.shared.generated.resources.product_search
 import donnico.shared.generated.resources.product_search_hint
 import donnico.shared.generated.resources.product_stock_pairs
 import org.donnico.projectv1.designsystem.components.DonNicoBadge
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
@@ -177,7 +178,7 @@ private fun ProductRow(
                 verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.ExtraSmall),
             ) {
                 Text(
-                    text = "Bs ${product.price}",
+                    text = formatBolivianos(product.price),
                     color = DonNicoColors.Action,
                     style = MaterialTheme.typography.titleMedium,
                 )

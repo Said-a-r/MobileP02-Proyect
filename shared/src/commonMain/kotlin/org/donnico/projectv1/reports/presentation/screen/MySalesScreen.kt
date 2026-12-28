@@ -28,6 +28,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
 import org.donnico.projectv1.auth.domain.model.User
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
@@ -67,7 +68,7 @@ fun MySalesScreen(activeUser: User, viewModel: ReportsViewModel = koinViewModel(
                     DonNicoEmptyState(stringResource(Res.string.report_invalid_period))
                 } else {
                     ReportMetric(stringResource(Res.string.report_count), summary.count.toString())
-                    ReportMetric(stringResource(Res.string.report_total), "Bs ${formatReportMoney(summary.total)}")
+                    ReportMetric(stringResource(Res.string.report_total), formatBolivianos(summary.total))
                     ReportSaleList(filtered, stringResource(Res.string.report_empty_period), showSeller = false)
                 }
             }

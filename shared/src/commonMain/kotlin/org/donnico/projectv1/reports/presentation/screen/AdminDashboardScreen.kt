@@ -30,6 +30,7 @@ import donnico.shared.generated.resources.report_recent_sales
 import donnico.shared.generated.resources.report_stock_pairs
 import donnico.shared.generated.resources.report_today_revenue
 import donnico.shared.generated.resources.report_today_sales
+import org.donnico.projectv1.core.format.formatBolivianos
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.donnico.projectv1.auth.domain.model.User
@@ -79,7 +80,7 @@ fun AdminDashboardScreen(
                 ReportMetric(stringResource(Res.string.report_today_sales), todaySummary.count.toString())
                 ReportMetric(
                     stringResource(Res.string.report_today_revenue),
-                    "Bs ${formatReportMoney(todaySummary.total)}",
+                    formatBolivianos(todaySummary.total),
                 )
                 ReportMetric(
                     stringResource(Res.string.report_stock_pairs),

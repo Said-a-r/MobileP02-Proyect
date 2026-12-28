@@ -114,7 +114,7 @@ class ProductRegistrationAndScannerUiTest {
             composeRule.onAllNodesWithTextCount("PRODUCTO ENCONTRADO") > 0
         }
         composeRule.onNodeWithText("Zapatilla urbana (ejemplo)").assertIsDisplayed()
-        composeRule.onNodeWithText("Bs 350").assertIsDisplayed()
+        composeRule.onNodeWithText("350,00 Bs").assertIsDisplayed()
         composeRule.onNodeWithText("Pares: 12").assertIsDisplayed()
 
         composeRule.onNodeWithText("Mostrar producto").performClick()
