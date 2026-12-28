@@ -72,13 +72,13 @@ class ReportsIntegrationUiTest {
         }
         assertTrue(result.isSuccess)
 
-        composeRule.waitUntil(10_000) { composeRule.onAllNodesWithTextCount("Bs 315,00") > 0 }
+        composeRule.waitUntil(10_000) { composeRule.onAllNodesWithTextCount("315,00 Bs") > 0 }
         composeRule.onNodeWithContentDescription("Abrir menú de navegación").performClick()
         composeRule.onAllNodesWithText("Mis ventas").onFirst().performClick()
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTextCount("Zapatilla urbana (ejemplo) × 1") > 0
         }
-        assertTrue(composeRule.onAllNodesWithTextCount("Bs 315,00") > 0)
+        assertTrue(composeRule.onAllNodesWithTextCount("315,00 Bs") > 0)
 
         auth.logout()
         runBlocking { auth.login("admin", "admin123").getOrThrow() }
@@ -90,7 +90,7 @@ class ReportsIntegrationUiTest {
         composeRule.waitUntil(10_000) {
             composeRule.onAllNodesWithTextCount("Zapatilla urbana (ejemplo) × 1") > 0
         }
-        assertTrue(composeRule.onAllNodesWithTextCount("Bs 315,00") > 0)
+        assertTrue(composeRule.onAllNodesWithTextCount("315,00 Bs") > 0)
     }
 
     @Test

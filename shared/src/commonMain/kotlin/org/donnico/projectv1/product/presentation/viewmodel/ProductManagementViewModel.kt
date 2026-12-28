@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.product.domain.model.Product
+import org.donnico.projectv1.core.format.parseBolivianAmount
 import org.donnico.projectv1.product.domain.model.ProductUpdateResult
 import org.donnico.projectv1.product.domain.repository.ProductRepository
 import org.donnico.projectv1.product.domain.usecase.DeleteProductUseCase
@@ -120,7 +121,7 @@ class ProductManagementViewModel(
         }
     }
 
-    private fun String.toAmount(): Double? = trim().replace(',', '.').toDoubleOrNull()
+    private fun String.toAmount(): Double? = parseBolivianAmount(this)
 
     // El primer toque pide confirmacion y el segundo elimina, como en el prototipo.
     private fun requestDelete(productId: String) {

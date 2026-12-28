@@ -27,6 +27,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.donnico.projectv1.auth.domain.model.User
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.designsystem.components.DonNicoEmptyState
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
@@ -65,7 +66,7 @@ fun EmployeeDashboardScreen(
                     DonNicoMessage(stringResource(Res.string.report_error), DonNicoStatus.Error)
                 }
                 ReportMetric(stringResource(Res.string.report_today_sales), todaySummary.count.toString())
-                ReportMetric(stringResource(Res.string.report_today_revenue), "Bs ${formatReportMoney(todaySummary.total)}")
+                ReportMetric(stringResource(Res.string.report_today_revenue), formatBolivianos(todaySummary.total))
                 ReportMetric(
                     stringResource(Res.string.report_available_models),
                     state.products.count { it.stock > 0 }.toString(),

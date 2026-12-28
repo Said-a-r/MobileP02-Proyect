@@ -7,14 +7,15 @@ import android.net.Uri
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.sales.domain.model.Sale
 
 class SalesReportPdfWriter(private val resolver: ContentResolver) {
     fun write(uri: Uri, sales: List<Sale>, from: String, to: String, seller: String?): Result<Unit> = runCatching {
         val document = PdfDocument()
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-        val money = { value: Double -> String.format(Locale.getDefault(), "Bs %.2f", value) }
+        val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.forLanguageTag("es-BO"))
+        val money = ::formatBolivianos
         var pageNumber = 0
         var page: PdfDocument.Page? = null
         var y = 0f

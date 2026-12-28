@@ -79,13 +79,13 @@ class NewSaleScreenUiTest {
         composeRule.onAllNodes(hasSetTextAction())[1].performTextInput("10")
 
         composeRule.onNodeWithText("Descuento aplicado").assertIsDisplayed()
-        composeRule.onNodeWithText("- Bs 70,00").assertIsDisplayed()
-        composeRule.onNodeWithText("Cobrar Bs 630,00").assertIsEnabled().performClick()
+        composeRule.onNodeWithText("- 70,00 Bs").assertIsDisplayed()
+        composeRule.onNodeWithText("Cobrar 630,00 Bs").assertIsEnabled().performClick()
 
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTextCount("Venta registrada • Bs 630,00") > 0
+            composeRule.onAllNodesWithTextCount("Venta registrada • 630,00 Bs") > 0
         }
-        composeRule.onNodeWithText("Venta registrada • Bs 630,00").assertIsDisplayed()
+        composeRule.onNodeWithText("Venta registrada • 630,00 Bs").assertIsDisplayed()
 
         // Comprobar que el stock real en Room bajó de 12 a 10
         val findProduct = GlobalContext.get().get<FindProductByBarcodeUseCase>()

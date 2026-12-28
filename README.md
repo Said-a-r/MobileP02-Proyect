@@ -14,6 +14,10 @@ Aplicación móvil de gestión comercial desarrollada con **Kotlin Multiplatform
 
 En una instalación Android nueva, el dueño configura la única cuenta administradora al abrir la app. Debe introducir el usuario y la contraseña acordados fuera del código. La contraseña se almacena como hash PBKDF2 con sal. En instalaciones anteriores, el administrador puede cambiar sus credenciales desde **Cuenta administrador** sin borrar las ventas. Las cuentas de vendedores se crean desde **Gestión de vendedores**.
 
+## Formato para Bolivia
+
+Los importes se muestran con dos decimales, punto para miles, coma para centavos y la moneda a la derecha: `1.234,50 Bs`. Los formularios aceptan este formato y precios anteriores con punto decimal. Las fechas visibles y los filtros de reportes usan `DD/MM/AAAA`.
+
 ## Intercambio de datos sin nube
 
 En **Intercambiar archivos**, el vendedor exporta sus ventas y entradas de stock en un archivo `.dnx` cifrado. El administrador importa los archivos de los vendedores y después exporta su base consolidada. Cada vendedor importa ese archivo para recibir el catálogo y las operaciones actualizadas. En un dispositivo nuevo, se importa primero el archivo del administrador desde la pantalla de configuración inicial.
@@ -26,9 +30,9 @@ Al iniciar la base de datos por primera vez en Android se insertan tres producto
 
 | Código de barras | Producto | Precio | Stock inicial |
 | :--- | :--- | :---: | :---: |
-| `7790000000010` | Zapatilla urbana | Bs 350 | 12 pares |
-| `7790000000027` | Sandalia dama | Bs 220 | 8 pares |
-| `7790000000034` | Bota caballero | Bs 480 | 5 pares |
+| `7790000000010` | Zapatilla urbana | 350,00 Bs | 12 pares |
+| `7790000000027` | Sandalia dama | 220,00 Bs | 8 pares |
+| `7790000000034` | Bota caballero | 480,00 Bs | 5 pares |
 
 ## Permisos y navegación por rol
 
@@ -72,7 +76,7 @@ Verificar en Android con `./gradlew :shared:testAndroidHostTest :androidApp:asse
 
 1. **Configurar o iniciar sesión como Administrador:** mostrar el panel y abrir el menú lateral (`☰`) para revisar las secciones habilitadas.
 2. **Escáner y catálogo:** consultar manualmente `7790000000010`, verificar precio/stock y abrir el producto en *Gestión de productos*.
-3. **Añadir producto:** registrar un código nuevo (por ejemplo `7799999999991`) y comprobar que aparece en el catálogo.
+3. **Agregar producto:** registrar un código nuevo (por ejemplo `7799999999991`) y comprobar que aparece en el catálogo.
 4. **Entrada de stock y Nueva Venta:** registrar ingreso de pares y luego realizar una venta con descuento verificando que el stock se actualiza y aparece en *Reporte de ventas*.
 5. **Cambio de idioma:** elegir *English* desde el menú lateral, recorrer catálogo y stock, cerrar sesión y comprobar el login en inglés.
 6. **Cambio de rol a Vendedor:** iniciar sesión con una cuenta creada por el administrador, comprobar su panel y *Mis ventas*, y verificar que no ve gestión de productos, vendedores ni reportes generales.

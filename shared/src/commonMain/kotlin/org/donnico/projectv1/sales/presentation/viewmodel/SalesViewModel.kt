@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
+import org.donnico.projectv1.core.format.parseBolivianAmount
 import org.donnico.projectv1.product.domain.model.Product
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.usecase.ListProductsUseCase
@@ -171,7 +172,7 @@ class SalesViewModel(
     }
 
     private fun discountTypeFor(input: String, isPercentage: Boolean): DiscountType {
-        val amount = input.replace(',', '.').toDoubleOrNull() ?: 0.0
+        val amount = parseBolivianAmount(input) ?: 0.0
         if (amount <= 0.0) return DiscountType.None
         return if (isPercentage) {
             DiscountType.Percentage(amount.coerceAtMost(100.0))

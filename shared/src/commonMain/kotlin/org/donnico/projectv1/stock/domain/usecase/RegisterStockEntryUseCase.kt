@@ -30,7 +30,7 @@ class RegisterStockEntryUseCase(
             )
         }
         if (!gender.isValidSize(size)) {
-            return Result.failure(IllegalArgumentException("Talle no válido para ${gender.label}"))
+            return Result.failure(IllegalArgumentException("Talla no válida para ${gender.label}"))
         }
 
         val movement = StockMovement(

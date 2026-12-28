@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.donnico.projectv1.product.domain.model.Product
+import org.donnico.projectv1.core.format.parseBolivianAmount
 import org.donnico.projectv1.product.domain.usecase.SaveProductUseCase
 import org.donnico.projectv1.product.domain.usecase.FindProductByBarcodeUseCase
 import org.donnico.projectv1.product.domain.model.ProductSearchResult
@@ -58,7 +59,7 @@ class ProductRegistrationViewModel(
     private fun saveProduct() {
         val currentState = _state.value
         val name = currentState.name.trim()
-        val price = currentState.price.replace(',', '.').toDoubleOrNull()
+        val price = parseBolivianAmount(currentState.price)
 
         val validationMessage = when {
             currentState.barcode.isBlank() -> "Primero escanea un codigo de barras"

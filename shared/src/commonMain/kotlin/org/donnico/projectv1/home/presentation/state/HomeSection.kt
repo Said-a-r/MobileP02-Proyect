@@ -11,7 +11,7 @@ enum class HomeSection(
     SALE("Nueva Venta"),
     MANAGEMENT("Gestión de productos", adminOnly = true),
     SCANNER("Escáner de productos"),
-    REGISTRATION("Añadir producto con escáner", adminOnly = true),
+    REGISTRATION("Agregar producto con escáner", adminOnly = true),
     STOCK("Entrada de Stock"),
     EXCHANGE("Intercambiar archivos"),
     EMPLOYEES("Gestión de vendedores", adminOnly = true),

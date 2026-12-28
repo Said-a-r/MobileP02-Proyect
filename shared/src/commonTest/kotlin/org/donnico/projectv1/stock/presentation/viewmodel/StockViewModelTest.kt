@@ -141,7 +141,7 @@ class StockViewModelTest {
         val state = vm.await { it.successMessage != null }
 
         assertEquals(14L, products.items.first { it.id == "p1" }.stock)
-        assertEquals("Se registraron 4 pares talle 42 (Caballero) de \"Zapatilla Nike\"", state.successMessage)
+        assertEquals("Se registraron 4 pares de la talla 42 (Caballero) de \"Zapatilla Nike\"", state.successMessage)
         assertNull(state.selectedProduct)
         assertEquals("", state.size)
         assertEquals("", state.quantityInput)

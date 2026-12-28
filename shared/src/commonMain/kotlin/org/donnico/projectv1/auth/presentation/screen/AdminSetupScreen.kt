@@ -38,7 +38,7 @@ fun AdminSetupScreen(initialSetup: Boolean, viewModel: AdminSetupViewModel = koi
                     if (initialSetup) "Configurar administrador" else "Cambiar administrador",
                     style = MaterialTheme.typography.headlineSmall,
                 )
-                Text("Introduce los datos del dueño. La contraseña se guarda protegida en este dispositivo.")
+                Text("Ingresa los datos del dueño. La contraseña se guarda protegida en este dispositivo.")
                 if (!initialSetup) {
                     DonNicoPasswordField(
                         value = state.currentPassword,

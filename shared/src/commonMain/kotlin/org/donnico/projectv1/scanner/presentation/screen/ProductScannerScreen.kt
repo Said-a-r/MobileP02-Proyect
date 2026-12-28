@@ -33,6 +33,7 @@ import donnico.shared.generated.resources.product_price
 import donnico.shared.generated.resources.product_scan_again
 import donnico.shared.generated.resources.product_scanner_hint
 import donnico.shared.generated.resources.product_scanning_barcode
+import org.donnico.projectv1.core.format.formatBolivianos
 import donnico.shared.generated.resources.product_searching_barcode
 import donnico.shared.generated.resources.product_show
 import donnico.shared.generated.resources.product_stock_pairs
@@ -179,7 +180,7 @@ private fun ProductResult(product: Product, onShowProduct: (String) -> Unit) {
         Row(horizontalArrangement = Arrangement.spacedBy(DonNicoSpacing.Small)) {
             ProductFact(
                 label = stringResource(Res.string.product_price),
-                value = "Bs ${product.price.toInt()}",
+                value = formatBolivianos(product.price),
                 modifier = Modifier.weight(1f),
             )
             ProductFact(

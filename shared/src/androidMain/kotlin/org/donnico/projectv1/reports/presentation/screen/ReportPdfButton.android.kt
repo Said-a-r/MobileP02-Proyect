@@ -31,7 +31,7 @@ actual fun ReportPdfButton(sales: List<Sale>, from: String, to: String, seller: 
     }
     TextButton(onClick = {
         pending = PendingReport(sales.toList(), from, to, seller)
-        launcher.launch("reporte_ventas_${from}_${to}.pdf")
+        launcher.launch("reporte_ventas_${from.replace('/', '-')}_${to.replace('/', '-')}.pdf")
     }) { Text("Descargar PDF") }
     message?.let { Text(it) }
 }

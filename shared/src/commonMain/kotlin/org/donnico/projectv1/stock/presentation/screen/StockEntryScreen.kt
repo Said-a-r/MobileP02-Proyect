@@ -446,11 +446,11 @@ private fun stockErrorText(message: String): String {
 
     val resource = when {
         message == "Selecciona un modelo de calzado" -> Res.string.stock_error_model
-        message == "Selecciona un talle" -> Res.string.stock_error_size
+        message == "Selecciona una talla" -> Res.string.stock_error_size
         message == "La cantidad debe ser mayor a cero" -> Res.string.stock_error_quantity
         message == "No hay una sesión activa" -> Res.string.stock_error_session
         message == "Usuario no válido" -> Res.string.stock_error_user
-        message.startsWith("Talle no válido para ") -> Res.string.stock_error_invalid_size
+        message.startsWith("Talla no válida para ") -> Res.string.stock_error_invalid_size
         message.startsWith("Error al cargar movimientos:") -> Res.string.stock_error_movements
         message.startsWith("Error al cargar productos:") -> Res.string.stock_error_products
         else -> Res.string.stock_error_save

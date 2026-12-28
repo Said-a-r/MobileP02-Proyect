@@ -18,7 +18,7 @@
 
     <string name="home_open_menu">Abrir menú de navegación</string>
     <string name="home_scanner">Escáner de productos</string>
-    <string name="home_registration">Añadir producto con escáner</string>
+    <string name="home_registration">Agregar producto con escáner</string>
     <string name="home_management">Gestión de productos</string>
     <string name="home_sale">Nueva venta</string>
     <string name="home_stock">Entrada de stock</string>
@@ -43,8 +43,8 @@
     <string name="report_my_recent_empty">Todavía no realizaste ventas</string>
     <string name="report_last_seven_days">Ingresos de los últimos 7 días</string>
     <string name="report_period">Período</string>
-    <string name="report_from">Desde (AAAA-MM-DD)</string>
-    <string name="report_to">Hasta (AAAA-MM-DD)</string>
+    <string name="report_from">Desde (DD/MM/AAAA)</string>
+    <string name="report_to">Hasta (DD/MM/AAAA)</string>
     <string name="report_invalid_period">Ingresa fechas válidas y en orden</string>
     <string name="report_seller">Vendedor</string>
     <string name="report_all_sellers">Todos</string>
@@ -56,7 +56,7 @@
     <string name="report_empty_period">No hay ventas en el período seleccionado</string>
     <string name="report_product_stock">%1$d pares · mínimo %2$d</string>
     <string name="report_items">%1$s × %2$d</string>
-    <string name="report_sale_discount">Descuento: Bs %1$s</string>
+    <string name="report_sale_discount">Descuento: %1$s</string>
     <string name="report_loading">Cargando datos…</string>
     <string name="report_error">No se pudieron cargar los datos</string>
     <string name="report_no_access">No tienes acceso a esta sección</string>
@@ -134,7 +134,7 @@
     <string name="product_error_changed">El producto cambió. Vuelve a abrirlo.</string>
     <string name="product_error_save">No se pudo guardar el producto</string>
 
-    <string name="product_add">Añadir producto</string>
+    <string name="product_add">Agregar producto</string>
     <string name="product_add_hint">Escanea el código y completa los datos del producto.</string>
     <string name="product_manual_entry">Entrada manual</string>
     <string name="product_barcode">CÓDIGO DE BARRAS</string>
@@ -177,9 +177,9 @@
     <string name="stock_section">Sección</string>
     <string name="stock_gender_women">Dama</string>
     <string name="stock_gender_men">Caballero</string>
-    <string name="stock_size">Talle</string>
-    <string name="stock_size_value">Talle %1$s</string>
-    <string name="stock_size_and_gender">Talle %1$s — %2$s</string>
+    <string name="stock_size">Talla</string>
+    <string name="stock_size_value">Talla %1$s</string>
+    <string name="stock_size_and_gender">Talla %1$s — %2$s</string>
     <string name="stock_pair_quantity">Cantidad de pares</string>
     <string name="stock_quantity">Cantidad</string>
     <string name="stock_decrease">Disminuir cantidad</string>
@@ -188,20 +188,20 @@
     <string name="stock_movement_quantity">+%1$d</string>
     <string name="stock_registered">Entrada de stock registrada</string>
     <string name="stock_error_model">Selecciona un modelo de calzado</string>
-    <string name="stock_error_size">Selecciona un talle</string>
+    <string name="stock_error_size">Selecciona una talla</string>
     <string name="stock_error_quantity">La cantidad debe ser mayor a cero</string>
     <string name="stock_error_session">No hay una sesión activa</string>
     <string name="stock_error_user">Usuario no válido</string>
     <string name="stock_error_max_quantity">La cantidad no puede superar %1$s pares por entrada</string>
-    <string name="stock_error_invalid_size">Talle no válido para la sección seleccionada</string>
+    <string name="stock_error_invalid_size">Talla no válida para la sección seleccionada</string>
     <string name="stock_error_movements">No se pudieron cargar los movimientos</string>
     <string name="stock_error_products">No se pudieron cargar los productos</string>
     <string name="stock_error_save">No se pudo registrar la entrada</string>
 
     <string name="sale_subtitle">Registrar una transacción</string>
-    <string name="sale_completed">Venta registrada • Bs %1$s</string>
+    <string name="sale_completed">Venta registrada • %1$s Bs</string>
     <string name="sale_search_heading">BUSCAR CALZADO</string>
-    <string name="sale_stock_and_price">Stock: %1$d | Bs %2$s</string>
+    <string name="sale_stock_and_price">Stock: %1$d | %2$s Bs</string>
     <string name="sale_add">Agregar</string>
     <string name="sale_summary">Resumen</string>
     <string name="sale_subtotal">Subtotal</string>
@@ -211,7 +211,7 @@
     <string name="sale_discount_applied">Descuento aplicado</string>
     <string name="sale_total">Total</string>
     <string name="sale_charge">Cobrar</string>
-    <string name="sale_charge_total">Cobrar Bs %1$s</string>
+    <string name="sale_charge_total">Cobrar %1$s Bs</string>
     <string name="sale_cancel">Cancelar venta</string>
 
     <string name="sale_error_empty_cart">El carrito está vacío</string>

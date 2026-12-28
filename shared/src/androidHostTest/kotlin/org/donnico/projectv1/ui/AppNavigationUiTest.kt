@@ -82,7 +82,7 @@ class AppNavigationUiTest {
         composeRule.onAllNodesWithText("Reporte de ventas").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de productos").assertIsDisplayed()
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
-        composeRule.onNodeWithText("Añadir producto con escáner").assertIsDisplayed()
+        composeRule.onNodeWithText("Agregar producto con escáner").assertIsDisplayed()
         composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
         composeRule.onNodeWithText("Gestión de vendedores").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTextCount("Mis ventas"))
@@ -120,7 +120,7 @@ class AppNavigationUiTest {
         composeRule.onAllNodesWithText("Entrada de stock").onFirst().assertIsDisplayed()
 
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de productos"))
-        assertEquals(0, composeRule.onAllNodesWithTextCount("Añadir producto con escáner"))
+        assertEquals(0, composeRule.onAllNodesWithTextCount("Agregar producto con escáner"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de vendedores"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Reporte de ventas"))
 

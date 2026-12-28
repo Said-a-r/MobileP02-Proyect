@@ -29,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import donnico.shared.generated.resources.*
+import org.donnico.projectv1.core.format.formatBolivianAmount
+import org.donnico.projectv1.core.format.formatBolivianos
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoHeader
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
@@ -92,7 +94,7 @@ fun NewSaleScreen(
                     DonNicoMessage(
                         message = stringResource(
                             Res.string.sale_completed,
-                            formatAmount(state.lastCompletedTotal ?: 0.0),
+                            formatBolivianAmount(state.lastCompletedTotal ?: 0.0),
                         ),
                         status = DonNicoStatus.Success,
                     )
@@ -165,7 +167,7 @@ fun NewSaleScreen(
                                                     text = stringResource(
                                                         Res.string.sale_stock_and_price,
                                                         product.stock,
-                                                        formatAmount(product.price),
+                                                        formatBolivianAmount(product.price),
                                                     ),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = DonNicoColors.TextMuted,
@@ -252,7 +254,7 @@ fun NewSaleScreen(
                                 color = DonNicoColors.TextMuted,
                             )
                             Text(
-                                text = "Bs ${formatAmount(state.subtotal)}",
+                                text = formatBolivianos(state.subtotal),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = DonNicoColors.Text,
@@ -328,7 +330,7 @@ fun NewSaleScreen(
                                         color = DonNicoColors.Brand,
                                     )
                                     Text(
-                                        text = "- Bs ${formatAmount(state.discountAmount)}",
+                                        text = "- ${formatBolivianos(state.discountAmount)}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = DonNicoColors.Brand,
                                         fontWeight = FontWeight.SemiBold,
@@ -351,7 +353,7 @@ fun NewSaleScreen(
                                 color = DonNicoColors.Text,
                             )
                             Text(
-                                text = "Bs ${formatAmount(state.total)}",
+                                text = formatBolivianos(state.total),
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = DonNicoColors.Brand,
@@ -366,7 +368,7 @@ fun NewSaleScreen(
                             } else {
                                 stringResource(
                                     Res.string.sale_charge_total,
-                                    formatAmount(state.total),
+                                    formatBolivianAmount(state.total),
                                 )
                             },
                             onClick = { viewModel.onEvent(SalesEvent.CheckoutClicked) },
@@ -492,20 +494,13 @@ private fun CartItemCard(
             }
 
             Text(
-                text = "Bs ${formatAmount(item.subtotal)}",
+                text = formatBolivianos(item.subtotal),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = DonNicoColors.Text,
             )
         }
     }
-}
-
-private fun formatAmount(value: Double): String {
-    val intPart = value.toLong()
-    val decPart = ((value - intPart) * 100).toLong().let { kotlin.math.abs(it) }
-    val decStr = if (decPart < 10) "0$decPart" else "$decPart"
-    return "$intPart,$decStr"
 }
 
 private val saleStockErrorPattern = Regex(
