@@ -90,6 +90,7 @@ fun SalesReportScreen(activeUser: User, viewModel: ReportsViewModel = koinViewMo
                 if (!validPeriod) {
                     DonNicoEmptyState(stringResource(Res.string.report_invalid_period))
                 } else {
+                    ReportPdfButton(filtered, fromText, toText, seller)
                     ReportMetric(stringResource(Res.string.report_count), summary.count.toString())
                     ReportMetric(stringResource(Res.string.report_subtotal), "Bs ${formatReportMoney(summary.subtotal)}")
                     ReportMetric(stringResource(Res.string.report_discounts), "Bs ${formatReportMoney(summary.discounts)}")

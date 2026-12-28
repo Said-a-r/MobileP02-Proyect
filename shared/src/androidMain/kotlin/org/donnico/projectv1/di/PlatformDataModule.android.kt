@@ -12,6 +12,7 @@ import org.donnico.projectv1.product.data.local.DemoProductSeedCallback
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
 import org.donnico.projectv1.product.data.repository.ProductRepositoryImpl
 import org.donnico.projectv1.product.domain.repository.ProductRepository
+import org.donnico.projectv1.reports.data.export.SalesReportPdfWriter
 import org.donnico.projectv1.sales.data.datasource.SalesLocalDataSource
 import org.donnico.projectv1.sales.data.repository.SalesRepositoryImpl
 import org.donnico.projectv1.sales.domain.repository.SalesRepository
@@ -40,6 +41,7 @@ actual fun platformDataModule() = module {
     single { PasswordHasher() }
     single<UserLocalDataSource> { RoomUserLocalDataSource(get(), get()) }
     single<AdminSetupRepository> { RoomAdminSetupRepository(get(), get(), get(), get(), get()) }
+    single { SalesReportPdfWriter(get<Context>().contentResolver) }
 
     single { SalesLocalDataSource(get(), get(), get(), get()) }
     single<SalesRepository> { SalesRepositoryImpl(get()) }
