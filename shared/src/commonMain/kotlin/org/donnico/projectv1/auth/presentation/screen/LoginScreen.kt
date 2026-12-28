@@ -52,7 +52,7 @@ import org.donnico.projectv1.auth.presentation.viewmodel.LoginState
 import org.donnico.projectv1.auth.presentation.viewmodel.LoginViewModel
 import org.donnico.projectv1.designsystem.components.DonNicoCard
 import org.donnico.projectv1.designsystem.components.DonNicoMessage
-import org.donnico.projectv1.designsystem.components.DonNicoMonogram
+import org.donnico.projectv1.designsystem.components.DonNicoLogo
 import org.donnico.projectv1.designsystem.components.DonNicoPasswordField
 import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoStatus
@@ -158,7 +158,7 @@ private fun LoginCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(DonNicoSpacing.Large),
         ) {
-            DonNicoMonogram(size = DonNicoDimensions.LoginMonogramSize)
+            DonNicoLogo(size = DonNicoDimensions.LoginMonogramSize)
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
