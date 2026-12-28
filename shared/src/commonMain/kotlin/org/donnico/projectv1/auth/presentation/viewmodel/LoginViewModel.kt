@@ -30,9 +30,6 @@ class LoginViewModel(private val loginUseCase: LoginUseCase) : ViewModel() {
             is LoginEvent.PasswordChanged -> _state.update {
                 it.copy(password = event.value, error = null)
             }
-            is LoginEvent.DemoAccountSelected -> _state.update {
-                it.copy(username = event.username, password = event.password, error = null)
-            }
             LoginEvent.LoginClicked -> login()
         }
     }
