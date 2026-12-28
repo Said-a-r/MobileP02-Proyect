@@ -22,6 +22,7 @@
     <string name="home_management">Product management</string>
     <string name="home_sale">New sale</string>
     <string name="home_stock">Stock entry</string>
+    <string name="home_exchange">Exchange files</string>
     <string name="home_sellers">Seller management</string>
     <string name="home_admin_account">Administrator account</string>
     <string name="home_logout">Sign out</string>

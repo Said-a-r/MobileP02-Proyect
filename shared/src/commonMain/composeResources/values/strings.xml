@@ -22,6 +22,7 @@
     <string name="home_management">Gestión de productos</string>
     <string name="home_sale">Nueva venta</string>
     <string name="home_stock">Entrada de stock</string>
+    <string name="home_exchange">Intercambiar archivos</string>
     <string name="home_employees">Gestión de vendedores</string>
     <string name="home_admin_account">Cuenta administrador</string>
     <string name="home_logout">Cerrar sesión</string>

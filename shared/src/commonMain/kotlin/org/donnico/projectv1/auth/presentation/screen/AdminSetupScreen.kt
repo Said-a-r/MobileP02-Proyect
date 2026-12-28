@@ -19,6 +19,7 @@ import org.donnico.projectv1.designsystem.components.DonNicoPasswordField
 import org.donnico.projectv1.designsystem.components.DonNicoPrimaryButton
 import org.donnico.projectv1.designsystem.components.DonNicoTextField
 import org.donnico.projectv1.designsystem.theme.DonNicoSpacing
+import org.donnico.projectv1.exchange.presentation.screen.ExchangeScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -62,5 +63,6 @@ fun AdminSetupScreen(initialSetup: Boolean, viewModel: AdminSetupViewModel = koi
                 )
             }
         }
+        if (initialSetup) ExchangeScreen(user = null, onImported = viewModel::refresh, compact = true)
     }
 }

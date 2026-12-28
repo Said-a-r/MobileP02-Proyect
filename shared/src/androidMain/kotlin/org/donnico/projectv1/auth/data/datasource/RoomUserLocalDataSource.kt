@@ -10,7 +10,11 @@ class RoomUserLocalDataSource(
     private val userDao: UserDao,
     private val passwordHasher: PasswordHasher,
 ) : UserLocalDataSource {
-    override suspend fun seedIfEmpty() = Unit
+    override suspend fun seedIfEmpty() {
+        userDao.getAll().filterNot { passwordHasher.isHashed(it.password) }.forEach {
+            userDao.updatePassword(it.username, passwordHasher.hash(it.password))
+        }
+    }
 
     override suspend fun findByCredentials(username: String, password: String): User? {
         val stored = userDao.findByUsername(username) ?: return null

@@ -7,6 +7,9 @@ import org.donnico.projectv1.auth.data.datasource.PasswordHasher
 import org.donnico.projectv1.auth.data.repository.RoomAdminSetupRepository
 import org.donnico.projectv1.auth.data.datasource.UserLocalDataSource
 import org.donnico.projectv1.auth.domain.repository.AdminSetupRepository
+import org.donnico.projectv1.exchange.data.repository.RoomExchangeRepository
+import org.donnico.projectv1.exchange.data.security.ExchangeCipher
+import org.donnico.projectv1.exchange.domain.repository.ExchangeRepository
 import org.donnico.projectv1.product.data.datasource.ProductLocalDataSource
 import org.donnico.projectv1.product.data.local.DemoProductSeedCallback
 import org.donnico.projectv1.product.data.local.DonNicoRoomDatabase
@@ -42,6 +45,8 @@ actual fun platformDataModule() = module {
     single<UserLocalDataSource> { RoomUserLocalDataSource(get(), get()) }
     single<AdminSetupRepository> { RoomAdminSetupRepository(get(), get(), get(), get(), get()) }
     single { SalesReportPdfWriter(get<Context>().contentResolver) }
+    single { ExchangeCipher() }
+    single<ExchangeRepository> { RoomExchangeRepository(get(), get(), get(), get(), get(), get()) }
 
     single { SalesLocalDataSource(get(), get(), get(), get()) }
     single<SalesRepository> { SalesRepositoryImpl(get()) }

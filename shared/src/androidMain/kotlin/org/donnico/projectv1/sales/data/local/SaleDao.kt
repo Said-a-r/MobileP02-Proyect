@@ -17,6 +17,16 @@ interface SaleDao {
     @Query("SELECT * FROM sale ORDER BY timestamp DESC")
     fun observeAll(): Flow<List<SaleWithItemsEntity>>
 
+    @Transaction
+    @Query("SELECT * FROM sale WHERE id = :id LIMIT 1")
+    suspend fun findById(id: String): SaleWithItemsEntity?
+
+    @Query("DELETE FROM sale_item")
+    suspend fun deleteAllItems()
+
+    @Query("DELETE FROM sale")
+    suspend fun deleteAllSales()
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSale(sale: SaleEntity)
 

@@ -14,6 +14,10 @@ class AdminSetupViewModel(private val configureAdmin: ConfigureAdminUseCase) : V
     val state = _state.asStateFlow()
 
     init {
+        refresh()
+    }
+
+    fun refresh() {
         viewModelScope.launch(Dispatchers.Default) {
             runCatching { configureAdmin.needsSetup() }.fold(
                 onSuccess = { needsSetup -> _state.update { it.copy(requiresSetup = needsSetup) } },
