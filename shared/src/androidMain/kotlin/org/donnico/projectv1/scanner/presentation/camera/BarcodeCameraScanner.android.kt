@@ -45,8 +45,8 @@ import donnico.shared.generated.resources.Res
 import donnico.shared.generated.resources.product_enable_camera
 import org.jetbrains.compose.resources.stringResource
 
-private val CameraBackground = Color(0xFF2C1A0E)
-private val OrangeColor = Color(0xFFD4703A)
+private val CameraBackground = Color(0xFF001B4D)
+private val ScanAccent = Color(0xFF00ADAE)
 
 @Composable
 actual fun BarcodeCameraScanner(
@@ -184,7 +184,7 @@ private fun CameraPermissionRequest(
     ) {
         Button(
             onClick = onRequestPermission,
-            colors = ButtonDefaults.buttonColors(containerColor = OrangeColor),
+            colors = ButtonDefaults.buttonColors(containerColor = ScanAccent, contentColor = Color(0xFF001B27)),
         ) {
             Text(stringResource(Res.string.product_enable_camera))
         }
