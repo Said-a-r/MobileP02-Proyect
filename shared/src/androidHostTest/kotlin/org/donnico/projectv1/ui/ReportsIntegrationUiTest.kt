@@ -42,6 +42,7 @@ class ReportsIntegrationUiTest {
         val app = RuntimeEnvironment.getApplication()
         app.deleteDatabase("donnico_room.db")
         initKoinAndroid(app)
+        seedTestUsers()
     }
 
     @After
@@ -75,7 +76,7 @@ class ReportsIntegrationUiTest {
         composeRule.onNodeWithContentDescription("Abrir menú de navegación").performClick()
         composeRule.onAllNodesWithText("Mis ventas").onFirst().performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithTextCount("Zapatilla urbana × 1") > 0
+            composeRule.onAllNodesWithTextCount("Zapatilla urbana (ejemplo) × 1") > 0
         }
         assertTrue(composeRule.onAllNodesWithTextCount("Bs 315,00") > 0)
 
@@ -87,7 +88,7 @@ class ReportsIntegrationUiTest {
         composeRule.onNodeWithContentDescription("Abrir menú de navegación").performClick()
         composeRule.onAllNodesWithText("Reporte de ventas").onFirst().performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithTextCount("Zapatilla urbana × 1") > 0
+            composeRule.onAllNodesWithTextCount("Zapatilla urbana (ejemplo) × 1") > 0
         }
         assertTrue(composeRule.onAllNodesWithTextCount("Bs 315,00") > 0)
     }

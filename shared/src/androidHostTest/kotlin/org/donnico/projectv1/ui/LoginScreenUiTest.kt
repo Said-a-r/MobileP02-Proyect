@@ -51,13 +51,11 @@ class LoginScreenUiTest {
     }
 
     @Test
-    fun showsFormAndDemoAccounts() {
+    fun showsFormWithoutDemoAccounts() {
         composeRule.onNodeWithText("Comercial Don Nico").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("NOMBRE DE USUARIO").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("CONTRASEÑA").assertIsDisplayed()
         composeRule.onNodeWithText("Ingresar al sistema").assertIsDisplayed()
-        composeRule.onNodeWithText("admin / admin123").assertIsDisplayed()
-        composeRule.onNodeWithText("maria / emp123").assertIsDisplayed()
     }
 
     @Test
@@ -93,8 +91,8 @@ class LoginScreenUiTest {
     }
 
     @Test
-    fun tappingDemoAccountFillsCredentialsAndLogsInAsEmployee() {
-        composeRule.onNodeWithText("Empleado").performClick()
+    fun validSellerCredentialsStartSellerSession() {
+        typeCredentials("maria", "emp123")
         submit()
 
         composeRule.waitUntil(5_000) { repository.currentUser.value != null }

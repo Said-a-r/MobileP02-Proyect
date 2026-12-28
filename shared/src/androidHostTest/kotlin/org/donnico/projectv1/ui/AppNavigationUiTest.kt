@@ -40,6 +40,7 @@ class AppNavigationUiTest {
         val app = RuntimeEnvironment.getApplication()
         app.deleteDatabase("donnico_room.db")
         initKoinAndroid(app)
+        seedTestUsers()
         composeRule.setContent {
             App()
         }
@@ -83,7 +84,7 @@ class AppNavigationUiTest {
         composeRule.onAllNodesWithText("Escáner de productos").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("Añadir producto con escáner").assertIsDisplayed()
         composeRule.onNodeWithText("Entrada de stock").assertIsDisplayed()
-        composeRule.onNodeWithText("Gestión de empleados").assertIsDisplayed()
+        composeRule.onNodeWithText("Gestión de vendedores").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTextCount("Mis ventas"))
 
         // Verifica que Koin resuelve pantallas integradas al navegar desde el menú
@@ -120,7 +121,7 @@ class AppNavigationUiTest {
 
         assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de productos"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Añadir producto con escáner"))
-        assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de empleados"))
+        assertEquals(0, composeRule.onAllNodesWithTextCount("Gestión de vendedores"))
         assertEquals(0, composeRule.onAllNodesWithTextCount("Reporte de ventas"))
 
         composeRule.onNodeWithText("Cerrar sesión").performClick()

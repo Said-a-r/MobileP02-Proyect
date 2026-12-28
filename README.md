@@ -62,17 +62,11 @@ Ubicadas en `shared/src/androidHostTest/kotlin/org/donnico/projectv1/ui/`:
 - `LoginScreenUiTest`, `ProductManagementScreenUiTest` y `StockEntryScreenUiTest`: pruebas de pantallas individuales de autenticación, catálogo y entrada de stock.
 - `LocalizationUiTest`: comprueba el recorrido en inglés desde el login hasta el menú, catálogo y stock, y la selección de idioma desde el menú.
 - `ReportsIntegrationUiTest`: registra una venta en Room y comprueba que aparece en el panel, *Mis ventas* y el reporte de administración.
+- `RoomExchangeRepositoryTest`: comprueba la ida y vuelta cifrada entre dueño y vendedor, la importación repetida y la protección de ventas pendientes.
+
 ## Resultados reales de pruebas
 
-Última ejecución verificada en Windows con `.\gradlew.bat :shared:testAndroidHostTest`:
-
-| Tipo de pruebas | Suites | Casos ejecutados | Fallos | Errores | Omitidas |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Unitarias e integración (dominio, ViewModels y Room) | 23 | 87 | 0 | 0 | 0 |
-| Interfaz de usuario (Compose UI Test + Robolectric) | 8 | 20 | 0 | 0 | 0 |
-| **Total** | **31** | **107** | **0** | **0** | **0** |
-
-Compilación de APK verificada con `.\gradlew.bat :androidApp:assembleDebug` (`BUILD SUCCESSFUL`).
+Verificar en Android con `./gradlew :shared:testAndroidHostTest :androidApp:assembleDebug` desde Linux o con `gradlew.bat` en Windows.
 
 ## Guion sugerido para la demo
 
@@ -85,5 +79,5 @@ Compilación de APK verificada con `.\gradlew.bat :androidApp:assembleDebug` (`B
 
 ## Alcance Android vs. iOS
 
-- **Android:** persistencia local con Room + SQLite, productos de demostración, escáner con CameraX y ML Kit, cambio de idioma, exportación PDF e intercambio cifrado de archivos. Las cifras de pruebas de la sección anterior pertenecen a una versión previa y deben actualizarse tras validar esta entrega.
-- **iOS (pendiente de trabajo adicional explícito):** el módulo `:shared` declara los targets `iosArm64` e `iosSimulatorArm64`, pero actualmente `PlatformDataModule.ios.kt` solo provee `InMemoryUserLocalDataSource` (sin persistencia Room ni fuentes de datos nativas de productos, ventas o stock) y `BarcodeCameraScanner.ios.kt` es un marcador de posición visual (`Box` negro sin cámara). Además, compilar binarios nativos y ejecutar `iosSimulatorArm64Test` requiere **macOS con Xcode**; en Windows Gradle deshabilita esas tareas automáticamente.
+- **Android:** persistencia local con Room + SQLite, productos de demostración, escáner con CameraX y ML Kit, cambio de idioma, exportación PDF e intercambio cifrado de archivos.
+- **iOS (pendiente de trabajo adicional explícito):** el módulo `:shared` declara los targets `iosArm64` e `iosSimulatorArm64`, pero actualmente `PlatformDataModule.ios.kt` solo provee `InMemoryUserLocalDataSource` (sin persistencia Room ni fuentes de datos nativas de productos, ventas o stock) y `BarcodeCameraScanner.ios.kt` es un marcador de posición visual (`Box` negro sin cámara). Además, compilar binarios nativos y ejecutar `iosSimulatorArm64Test` requiere **macOS con Xcode**; en Linux Gradle deshabilita esas tareas automáticamente.

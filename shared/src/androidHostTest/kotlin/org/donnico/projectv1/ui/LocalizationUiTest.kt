@@ -37,6 +37,7 @@ class LocalizationUiTest {
         val app = RuntimeEnvironment.getApplication()
         app.deleteDatabase("donnico_room.db")
         initKoinAndroid(app)
+        seedTestUsers()
     }
 
     @After
