@@ -8,7 +8,7 @@
 
     <string name="login_demo_accounts">USUARIOS DE PRUEBA</string>
     <string name="login_role_admin">Administrador</string>
-    <string name="login_role_employee">Empleado</string>
+    <string name="login_role_employee">Vendedor</string>
     <string name="login_use_demo_account">Completar con la cuenta %1$s</string>
 
     <string name="login_error_missing_credentials">Ingresa tu usuario y contraseña.</string>
@@ -22,7 +22,7 @@
     <string name="home_management">Gestión de productos</string>
     <string name="home_sale">Nueva venta</string>
     <string name="home_stock">Entrada de stock</string>
-    <string name="home_employees">Gestión de empleados</string>
+    <string name="home_employees">Gestión de vendedores</string>
     <string name="home_admin_account">Cuenta administrador</string>
     <string name="home_logout">Cerrar sesión</string>
     <string name="theme_dark">Modo oscuro</string>
@@ -61,10 +61,10 @@
     <string name="report_error">No se pudieron cargar los datos</string>
     <string name="report_no_access">No tienes acceso a esta sección</string>
 
-    <string name="employee_count">%1$d empleados registrados</string>
+    <string name="employee_count">%1$d vendedores registrados</string>
     <string name="employee_add">+ Agregar</string>
-    <string name="employee_loading">Cargando empleados…</string>
-    <string name="employee_empty">No hay empleados registrados aún</string>
+    <string name="employee_loading">Cargando vendedores…</string>
+    <string name="employee_empty">No hay vendedores registrados aún</string>
     <string name="employee_active">Activo</string>
     <string name="employee_inactive">Inactivo</string>
     <string name="employee_edit">Editar</string>
@@ -72,11 +72,11 @@
     <string name="employee_deactivate">Desactivar</string>
     <string name="employee_confirm">Confirmar</string>
 
-    <string name="employee_edit_title">Editar empleado</string>
-    <string name="employee_add_title">Agregar empleado</string>
+    <string name="employee_edit_title">Editar vendedor</string>
+    <string name="employee_add_title">Agregar vendedor</string>
     <string name="employee_cancel">Cancelar</string>
     <string name="employee_save_changes">Guardar cambios</string>
-    <string name="employee_create">Crear empleado</string>
+    <string name="employee_create">Crear vendedor</string>
     <string name="employee_full_name">NOMBRE COMPLETO *</string>
     <string name="employee_username_required">NOMBRE DE USUARIO *</string>
     <string name="employee_username_readonly">No se puede cambiar porque identifica sus ventas.</string>
@@ -85,18 +85,18 @@
     <string name="employee_keep_password">Déjala vacía para mantener la actual</string>
     <string name="employee_password_minimum">Mínimo %1$d caracteres</string>
 
-    <string name="employee_admin_only">Solo el administrador puede gestionar empleados</string>
+    <string name="employee_admin_only">Solo el administrador puede gestionar vendedores</string>
     <string name="employee_error_name_required">El nombre completo es obligatorio</string>
     <string name="employee_error_username_required">El nombre de usuario es obligatorio</string>
     <string name="employee_error_username_spaces">El nombre de usuario no puede tener espacios</string>
     <string name="employee_error_password_short">La contraseña debe tener al menos %1$d caracteres</string>
     <string name="employee_error_duplicate">El usuario %1$s ya está registrado</string>
-    <string name="employee_error_save">No se pudo guardar el empleado</string>
+    <string name="employee_error_save">No se pudo guardar el vendedor</string>
     <string name="employee_error_operation">No se pudo completar la operación</string>
-    <string name="employee_error_load">No se pudieron cargar los empleados</string>
+    <string name="employee_error_load">No se pudieron cargar los vendedores</string>
 
-    <string name="employee_updated">Empleado actualizado</string>
-    <string name="employee_created">Empleado creado. Ya puede ingresar como %1$s.</string>
+    <string name="employee_updated">Vendedor actualizado</string>
+    <string name="employee_created">Vendedor creado. Ya puede ingresar como %1$s.</string>
     <string name="employee_deactivated">Se desactivó a %1$s</string>
     <string name="employee_reactivated">Se reactivó a %1$s</string>
 

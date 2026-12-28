@@ -2,7 +2,7 @@ package org.donnico.projectv1.employees.domain.model
 
 object EmployeeRules {
     const val MIN_PASSWORD_LENGTH = 6
-    const val ADMIN_ONLY_MESSAGE = "Solo el administrador puede gestionar empleados"
+    const val ADMIN_ONLY_MESSAGE = "Solo el administrador puede gestionar vendedores"
 
     fun validateName(name: String) {
         require(name.isNotBlank()) { "El nombre completo es obligatorio" }
